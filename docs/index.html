@@ -469,6 +469,7 @@ td.pos { color: var(--ink); } td.neg { color: var(--neg); }
         <h2>Escenarios de Hartnett para el S&amp;P 500 <span class="hint" id="scHint"></span></h2>
         <div class="subh" id="scBullH"></div><div class="list" id="scBull"></div>
         <div class="subh mt" id="scBearH"></div><div class="list" id="scBear"></div>
+        <div class="subh mt" id="scAlarmH"></div><div class="list" id="scAlarm"></div>
       </div>
       <div class="card">
         <h2>Lo que recomienda Hartnett, medido <span class="hint" id="callsHint"></span></h2>
@@ -1336,6 +1337,11 @@ async function main() {
         $('#scBearH').innerHTML = `Bajista: por debajo de ${SC.bear.target.toLocaleString('de-DE')}<small>A ${fmt(SC.bear.dist, 1, '%', true)} de hoy · se cumplen ${SC.bear.n} de ${SC.bear.items.length} condiciones (en rojo, lo que empuja hacia abajo)</small>`;
         $('#scBull').innerHTML = SC.bull.items.map(sRow(false)).join('');
         $('#scBear').innerHTML = SC.bear.items.map(sRow(true)).join('');
+        const AL = SC.alarms;
+        if (AL) {
+          $('#scAlarmH').innerHTML = `Alarmas para 2027: aterrizaje duro, hacia ${AL.target.toLocaleString('de-DE')}<small>Perspectivas de Hartnett del 27-nov-2026 · saltan ${AL.n} de ${AL.items.length} (en rojo, la que salta)</small>`;
+          $('#scAlarm').innerHTML = AL.items.map(sRow(true)).join('');
+        }
       }
       // Ideas de Hartnett: cesta larga frente a cesta corta
       const CL = HT.calls || [];

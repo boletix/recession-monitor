@@ -651,7 +651,7 @@ def main():
         'T10Y3M', 'T10Y2Y', 'DGS1', 'DGS2', 'DGS3MO', 'DGS30', 'DRTSCILM', 'ANFCI',
         'ICSA', 'PERMIT', 'NEWORDER', 'TEMPHELPS', 'USALOLITOAASTSAM', 'UMCSENT',
         'DCOILBRENTEU', 'A446RC1Q027SBEA', 'UNRATE', 'JTSJOR', 'IURSA', 'PAYEMS',
-        'W875RX1', 'INDPRO', 'BAMLH0A0HYM2', 'USREC', 'RECPROUSM156N',
+        'W875RX1', 'INDPRO', 'BAMLH0A0HYM2', 'BAMLC0A0CM', 'USREC', 'RECPROUSM156N',
         'CHNLOLITOAASTSAM', 'G7LOLITOAASTSAM', 'DEULOLITOAASTSAM', 'FRALOLITOAASTSAM',
         'ITALOLITOAASTSAM', 'ESPLOLITOAASTSAM', 'DFEDTARU', 'DGS10']}
     print('Fed, Eurostat, BCE…')
@@ -1005,6 +1005,7 @@ def main():
           'es_cta_mid': 7606, 'es_cta_long': 7450, 'nq_res': 28580, 'nq_fibo': 29640, 'spx_breadth': 7323,
           't10y_alert': 5.25, 'spx_bull': 8000, 'spx_bear': 7000, 'vol_band': 0.5, 'hy_widen': 0.25,
           'h_10y': 4.5, 'h_oil': 70, 'h_breadth': 88, 'h_semis': -20, 'h_semis_strong': -25,
+          'h27_hard': 6666, 'h27_spx': 6845, 'h27_claims': 250000, 'h27_ig': 100,
           **{k: v for k, v in manual.get('levels', {}).items() if not k.startswith('_')}}
     hk = manual.get('hartnett', {})
 
@@ -1401,7 +1402,30 @@ def main():
                  str(hy_s.index[-1].date()) if hy_s is not None and len(hy_s) else None),
         ]},
     }
-    for k_ in ('bull', 'bear'):
+
+    # ── Alarmas de Hartnett para 2027 (perspectivas del 27-nov-2026): las tres señales
+    #    que, según él, abrirían el aterrizaje duro.
+    claims_s = F['ICSA'].dropna() if F.get('ICSA') is not None else None
+    claims_now, claims_d = lastd(claims_s)
+    claims_4w = num(claims_s.tail(4).mean()) if claims_s is not None and len(claims_s) >= 4 else None
+    ig_s = F['BAMLC0A0CM'].dropna() * 100 if F.get('BAMLC0A0CM') is not None else None     # en pb
+    ig_now, ig_d = lastd(ig_s)
+    ig_1m = num(ig_s.iloc[-1] - ig_s.iloc[-22]) if ig_s is not None and len(ig_s) > 22 else None
+    scen['alarms'] = {'target': lv['h27_hard'], 'items': [
+        item(f"El S&P 500 cae por debajo de {fes(lv['h27_spx'], 0)}",
+             None if spx_now is None else spx_now < lv['h27_spx'], fes(spx_now, 0),
+             f"Su cierre de 2025; el nivel queda a {fes((lv['h27_spx'] / spx_now - 1) * 100, 1, '%', True)} de hoy"
+             if spx_now else 'Sin datos', spx_d),
+        item(f"Las peticiones semanales de paro pasan de {fes(lv['h27_claims'], 0)}",
+             None if claims_now is None else claims_now > lv['h27_claims'], fes(claims_now, 0),
+             f"Dato semanal (FRED ICSA); media de 4 semanas, {fes(claims_4w, 0)}", claims_d),
+        item(f"El diferencial del grado de inversión pasa de {fes(lv['h27_ig'], 0, ' pb')}",
+             None if ig_now is None else ig_now > lv['h27_ig'], fes(ig_now, 0, ' pb'),
+             f"OAS de ICE BofA (FRED BAMLC0A0CM); {fes(ig_1m, 0, ' pb', True)} en un mes"
+             if ig_now is not None else 'Sin datos de FRED', ig_d),
+    ]}
+
+    for k_ in ('bull', 'bear', 'alarms'):
         scen[k_]['n'] = sum(1 for it in scen[k_]['items'] if it['met'])
     hartnett['scenarios'] = scen
 
