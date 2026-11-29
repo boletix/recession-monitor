@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-11-28T03:18:20Z",
+ "timestamp": "2026-11-29T19:05:37Z",
  "version": 5,
  "fred_enabled": true,
  "composite": {
@@ -598,7 +598,7 @@
    "group": "Zona euro",
    "unit": " €",
    "decimals": 1,
-   "value": 87.6509,
+   "value": 87.5538,
    "score": 80,
    "status": "PELIGRO",
    "weight": 0.1,
@@ -700,7 +700,7 @@
    "group": "Global",
    "unit": "",
    "decimals": 1,
-   "value": 102.9881,
+   "value": 102.9879,
    "score": 40,
    "status": "VIGILAR",
    "weight": 0.1,
@@ -20428,7 +20428,7 @@
    ],
    [
     "2026-11-01",
-    87.65
+    87.55
    ]
   ],
   "cli_china": [
@@ -26052,14 +26052,14 @@
    {
     "key": "crwv_cds",
     "label": "CDS de CoreWeave",
-    "value": 1163.0,
-    "as_of": "2026-11-13",
+    "value": 1314.0,
+    "as_of": "2026-11-25",
     "unit": " pb",
     "decimals": 0,
     "threshold": null,
     "above": null,
     "ok": null,
-    "note": "Cárpatos y McElligott: el seguro contra impago del mayor de los neoclouds, en cotas de alarma (dato manual, sin fuente pública gratuita). 21-nov: sus bonos ya pagan más de un 16% (Cárpatos); sin CDS nuevo",
+    "note": "Seguro contra impago a 5 años del mayor de los neoclouds (dato manual de prensa): 1.314 pb el 25-nov, máximo intradía 1.534; implica cerca de un 68% de impago en cinco años. Cárpatos cita 1.411 el 28-nov, sin confirmar. Antes, 1.163 (13-nov)",
     "source": "manual.json",
     "group": "credit",
     "ma200": null,
@@ -26260,7 +26260,7 @@
    {
     "key": "dxy",
     "label": "Dólar (DXY)",
-    "value": 104.014,
+    "value": 104.01,
     "as_of": "2026-11-27",
     "unit": "",
     "decimals": 2,
@@ -26469,7 +26469,7 @@
     {
      "key": "dollar",
      "label": "Dólar a la baja (DXY bajo su MM200)",
-     "value": 3.861,
+     "value": 3.857,
      "as_of": "2026-11-27",
      "unit": "%",
      "decimals": 1,
@@ -26771,7 +26771,7 @@
     "from": 3.75,
     "to": 4.0,
     "level": 4.0,
-    "as_of": "2026-11-27"
+    "as_of": "2026-11-29"
    },
    "debt": {
     "date": "2026-11-25",
@@ -26851,6 +26851,33 @@
       }
      ],
      "n": 3
+    },
+    "alarms": {
+     "target": 6666,
+     "items": [
+      {
+       "label": "El S&P 500 cae por debajo de 6.845",
+       "met": false,
+       "value": "7.297",
+       "note": "Su cierre de 2025; el nivel queda a −6,2% de hoy",
+       "as_of": "2026-11-27"
+      },
+      {
+       "label": "Las peticiones semanales de paro pasan de 250.000",
+       "met": false,
+       "value": "189.000",
+       "note": "Dato semanal (FRED ICSA); media de 4 semanas, 196.000",
+       "as_of": "2026-11-21"
+      },
+      {
+       "label": "El diferencial del grado de inversión pasa de 100 pb",
+       "met": false,
+       "value": "99 pb",
+       "note": "OAS de ICE BofA (FRED BAMLC0A0CM); +13 pb en un mes",
+       "as_of": "2026-11-26"
+      }
+     ],
+     "n": 0
     }
    },
    "calls": [
@@ -26989,6 +27016,36 @@
      "r_since": -7.9,
      "r_1m": 7.9,
      "r_3m": 3.4
+    },
+    {
+     "label": "Bonos del Tesoro a largo plazo frente a la bolsa",
+     "long": [
+      "TLT"
+     ],
+     "short": [
+      "SPY"
+     ],
+     "since": "2026-11-27",
+     "note": "perspectivas 2027: fin de «todo menos bonos»; Tesoro a más de 20 años",
+     "last": "2026-11-27",
+     "r_since": 0.0,
+     "r_1m": 6.5,
+     "r_3m": 4.3
+    },
+    {
+     "label": "China frente a la bolsa mundial",
+     "long": [
+      "MCHI"
+     ],
+     "short": [
+      "ACWI"
+     ],
+     "since": "2026-11-27",
+     "note": "perspectivas 2027: fin de «todo menos China»",
+     "last": "2026-11-27",
+     "r_since": 0.0,
+     "r_1m": 3.3,
+     "r_3m": -6.6
     }
    ]
   },
