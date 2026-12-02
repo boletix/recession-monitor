@@ -1,17 +1,17 @@
 {
- "timestamp": "2026-12-01T09:55:17Z",
+ "timestamp": "2026-12-02T16:47:28Z",
  "version": 5,
  "fred_enabled": true,
  "composite": {
-  "score": 13.9,
+  "score": 15.3,
   "label": "RIESGO BAJO",
   "coverage": 1.0,
   "missing": [],
   "pillars": {
    "Crédito y tipos": 13.0,
-   "Economía adelantada": 16.1,
+   "Economía adelantada": 19.6,
    "Confirmación": 10.4,
-   "Mercados": 18.0
+   "Mercados": 20.0
   },
   "weights": {
    "curve_prob": 0.08,
@@ -85,8 +85,8 @@
   "missing": []
  },
  "global": {
-  "score": 49.8,
-  "label": "ELEVADO",
+  "score": 53.8,
+  "label": "ALTO RIESGO",
   "coverage": 1.0,
   "weights": {
    "cli_china": 0.25,
@@ -120,15 +120,15 @@
    "label": "Regla de Michaillat-Saez",
    "prob": 0.0,
    "horizon": "que la recesión ya haya empezado",
-   "as_of": "2026-09-01",
+   "as_of": "2026-10-01",
    "note": "Interpolación lineal entre 0,29 pp (probable) y 0,81 pp (segura), como en el artículo."
   },
   {
    "key": "cp",
    "label": "Chauvet-Piger (coincidente)",
-   "prob": 0.4,
+   "prob": 1.2,
    "horizon": "estar ya en recesión",
-   "as_of": "2026-09-01",
+   "as_of": "2026-10-01",
    "note": "Modelo de cambio de régimen con 4 indicadores coincidentes; llega con 2 meses de retraso."
   }
  ],
@@ -156,7 +156,7 @@
    "group": "Crédito y tipos",
    "unit": " pp",
    "decimals": 2,
-   "value": 0.5413,
+   "value": 0.5402,
    "score": 5,
    "status": "OK",
    "weight": 0.06,
@@ -164,7 +164,7 @@
    "note": "<0 = el mercado espera recortes",
    "why": "Engstrom y Sharpe (Fed, 2019): el tipo a 3M esperado dentro de 1-2 años menos el actual. Domina a la curva 10A-2A.",
    "source": "FRED DGS1, DGS2, DGS3MO",
-   "as_of": "2026-11-27",
+   "as_of": "2026-11-30",
    "stale": false
   },
   {
@@ -207,7 +207,7 @@
    "group": "Crédito y tipos",
    "unit": "",
    "decimals": 2,
-   "value": -0.443,
+   "value": -0.428,
    "score": 20,
    "status": "OK",
    "weight": 0.03,
@@ -215,7 +215,7 @@
    "note": ">0 = más tensas que la media",
    "why": "Fed de Chicago, ajustado por el ciclo. Las crisis de crédito llegan por aquí.",
    "source": "Fed de Chicago (FRED ANFCI)",
-   "as_of": "2026-11-20",
+   "as_of": "2026-11-27",
    "stale": false
   },
   {
@@ -326,15 +326,15 @@
    "group": "Economía adelantada",
    "unit": "%",
    "decimals": 0,
-   "value": 42.2512,
-   "score": 40,
-   "status": "VIGILAR",
+   "value": 49.622,
+   "score": 60,
+   "status": "ALERTA",
    "weight": 0.06,
    "lead": "3–12M",
    "note": ">45% = choque",
    "why": "Hamilton: nueve de las diez últimas recesiones vinieron tras una subida fuerte del petróleo. Empuja a una economía ya frágil.",
    "source": "FRED DCOILBRENTEU + BZ=F",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false
   },
   {
@@ -385,7 +385,7 @@
    "note": "≥0,29 = recesión probable",
    "why": "Michaillat y Saez (2025): el mínimo de la señal de paro y la de vacantes. Detecta las 15 recesiones desde 1929 sin falsos positivos.",
    "source": "FRED UNRATE y JTSJOR",
-   "as_of": "2026-09-01",
+   "as_of": "2026-10-01",
    "stale": false
   },
   {
@@ -462,7 +462,7 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 1,
-   "value": -6.0648,
+   "value": -5.3125,
    "score": 20,
    "status": "OK",
    "weight": 0.04,
@@ -470,7 +470,7 @@
    "note": "<−15% = corrección seria",
    "why": "La bolsa anticipa, pero «ha predicho nueve de las cinco últimas recesiones» (Samuelson).",
    "source": "Yahoo ^GSPC",
-   "as_of": "2026-11-30",
+   "as_of": "2026-12-02",
    "stale": false
   },
   {
@@ -479,15 +479,15 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 2,
-   "value": 3.4755,
-   "score": 5,
+   "value": 3.51,
+   "score": 20,
    "status": "OK",
    "weight": 0.04,
    "lead": "0–6M",
    "note": ">5,5% = estrés",
    "why": "El crédito arriesgado suele moverse antes que la volatilidad.",
    "source": "ICE BofA (FRED BAMLH0A0HYM2)",
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-01",
    "stale": false
   },
   {
@@ -496,15 +496,15 @@
    "group": "Mercados",
    "unit": "",
    "decimals": 1,
-   "value": 21.22,
-   "score": 40,
-   "status": "VIGILAR",
+   "value": 19.02,
+   "score": 20,
+   "status": "OK",
    "weight": 0.02,
    "lead": "0–3M",
    "note": ">30 = pánico",
    "why": "Volatilidad implícita del S&P 500.",
    "source": "CBOE ^VIX",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false
   },
   {
@@ -530,7 +530,7 @@
    "group": "Zona euro",
    "unit": " pp",
    "decimals": 2,
-   "value": 0.7023,
+   "value": 0.6565,
    "score": 20,
    "status": "OK",
    "weight": 0.2,
@@ -538,7 +538,7 @@
    "note": "<0 = invertida",
    "why": "El BCE (2023) confirma su poder predictivo; un tramo negativo pesa mucho más que uno bajo y positivo.",
    "source": "BCE, curva AAA",
-   "as_of": "2026-11-27",
+   "as_of": "2026-12-01",
    "stale": false
   },
   {
@@ -564,7 +564,7 @@
    "group": "Zona euro",
    "unit": " pp",
    "decimals": 2,
-   "value": 0.2,
+   "value": 0.2333,
    "score": 40,
    "status": "VIGILAR",
    "weight": 0.15,
@@ -572,8 +572,8 @@
    "note": "≥0,30 = alerta",
    "why": "La misma lógica de Sahm aplicada al paro europeo, que se mueve más despacio.",
    "source": "Eurostat une_rt_m, EA21",
-   "as_of": "2026-09-01",
-   "stale": true
+   "as_of": "2026-10-01",
+   "stale": false
   },
   {
    "key": "cli_ea",
@@ -598,7 +598,7 @@
    "group": "Zona euro",
    "unit": " €",
    "decimals": 1,
-   "value": 87.4773,
+   "value": 85.5235,
    "score": 80,
    "status": "PELIGRO",
    "weight": 0.1,
@@ -606,7 +606,7 @@
    "note": ">60 € = choque",
    "why": "El choque de energía es el canal por el que Europa entró en estancamiento en 2022-23.",
    "source": "Yahoo TTF=F, media del mes",
-   "as_of": "2026-11-30",
+   "as_of": "2026-12-02",
    "stale": false
   },
   {
@@ -649,7 +649,7 @@
    "group": "Global",
    "unit": "%",
    "decimals": 1,
-   "value": -11.2277,
+   "value": -11.8841,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.15,
@@ -657,7 +657,7 @@
    "note": "<−8% = alerta",
    "why": "«Doctor Cobre»: demanda industrial y de construcción en tiempo real. Tiene ruido.",
    "source": "Yahoo HG=F",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false
   },
   {
@@ -666,7 +666,7 @@
    "group": "Global",
    "unit": "%",
    "decimals": 1,
-   "value": 2.6239,
+   "value": 2.7715,
    "score": 20,
    "status": "OK",
    "weight": 0.1,
@@ -674,7 +674,7 @@
    "note": "<−8% = alerta",
    "why": "Crecimiento frente a refugio: cae cuando el mercado teme por la economía mundial.",
    "source": "Yahoo HG=F / GC=F",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false
   },
   {
@@ -683,15 +683,15 @@
    "group": "Global",
    "unit": "%",
    "decimals": 0,
-   "value": 42.2512,
-   "score": 40,
-   "status": "VIGILAR",
+   "value": 49.622,
+   "score": 60,
+   "status": "ALERTA",
    "weight": 0.2,
    "lead": "3–12M",
    "note": ">45% = choque",
    "why": "El mismo dato que en EE. UU.: un choque de oferta golpea a todos los importadores.",
    "source": "FRED DCOILBRENTEU + BZ=F",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false
   },
   {
@@ -700,7 +700,7 @@
    "group": "Global",
    "unit": "",
    "decimals": 1,
-   "value": 104.191,
+   "value": 104.7645,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.1,
@@ -708,7 +708,7 @@
    "note": ">104 = estrés en emergentes",
    "why": "Un dólar fuerte encarece la deuda en dólares de medio mundo.",
    "source": "ICE DXY",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false
   },
   {
@@ -725,7 +725,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-11-30",
+   "as_of": null,
    "stale": false,
    "info": true
   },
@@ -743,7 +743,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-11-30",
+   "as_of": null,
    "stale": false,
    "info": true
   },
@@ -761,7 +761,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-11-30",
+   "as_of": null,
    "stale": false,
    "info": true
   },
@@ -771,7 +771,7 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 1,
-   "value": -14.4825,
+   "value": -12.437,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -779,7 +779,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-11-30",
+   "as_of": "2026-12-02",
    "stale": false,
    "info": true
   },
@@ -789,7 +789,7 @@
    "group": "Mercados",
    "unit": " $",
    "decimals": 1,
-   "value": 83.17,
+   "value": 86.55,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -797,7 +797,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false,
    "info": true
   },
@@ -807,7 +807,7 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 0,
-   "value": 50.4795,
+   "value": 56.5949,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -815,7 +815,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false,
    "info": true
   },
@@ -825,7 +825,7 @@
    "group": "Mercados",
    "unit": " $",
    "decimals": 1,
-   "value": 88.97,
+   "value": 92.37,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -833,7 +833,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "stale": false,
    "info": true
   },
@@ -879,7 +879,7 @@
    "group": "Zona euro",
    "unit": "%",
    "decimals": 1,
-   "value": 6.5,
+   "value": 6.6,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -887,7 +887,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-09-01",
+   "as_of": "2026-10-01",
    "stale": false,
    "info": true
   }
@@ -897,7 +897,7 @@
    {
     "key": "vix",
     "label": "VIX en pánico",
-    "value": 21.22,
+    "value": 18.78,
     "threshold": 35,
     "op": ">",
     "unit": "",
@@ -906,7 +906,7 @@
    {
     "key": "spx_dd",
     "label": "S&P cae más de un 15%",
-    "value": -6.06,
+    "value": -5.31,
     "threshold": -15,
     "op": "<",
     "unit": "%",
@@ -942,7 +942,7 @@
    {
     "key": "hy",
     "label": "Crédito HY en estrés",
-    "value": 3.68,
+    "value": 3.51,
     "threshold": 5.0,
     "op": ">",
     "unit": "%",
@@ -951,7 +951,7 @@
    {
     "key": "oil_price",
     "label": "Petróleo por encima de 100 $",
-    "value": 83.17,
+    "value": 86.55,
     "threshold": 100,
     "op": ">=",
     "unit": " $",
@@ -960,7 +960,7 @@
    {
     "key": "oil_rise",
     "label": "Petróleo +90% desde mínimos",
-    "value": 50.48,
+    "value": 56.59,
     "threshold": 90,
     "op": ">=",
     "unit": "%",
@@ -972,98 +972,86 @@
   "action": "MANTENER liquidez — sin capitulación"
  },
  "curve": {
-  "date": "2026-11-30",
-  "points": {
-   "1M": 4.28,
-   "3M": 4.32,
-   "6M": 4.5,
-   "1Y": 4.64,
-   "2Y": 4.74,
-   "3Y": 4.74,
-   "5Y": 4.76,
-   "7Y": 4.83,
-   "10Y": 4.93,
-   "20Y": 5.35,
-   "30Y": 5.31
-  }
+  "date": null,
+  "points": {}
  },
  "sectors": [
   {
    "name": "Tecnología",
    "ticker": "XLK",
-   "1M": -14.2,
-   "3M": -13.1,
-   "12M": 13.6
+   "1M": -6.0,
+   "3M": -10.7,
+   "12M": 13.8
   },
   {
    "name": "Financieras",
    "ticker": "XLF",
-   "1M": -0.1,
-   "3M": -1.1,
-   "12M": 9.2
+   "1M": -0.4,
+   "3M": -0.2,
+   "12M": 10.2
   },
   {
    "name": "Energía",
    "ticker": "XLE",
-   "1M": -9.4,
-   "3M": -2.1,
-   "12M": 40.2
+   "1M": -5.0,
+   "3M": -1.2,
+   "12M": 45.8
   },
   {
    "name": "Materiales",
    "ticker": "XLB",
-   "1M": -1.3,
-   "3M": -1.2,
-   "12M": 18.4
+   "1M": -3.9,
+   "3M": -2.1,
+   "12M": 18.8
   },
   {
    "name": "Salud",
    "ticker": "XLV",
-   "1M": -0.4,
-   "3M": 7.9,
-   "12M": 20.0
+   "1M": -0.2,
+   "3M": 7.0,
+   "12M": 21.4
   },
   {
    "name": "Utilities",
    "ticker": "XLU",
-   "1M": 1.0,
-   "3M": 3.9,
-   "12M": 1.2
+   "1M": 2.0,
+   "3M": 5.1,
+   "12M": 4.3
   },
   {
    "name": "Industriales",
    "ticker": "XLI",
-   "1M": -1.9,
-   "3M": -4.4,
-   "12M": 11.5
+   "1M": 0.6,
+   "3M": -0.9,
+   "12M": 13.0
   },
   {
    "name": "Consumo disc.",
    "ticker": "XLY",
-   "1M": 3.5,
-   "3M": 3.4,
-   "12M": 2.5
+   "1M": 2.8,
+   "3M": 5.9,
+   "12M": 3.5
   },
   {
    "name": "Consumo básico",
    "ticker": "XLP",
-   "1M": 3.4,
-   "3M": 8.0,
-   "12M": 18.2
+   "1M": 0.8,
+   "3M": 7.8,
+   "12M": 19.4
   },
   {
    "name": "Comunicación",
    "ticker": "XLC",
-   "1M": 8.0,
-   "3M": -1.7,
-   "12M": -3.7
+   "1M": 10.2,
+   "3M": -1.4,
+   "12M": -2.9
   },
   {
    "name": "Inmobiliario",
    "ticker": "XLRE",
-   "1M": 1.5,
-   "3M": -0.1,
-   "12M": 10.1
+   "1M": 0.4,
+   "3M": 1.0,
+   "12M": 10.7
   }
  ],
  "charts": {
@@ -3958,7 +3946,7 @@
   "anfci": [
    [
     "2011-12-01",
-    -0.03
+    -0.02
    ],
    [
     "2012-01-01",
@@ -3966,7 +3954,7 @@
    ],
    [
     "2012-02-01",
-    -0.34
+    -0.33
    ],
    [
     "2012-03-01",
@@ -3990,11 +3978,11 @@
    ],
    [
     "2012-08-01",
-    -0.43
+    -0.42
    ],
    [
     "2012-09-01",
-    -0.53
+    -0.52
    ],
    [
     "2012-10-01",
@@ -4074,7 +4062,7 @@
    ],
    [
     "2014-05-01",
-    -0.83
+    -0.82
    ],
    [
     "2014-06-01",
@@ -4102,7 +4090,7 @@
    ],
    [
     "2014-12-01",
-    -0.63
+    -0.64
    ],
    [
     "2015-01-01",
@@ -4110,19 +4098,19 @@
    ],
    [
     "2015-02-01",
-    -0.58
+    -0.57
    ],
    [
     "2015-03-01",
-    -0.58
+    -0.56
    ],
    [
     "2015-04-01",
-    -0.59
+    -0.57
    ],
    [
     "2015-05-01",
-    -0.57
+    -0.56
    ],
    [
     "2015-06-01",
@@ -4130,7 +4118,7 @@
    ],
    [
     "2015-07-01",
-    -0.52
+    -0.51
    ],
    [
     "2015-08-01",
@@ -4146,19 +4134,19 @@
    ],
    [
     "2015-11-01",
-    -0.43
+    -0.44
    ],
    [
     "2015-12-01",
-    -0.3
+    -0.31
    ],
    [
     "2016-01-01",
-    -0.24
+    -0.27
    ],
    [
     "2016-02-01",
-    -0.25
+    -0.27
    ],
    [
     "2016-03-01",
@@ -4174,63 +4162,63 @@
    ],
    [
     "2016-06-01",
-    -0.24
+    -0.23
    ],
    [
     "2016-07-01",
-    -0.26
+    -0.24
    ],
    [
     "2016-08-01",
-    -0.22
+    -0.21
    ],
    [
     "2016-09-01",
-    -0.18
+    -0.17
    ],
    [
     "2016-10-01",
-    -0.27
+    -0.25
    ],
    [
     "2016-11-01",
-    -0.39
+    -0.37
    ],
    [
     "2016-12-01",
-    -0.4
+    -0.38
    ],
    [
     "2017-01-01",
-    -0.4
+    -0.39
    ],
    [
     "2017-02-01",
-    -0.42
+    -0.41
    ],
    [
     "2017-03-01",
-    -0.43
+    -0.42
    ],
    [
     "2017-04-01",
-    -0.45
+    -0.44
    ],
    [
     "2017-05-01",
-    -0.5
+    -0.49
    ],
    [
     "2017-06-01",
-    -0.53
+    -0.52
    ],
    [
     "2017-07-01",
-    -0.57
+    -0.56
    ],
    [
     "2017-08-01",
-    -0.51
+    -0.5
    ],
    [
     "2017-09-01",
@@ -4246,7 +4234,7 @@
    ],
    [
     "2017-12-01",
-    -0.6
+    -0.59
    ],
    [
     "2018-01-01",
@@ -4258,11 +4246,11 @@
    ],
    [
     "2018-03-01",
-    -0.45
+    -0.44
    ],
    [
     "2018-04-01",
-    -0.5
+    -0.49
    ],
    [
     "2018-05-01",
@@ -4298,7 +4286,7 @@
    ],
    [
     "2019-01-01",
-    -0.5
+    -0.51
    ],
    [
     "2019-02-01",
@@ -4346,7 +4334,7 @@
    ],
    [
     "2020-01-01",
-    -0.62
+    -0.63
    ],
    [
     "2020-02-01",
@@ -4358,11 +4346,11 @@
    ],
    [
     "2020-04-01",
-    0.21
+    0.22
    ],
    [
     "2020-05-01",
-    -0.32
+    -0.31
    ],
    [
     "2020-06-01",
@@ -4382,7 +4370,7 @@
    ],
    [
     "2020-10-01",
-    -0.48
+    -0.49
    ],
    [
     "2020-11-01",
@@ -4390,7 +4378,7 @@
    ],
    [
     "2020-12-01",
-    -0.54
+    -0.55
    ],
    [
     "2021-01-01",
@@ -4402,7 +4390,7 @@
    ],
    [
     "2021-03-01",
-    -0.61
+    -0.62
    ],
    [
     "2021-04-01",
@@ -4418,7 +4406,7 @@
    ],
    [
     "2021-07-01",
-    -0.67
+    -0.68
    ],
    [
     "2021-08-01",
@@ -4434,7 +4422,7 @@
    ],
    [
     "2021-11-01",
-    -0.52
+    -0.53
    ],
    [
     "2021-12-01",
@@ -4446,7 +4434,7 @@
    ],
    [
     "2022-02-01",
-    -0.4
+    -0.39
    ],
    [
     "2022-03-01",
@@ -4494,7 +4482,7 @@
    ],
    [
     "2023-02-01",
-    -0.27
+    -0.28
    ],
    [
     "2023-03-01",
@@ -4526,7 +4514,7 @@
    ],
    [
     "2023-10-01",
-    -0.25
+    -0.26
    ],
    [
     "2023-11-01",
@@ -4542,35 +4530,35 @@
    ],
    [
     "2024-02-01",
-    -0.45
-   ],
-   [
-    "2024-03-01",
-    -0.48
-   ],
-   [
-    "2024-04-01",
     -0.46
    ],
    [
+    "2024-03-01",
+    -0.49
+   ],
+   [
+    "2024-04-01",
+    -0.47
+   ],
+   [
     "2024-05-01",
-    -0.45
+    -0.46
    ],
    [
     "2024-06-01",
-    -0.39
+    -0.4
    ],
    [
     "2024-07-01",
-    -0.36
+    -0.37
    ],
    [
     "2024-08-01",
-    -0.42
+    -0.43
    ],
    [
     "2024-09-01",
-    -0.48
+    -0.49
    ],
    [
     "2024-10-01",
@@ -4586,7 +4574,7 @@
    ],
    [
     "2025-01-01",
-    -0.53
+    -0.54
    ],
    [
     "2025-02-01",
@@ -4594,11 +4582,11 @@
    ],
    [
     "2025-03-01",
-    -0.41
+    -0.42
    ],
    [
     "2025-04-01",
-    -0.39
+    -0.4
    ],
    [
     "2025-05-01",
@@ -4606,15 +4594,15 @@
    ],
    [
     "2025-06-01",
-    -0.52
+    -0.53
    ],
    [
     "2025-07-01",
-    -0.55
+    -0.56
    ],
    [
     "2025-08-01",
-    -0.55
+    -0.56
    ],
    [
     "2025-09-01",
@@ -4634,11 +4622,11 @@
    ],
    [
     "2026-01-01",
-    -0.55
+    -0.56
    ],
    [
     "2026-02-01",
-    -0.48
+    -0.49
    ],
    [
     "2026-03-01",
@@ -4646,7 +4634,7 @@
    ],
    [
     "2026-04-01",
-    -0.47
+    -0.48
    ],
    [
     "2026-05-01",
@@ -4654,19 +4642,19 @@
    ],
    [
     "2026-06-01",
-    -0.53
+    -0.54
    ],
    [
     "2026-07-01",
-    -0.55
+    -0.56
    ],
    [
     "2026-08-01",
-    -0.53
+    -0.54
    ],
    [
     "2026-09-01",
-    -0.48
+    -0.49
    ],
    [
     "2026-10-01",
@@ -4674,7 +4662,7 @@
    ],
    [
     "2026-11-01",
-    -0.44
+    -0.43
    ]
   ],
   "claims_rise": [
@@ -9728,7 +9716,7 @@
    ],
    [
     "2026-12-01",
-    42.25
+    49.62
    ]
   ],
   "profits": [
@@ -14787,10 +14775,6 @@
   ],
   "spx_dd": [
    [
-    "2011-12-01",
-    -7.77
-   ],
-   [
     "2012-01-01",
     -3.75
    ],
@@ -15505,12 +15489,16 @@
    [
     "2026-11-01",
     -6.06
+   ],
+   [
+    "2026-12-01",
+    -5.31
    ]
   ],
   "hy": [
    [
     "2023-12-01",
-    3.57
+    3.56
    ],
    [
     "2024-01-01",
@@ -15651,6 +15639,10 @@
    [
     "2026-11-01",
     3.48
+   ],
+   [
+    "2026-12-01",
+    3.51
    ]
   ],
   "vix": [
@@ -16372,7 +16364,7 @@
    ],
    [
     "2026-12-01",
-    21.22
+    19.02
    ]
   ],
   "esi": [
@@ -17099,10 +17091,6 @@
   ],
   "ea_curve": [
    [
-    "2011-12-01",
-    2.71
-   ],
-   [
     "2012-01-01",
     2.63
    ],
@@ -17817,6 +17805,10 @@
    [
     "2026-11-01",
     0.7
+   ],
+   [
+    "2026-12-01",
+    0.66
    ]
   ],
   "bls": [
@@ -18543,10 +18535,6 @@
   ],
   "ea_sahm": [
    [
-    "2011-10-01",
-    0.4
-   ],
-   [
     "2011-11-01",
     0.5
    ],
@@ -18632,15 +18620,15 @@
    ],
    [
     "2013-08-01",
-    0.57
+    0.6
    ],
    [
     "2013-09-01",
-    0.5
+    0.53
    ],
    [
     "2013-10-01",
-    0.37
+    0.4
    ],
    [
     "2013-11-01",
@@ -18684,7 +18672,7 @@
    ],
    [
     "2014-09-01",
-    0.0
+    -0.0
    ],
    [
     "2014-10-01",
@@ -19012,7 +19000,7 @@
    ],
    [
     "2021-07-01",
-    -0.2
+    -0.23
    ],
    [
     "2021-08-01",
@@ -19024,7 +19012,7 @@
    ],
    [
     "2021-10-01",
-    -0.17
+    -0.13
    ],
    [
     "2021-11-01",
@@ -19156,7 +19144,7 @@
    ],
    [
     "2024-07-01",
-    0.0
+    -0.03
    ],
    [
     "2024-08-01",
@@ -19168,7 +19156,7 @@
    ],
    [
     "2024-10-01",
-    -0.07
+    -0.03
    ],
    [
     "2024-11-01",
@@ -19261,6 +19249,10 @@
    [
     "2026-09-01",
     0.2
+   ],
+   [
+    "2026-10-01",
+    0.23
    ]
   ],
   "cli_ea": [
@@ -20425,6 +20417,10 @@
    [
     "2026-11-01",
     87.48
+   ],
+   [
+    "2026-12-01",
+    85.52
    ]
   ],
   "cli_china": [
@@ -22590,7 +22586,7 @@
    ],
    [
     "2026-12-01",
-    -11.23
+    -11.88
    ]
   ],
   "cu_au6": [
@@ -23312,7 +23308,7 @@
    ],
    [
     "2026-12-01",
-    2.62
+    2.77
    ]
   ],
   "oil_yoy_g": [
@@ -24034,7 +24030,7 @@
    ],
    [
     "2026-12-01",
-    42.25
+    49.62
    ]
   ],
   "dxy": [
@@ -24756,18 +24752,10 @@
    ],
    [
     "2026-12-01",
-    104.19
+    104.76
    ]
   ],
   "sox_bubble": [
-   [
-    "2025-11-17",
-    21.8
-   ],
-   [
-    "2025-11-18",
-    18.8
-   ],
    [
     "2025-11-19",
     20.6
@@ -25799,6 +25787,14 @@
    [
     "2026-11-30",
     -14.5
+   ],
+   [
+    "2026-12-01",
+    -10.2
+   ],
+   [
+    "2026-12-02",
+    -12.4
    ]
   ]
  },
@@ -25809,7 +25805,7 @@
   ]
  ],
  "extra": {
-  "spy": 7344.73,
+  "spy": 7403.55,
   "oil_low52": 55.3,
   "hy_kind": "oas",
   "gas_storage": {
@@ -25824,8 +25820,8 @@
    {
     "key": "mags",
     "label": "Siete Magníficas (ETF MAGS)",
-    "value": 67.56,
-    "as_of": "2026-11-30",
+    "value": 67.745,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 2,
     "threshold": 70,
@@ -25834,14 +25830,14 @@
     "note": "Línea roja de Hartnett: pesan cerca del 40% del índice",
     "source": "Yahoo MAGS",
     "group": "tech",
-    "ma200": 66.6,
-    "ma_gap": 1.4
+    "ma200": 66.67,
+    "ma_gap": 1.6
    },
    {
     "key": "mags_ma200",
     "label": "MAGS sobre su media de 200 sesiones",
-    "value": 1.446,
-    "as_of": "2026-11-30",
+    "value": 1.619,
+    "as_of": "2026-12-02",
     "unit": "%",
     "decimals": 1,
     "threshold": 0,
@@ -25856,8 +25852,8 @@
    {
     "key": "smh",
     "label": "Semiconductores (ETF SMH)",
-    "value": 449.22,
-    "as_of": "2026-11-30",
+    "value": 456.245,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 2,
     "threshold": 520,
@@ -25866,14 +25862,14 @@
     "note": "Nivel crítico de Hartnett",
     "source": "Yahoo SMH",
     "group": "tech",
-    "ma200": 525.99,
-    "ma_gap": -14.6
+    "ma200": 526.53,
+    "ma_gap": -13.3
    },
    {
     "key": "tsm",
     "label": "Taiwan Semiconductor (TSM)",
-    "value": 365.37,
-    "as_of": "2026-11-30",
+    "value": 370.745,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 2,
     "threshold": 400,
@@ -25882,14 +25878,14 @@
     "note": "Línea roja de Hartnett; perderla con la MM200 confirma el doble techo",
     "source": "Yahoo TSM",
     "group": "tech",
-    "ma200": 402.14,
-    "ma_gap": -9.1
+    "ma200": 402.27,
+    "ma_gap": -7.8
    },
    {
     "key": "nvda",
     "label": "Nvidia",
-    "value": 152.55,
-    "as_of": "2026-11-30",
+    "value": 151.65,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 2,
     "threshold": 200,
@@ -25898,14 +25894,14 @@
     "note": "Alarma de Hartnett por debajo de 200 $",
     "source": "Yahoo NVDA",
     "group": "tech",
-    "ma200": 202.26,
-    "ma_gap": -24.6
+    "ma200": 201.96,
+    "ma_gap": -24.9
    },
    {
     "key": "nvda_ma200w",
     "label": "Nvidia frente a su media de 200 semanas",
-    "value": 152.55,
-    "as_of": "2026-11-30",
+    "value": 151.65,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 2,
     "threshold": 125.18,
@@ -25920,8 +25916,8 @@
    {
     "key": "qqq_ma200",
     "label": "Nasdaq 100 (QQQ) sobre su media de 200 sesiones",
-    "value": -3.644,
-    "as_of": "2026-11-30",
+    "value": -2.591,
+    "as_of": "2026-12-02",
     "unit": "%",
     "decimals": 1,
     "threshold": 0,
@@ -25936,8 +25932,8 @@
    {
     "key": "soxx_ma200",
     "label": "Semis (SOXX) sobre su media de 200 sesiones",
-    "value": -14.482,
-    "as_of": "2026-11-30",
+    "value": -12.437,
+    "as_of": "2026-12-02",
     "unit": "%",
     "decimals": 1,
     "threshold": 0,
@@ -25953,7 +25949,7 @@
     "key": "mag7_bear",
     "label": "Siete Magníficas en mercado bajista",
     "value": 2.0,
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-02",
     "unit": " de 7",
     "decimals": 0,
     "threshold": 4,
@@ -25968,14 +25964,14 @@
    {
     "key": "neocloud",
     "label": "Neoclouds (CoreWeave y Nebius), 1 mes",
-    "value": -32.806,
-    "as_of": "2026-11-30",
+    "value": -12.472,
+    "as_of": "2026-12-02",
     "unit": "%",
     "decimals": 1,
     "threshold": null,
     "above": null,
     "ok": null,
-    "note": "McElligott y Cárpatos: el «banco de Nvidia» financiaba a estos clientes; caen primero si se corta. Desde su máximo de 52 semanas: CoreWeave −65%, Nebius −67%",
+    "note": "McElligott y Cárpatos: el «banco de Nvidia» financiaba a estos clientes; caen primero si se corta. Desde su máximo de 52 semanas: CoreWeave −62%, Nebius −65%",
     "source": "Yahoo CRWV y NBIS",
     "group": "tech",
     "ma200": null,
@@ -25984,8 +25980,8 @@
    {
     "key": "ixg",
     "label": "Bancos del mundo (ETF IXG)",
-    "value": 128.39,
-    "as_of": "2026-11-30",
+    "value": 129.78,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 2,
     "threshold": 125,
@@ -25994,30 +25990,30 @@
     "note": "Nivel crítico de Hartnett para el sector bancario",
     "source": "Yahoo IXG",
     "group": "credit",
-    "ma200": 124.91,
-    "ma_gap": 2.8
+    "ma200": 125.01,
+    "ma_gap": 3.8
    },
    {
     "key": "mdy",
     "label": "Medianas de EE. UU. (ETF MDY)",
-    "value": 661.19,
-    "as_of": "2026-11-30",
+    "value": 670.13,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 2,
     "threshold": 666,
-    "above": false,
-    "ok": false,
+    "above": true,
+    "ok": true,
     "note": "Termómetro de la economía doméstica de Hartnett",
     "source": "Yahoo MDY",
     "group": "credit",
-    "ma200": 666.31,
-    "ma_gap": -0.8
+    "ma200": 666.54,
+    "ma_gap": 0.5
    },
    {
     "key": "jnk",
     "label": "Bonos basura (ETF JNK)",
-    "value": 91.94,
-    "as_of": "2026-11-30",
+    "value": 91.525,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 2,
     "threshold": 92,
@@ -26026,8 +26022,8 @@
     "note": "Si pierde los 92 $, aviso de contagio de crédito",
     "source": "Yahoo JNK",
     "group": "credit",
-    "ma200": 92.93,
-    "ma_gap": -1.1
+    "ma200": 92.92,
+    "ma_gap": -1.5
    },
    {
     "key": "hyper_spread",
@@ -26064,13 +26060,13 @@
    {
     "key": "spx_ma200",
     "label": "S&P 500 sobre su media de 200 sesiones",
-    "value": -0.164,
-    "as_of": "2026-11-30",
+    "value": 0.558,
+    "as_of": "2026-12-02",
     "unit": "%",
     "decimals": 1,
     "threshold": 0,
-    "above": false,
-    "ok": false,
+    "above": true,
+    "ok": true,
     "note": "Coincide con la prueba de la MM200 del MAGS",
     "source": "Yahoo ^GSPC",
     "group": "flows",
@@ -26080,8 +26076,8 @@
    {
     "key": "spx_breadth",
     "label": "S&P 500 frente a 7.323",
-    "value": 7344.73,
-    "as_of": "2026-11-30",
+    "value": 7403.55,
+    "as_of": "2026-12-02",
     "unit": "",
     "decimals": 0,
     "threshold": 7323,
@@ -26090,14 +26086,14 @@
     "note": "Hartnett: perderlo (con Europa y Reino Unido un 3-4% más abajo) llevaría la amplitud al 88%",
     "source": "Yahoo ^GSPC",
     "group": "flows",
-    "ma200": 7356.83,
-    "ma_gap": -0.2
+    "ma200": 7362.47,
+    "ma_gap": 0.6
    },
    {
     "key": "es_cta_mid",
     "label": "Futuro del S&P 500 frente a 7.606",
-    "value": 7373.0,
-    "as_of": "2026-12-01",
+    "value": 7411.25,
+    "as_of": "2026-12-02",
     "unit": "",
     "decimals": 0,
     "threshold": 7606,
@@ -26106,14 +26102,14 @@
     "note": "Cárpatos: por debajo entran ventas medias de los CTA",
     "source": "Yahoo ES=F",
     "group": "flows",
-    "ma200": 7388.35,
-    "ma_gap": -0.2
+    "ma200": 7391.31,
+    "ma_gap": 0.3
    },
    {
     "key": "es_cta_long",
     "label": "Futuro del S&P 500 frente a 7.450",
-    "value": 7373.0,
-    "as_of": "2026-12-01",
+    "value": 7411.25,
+    "as_of": "2026-12-02",
     "unit": "",
     "decimals": 0,
     "threshold": 7450,
@@ -26128,8 +26124,8 @@
    {
     "key": "nq_res",
     "label": "Futuro del Nasdaq 100 frente a 28.580",
-    "value": 27178.75,
-    "as_of": "2026-12-01",
+    "value": 27358.5,
+    "as_of": "2026-12-02",
     "unit": "",
     "decimals": 0,
     "threshold": 28580,
@@ -26138,14 +26134,14 @@
     "note": "Cárpatos: resistencia infranqueable a corto plazo (la sitúa en la MM200)",
     "source": "Yahoo NQ=F",
     "group": "flows",
-    "ma200": 28249.04,
-    "ma_gap": -3.8
+    "ma200": 28263.91,
+    "ma_gap": -3.2
    },
    {
     "key": "nq_fibo",
     "label": "Futuro del Nasdaq 100 frente a 29.640",
-    "value": 27178.75,
-    "as_of": "2026-12-01",
+    "value": 27358.5,
+    "as_of": "2026-12-02",
     "unit": "",
     "decimals": 0,
     "threshold": 29640,
@@ -26160,14 +26156,14 @@
    {
     "key": "vol_ctl",
     "label": "S&P 500: sesiones fuera de ±0,5% (de las 10 últimas)",
-    "value": 7.0,
-    "as_of": "2026-11-30",
+    "value": 6.0,
+    "as_of": "2026-12-02",
     "unit": " de 10",
     "decimals": 0,
     "threshold": null,
     "above": null,
     "ok": null,
-    "note": "Fondos de control de volatilidad: cada sesión de más de ±0,5% les obliga a vender al día siguiente; dentro del rango se quedan quietos. Última sesión +0,65%; volatilidad realizada a 21 sesiones, 32%",
+    "note": "Fondos de control de volatilidad: cada sesión de más de ±0,5% les obliga a vender al día siguiente; dentro del rango se quedan quietos. Última sesión −0,01%; volatilidad realizada a 21 sesiones, 31%",
     "source": "Yahoo ^GSPC",
     "group": "flows",
     "ma200": null,
@@ -26176,8 +26172,8 @@
    {
     "key": "rsp_spy_1m",
     "label": "Equiponderado (RSP) frente al S&P 500, 1 mes",
-    "value": 3.673,
-    "as_of": "2026-11-30",
+    "value": 1.664,
+    "as_of": "2026-12-02",
     "unit": " pp",
     "decimals": 1,
     "threshold": 0,
@@ -26192,8 +26188,8 @@
    {
     "key": "vflo_spy_1m",
     "label": "Empresas con caja libre (VFLO) frente al S&P 500, 1 mes",
-    "value": -1.731,
-    "as_of": "2026-11-30",
+    "value": -3.317,
+    "as_of": "2026-12-02",
     "unit": " pp",
     "decimals": 1,
     "threshold": 0,
@@ -26208,8 +26204,8 @@
    {
     "key": "def_tech_1m",
     "label": "Defensivos frente a tecnología, 1 mes",
-    "value": 12.533,
-    "as_of": "2026-11-30",
+    "value": 5.267,
+    "as_of": "2026-12-02",
     "unit": " pp",
     "decimals": 1,
     "threshold": 0,
@@ -26224,8 +26220,8 @@
    {
     "key": "aapl_corr",
     "label": "Correlación Apple–Nasdaq 100 (21 sesiones)",
-    "value": 0.563,
-    "as_of": "2026-11-30",
+    "value": 0.514,
+    "as_of": "2026-12-02",
     "unit": "",
     "decimals": 2,
     "threshold": 0,
@@ -26256,24 +26252,24 @@
    {
     "key": "dxy",
     "label": "Dólar (DXY)",
-    "value": 104.191,
-    "as_of": "2026-12-01",
+    "value": 104.809,
+    "as_of": "2026-12-02",
     "unit": "",
     "decimals": 2,
-    "threshold": 100.22,
+    "threshold": 100.26,
     "above": true,
     "ok": false,
-    "note": "Hartnett: tan fuerte que es una «bola de demolición» para el riesgo; su tercera condición es que baje (umbral = su MM200) · +2,3% en un mes",
+    "note": "Hartnett: tan fuerte que es una «bola de demolición» para el riesgo; su tercera condición es que baje (umbral = su MM200) · +3,0% en un mes",
     "source": "Yahoo DX-Y.NYB",
     "group": "macro",
-    "ma200": 100.22,
-    "ma_gap": 4.0
+    "ma200": 100.26,
+    "ma_gap": 4.5
    },
    {
     "key": "gold",
     "label": "Oro: soporte",
-    "value": 3681.2,
-    "as_of": "2026-12-01",
+    "value": 3669.5,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 0,
     "threshold": 3880,
@@ -26282,14 +26278,14 @@
     "note": "Soporte de 3.880-4.000 $ (media de 100 semanas: 3.944 $). Hartnett: acumular oro antes del pulso por el techo de deuda",
     "source": "Yahoo GC=F",
     "group": "macro",
-    "ma200": 4402.44,
-    "ma_gap": -16.4
+    "ma200": 4395.99,
+    "ma_gap": -16.5
    },
    {
     "key": "gold_res",
     "label": "Oro: cierre semanal frente a 4.155 $",
-    "value": 3681.2,
-    "as_of": "2026-12-01",
+    "value": 3669.5,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 0,
     "threshold": 4155,
@@ -26304,8 +26300,8 @@
    {
     "key": "brent",
     "label": "Petróleo Brent",
-    "value": 88.97,
-    "as_of": "2026-12-01",
+    "value": 92.37,
+    "as_of": "2026-12-02",
     "unit": " $",
     "decimals": 1,
     "threshold": 70,
@@ -26321,7 +26317,7 @@
     "key": "bond_30y",
     "label": "Bono del Tesoro a 30 años",
     "value": 5.31,
-    "as_of": "2026-11-30",
+    "as_of": null,
     "unit": "%",
     "decimals": 2,
     "threshold": 5.0,
@@ -26386,51 +26382,51 @@
    {
     "ticker": "AAPL",
     "name": "Apple",
-    "dd52": -1.3,
-    "ma200": 16.1,
-    "m1": 1.5
+    "dd52": -2.1,
+    "ma200": 14.8,
+    "m1": 3.9
    },
    {
     "ticker": "MSFT",
     "name": "Microsoft",
-    "dd52": -12.2,
-    "ma200": 9.7,
-    "m1": -7.9
+    "dd52": -15.0,
+    "ma200": 6.0,
+    "m1": -6.8
    },
    {
     "ticker": "GOOGL",
     "name": "Alphabet",
-    "dd52": -26.6,
-    "ma200": -12.1,
-    "m1": 4.0
+    "dd52": -27.0,
+    "ma200": -12.6,
+    "m1": 5.2
    },
    {
     "ticker": "AMZN",
     "name": "Amazon",
-    "dd52": -8.9,
-    "ma200": 5.0,
-    "m1": 6.1
+    "dd52": -7.7,
+    "ma200": 6.2,
+    "m1": 6.8
    },
    {
     "ticker": "META",
     "name": "Meta",
-    "dd52": -18.5,
-    "ma200": 1.1,
-    "m1": 1.4
+    "dd52": -17.1,
+    "ma200": 2.9,
+    "m1": 6.3
    },
    {
     "ticker": "NVDA",
     "name": "Nvidia",
-    "dd52": -36.2,
-    "ma200": -24.6,
-    "m1": -28.6
+    "dd52": -36.6,
+    "ma200": -24.9,
+    "m1": -24.9
    },
    {
     "ticker": "TSLA",
     "name": "Tesla",
-    "dd52": -15.5,
-    "ma200": 8.6,
-    "m1": 2.6
+    "dd52": -13.7,
+    "ma200": 10.9,
+    "m1": 4.7
    }
   ],
   "mag7_bear": 2,
@@ -26452,27 +26448,27 @@
     {
      "key": "oil",
      "label": "Petróleo por debajo de 70 $",
-     "value": 88.97,
-     "as_of": "2026-12-01",
+     "value": 92.37,
+     "as_of": "2026-12-02",
      "unit": " $",
      "decimals": 1,
      "threshold": 70,
      "op": "<",
      "met": false,
-     "note": "Brent; el WTI está en 83,2 $. Con él da por superado el shock de inflación (13-nov: baja el listón de 80 a 70 $)",
+     "note": "Brent; el WTI está en 86,6 $. Con él da por superado el shock de inflación (13-nov: baja el listón de 80 a 70 $)",
      "source": "FRED + Yahoo BZ=F"
     },
     {
      "key": "dollar",
      "label": "Dólar a la baja (DXY bajo su MM200)",
-     "value": 3.961,
-     "as_of": "2026-12-01",
+     "value": 4.535,
+     "as_of": "2026-12-02",
      "unit": "%",
      "decimals": 1,
      "threshold": 0,
      "op": "<",
      "met": false,
-     "note": "DXY 104,19, MM200 100,22; +2,3% en un mes. Hoy es una «bola de demolición» para el riesgo",
+     "note": "DXY 104,81, MM200 100,26; +3,0% en un mes. Hoy es una «bola de demolición» para el riesgo",
      "source": "Yahoo DX-Y.NYB"
     }
    ],
@@ -26480,21 +26476,21 @@
     {
      "key": "breadth",
      "label": "Regla de amplitud global en el 88%",
-     "value": 69.0,
-     "as_of": "2026-11-30",
+     "value": 52.4,
+     "as_of": "2026-12-02",
      "unit": "%",
      "decimals": 0,
      "threshold": 88,
      "op": ">=",
      "met": false,
-     "note": "29 de 42 bolsas por debajo de su MM50 y su MM200",
+     "note": "22 de 42 bolsas por debajo de su MM50 y su MM200",
      "source": "Yahoo, ETF de países MSCI"
     },
     {
      "key": "semis",
      "label": "Semiconductores un 20% o más bajo su MM200",
-     "value": -13.8,
-     "as_of": "2026-11-30",
+     "value": -12.0,
+     "as_of": "2026-12-02",
      "unit": "%",
      "decimals": 1,
      "threshold": -20,
@@ -26525,90 +26521,111 @@
     "Hartnett sigue defensivo: no se cumple ninguna de las seis señales."
    ],
    "breadth": {
-    "value": 69.0,
-    "date": "2026-11-30",
+    "value": 52.4,
+    "date": "2026-12-02",
     "n": 42,
-    "below": 29,
-    "need": 8,
+    "below": 22,
+    "need": 15,
     "closest": [
      [
-      "Hong Kong",
-      -0.0
+      "Canadá",
+      -0.1
      ],
      [
-      "EE. UU.",
-      -0.2
+      "Australia",
+      -0.3
+     ],
+     [
+      "Noruega",
+      -0.6
+     ],
+     [
+      "Arabia Saudí",
+      -0.6
+     ],
+     [
+      "Indonesia",
+      -0.8
      ],
      [
       "Suecia",
-      -0.4
+      -0.9
      ],
      [
-      "Polonia",
-      -0.5
-     ],
-     [
-      "Bélgica",
-      -0.7
+      "EE. UU.",
+      -0.9
      ],
      [
       "Kuwait",
-      -0.7
+      -1.1
      ],
      [
-      "Grecia",
+      "Hong Kong",
+      -1.2
+     ],
+     [
+      "Francia",
       -1.3
      ],
      [
-      "Suiza",
+      "Reino Unido",
+      -1.5
+     ],
+     [
+      "Polonia",
       -3.0
      ],
      [
+      "Suiza",
+      -3.4
+     ],
+     [
       "Irlanda",
-      -3.1
+      -3.7
+     ],
+     [
+      "Bélgica",
+      -4.5
+     ],
+     [
+      "Grecia",
+      -4.5
      ],
      [
       "Dinamarca",
-      -3.5
-     ],
-     [
-      "Catar",
-      -7.4
+      -4.7
      ],
      [
       "India",
-      -8.6
+      -6.9
+     ],
+     [
+      "Catar",
+      -7.8
      ],
      [
       "Emiratos",
-      -14.8
+      -15.1
      ]
     ],
     "below_names": [
      "Alemania",
-     "Arabia Saudí",
-     "Australia",
      "Austria",
      "Brasil",
-     "Canadá",
      "Chile",
      "China",
      "Corea",
      "España",
      "Filipinas",
      "Finlandia",
-     "Francia",
-     "Indonesia",
      "Israel",
      "Italia",
      "Japón",
      "Malasia",
      "México",
-     "Noruega",
      "Nueva Zelanda",
      "Países Bajos",
      "Perú",
-     "Reino Unido",
      "Singapur",
      "Sudáfrica",
      "Tailandia",
@@ -26669,13 +26686,13 @@
     ]
    },
    "semis": {
-    "value": -13.8,
-    "date": "2026-11-30",
-    "price": 9439.0,
-    "ma200": 10947.0,
+    "value": -12.0,
+    "date": "2026-12-02",
+    "price": 9644.0,
+    "ma200": 10963.0,
     "min_1y": -23.0,
     "min_1y_date": "2026-11-20",
-    "need_pct": -7.2,
+    "need_pct": -9.1,
     "signals": [
      {
       "date": "1996-01-09",
@@ -26770,47 +26787,47 @@
     "from": 3.75,
     "to": 4.0,
     "level": 4.0,
-    "as_of": "2026-11-30"
+    "as_of": "2026-12-02"
    },
    "debt": {
-    "date": "2026-11-27",
-    "subject_bn": 40619.0,
+    "date": "2026-11-30",
+    "subject_bn": 40704.0,
     "limit_bn": 41104.0,
-    "headroom_bn": 485.0,
-    "pace_bn_day": 7.72,
-    "projected": "2027-01-28",
+    "headroom_bn": 399.0,
+    "pace_bn_day": 8.66,
+    "projected": "2027-01-15",
     "deadline": "2027-02-01",
     "congress": "2027-01-03",
-    "gold": 3681.0,
-    "gold_3m": -16.3
+    "gold": 3670.0,
+    "gold_3m": -16.9
    },
-   "spx_to_7323": -0.3,
+   "spx_to_7323": -1.1,
    "scenarios": {
-    "spx": 7344.73,
-    "date": "2026-11-30",
+    "spx": 7403.55,
+    "date": "2026-12-02",
     "bull": {
      "target": 8000,
-     "dist": 8.9,
+     "dist": 8.1,
      "items": [
       {
        "label": "El S&P 500 equiponderado (RSP) vuelve a máximos",
        "met": false,
-       "value": "−2,5%",
-       "note": "RSP 217,70 $; máximo de 2 años 223,33 $ el 4 nov 2026",
-       "as_of": "2026-11-30"
+       "value": "−1,6%",
+       "note": "RSP 219,81 $; máximo de 2 años 223,33 $ el 4 nov 2026",
+       "as_of": "2026-12-02"
       },
       {
        "label": "Las grandes tecnológicas aguantan su MM200 (MAGS)",
        "met": true,
-       "value": "+1,4%",
+       "value": "+1,6%",
        "note": "MAGS sobre su media de 200 sesiones",
-       "as_of": "2026-11-30"
+       "as_of": "2026-12-02"
       },
       {
        "label": "La cumbre EE. UU.-China-Rusia confirma el pico del petróleo",
        "met": null,
-       "value": "−24,4%",
-       "note": "Pendiente: la cumbre EE. UU.-China-Rusia todavía no ha confirmado el pico del petróleo. Brent 89,0 $ frente a su máximo de 6 meses, 117,6 $ el 30 oct 2026",
+       "value": "−21,5%",
+       "note": "Pendiente: la cumbre EE. UU.-China-Rusia todavía no ha confirmado el pico del petróleo. Brent 92,4 $ frente a su máximo de 6 meses, 117,6 $ el 30 oct 2026",
        "as_of": "2026-11-13"
       }
      ],
@@ -26818,7 +26835,7 @@
     },
     "bear": {
      "target": 7000,
-     "dist": -4.7,
+     "dist": -5.5,
      "items": [
       {
        "label": "La liquidez global sigue retirándose",
@@ -26830,26 +26847,26 @@
       {
        "label": "El dólar sigue subiendo",
        "met": true,
-       "value": "+2,3%",
-       "note": "DXY en un mes; hoy 104,19, un +4,0% frente a su MM200",
-       "as_of": "2026-12-01"
+       "value": "+3,0%",
+       "note": "DXY en un mes; hoy 104,81, un +4,5% frente a su MM200",
+       "as_of": "2026-12-02"
       },
       {
        "label": "Error de política: suben tipos en plena desaceleración",
        "met": false,
-       "value": "42 subidas · score 14",
+       "value": "42 subidas · score 15",
        "note": "Subidas de bancos centrales en 6 meses (30 oct 2026) y score de recesión de EE. UU. (desaceleración = 35 o más). Fed 4,00%; último movimiento, subida el 17 sept 2026.",
-       "as_of": "2026-11-30"
+       "as_of": "2026-12-02"
       },
       {
        "label": "Se amplían los diferenciales de crédito",
-       "met": true,
-       "value": "+42 pb",
-       "note": "High yield (OAS) en un mes; hoy 3,68%. Ampliación = +25 pb o más",
-       "as_of": "2026-11-27"
+       "met": false,
+       "value": "+8 pb",
+       "note": "High yield (OAS) en un mes; hoy 3,51%. Ampliación = +25 pb o más",
+       "as_of": "2026-12-01"
       }
      ],
-     "n": 3
+     "n": 2
     },
     "alarms": {
      "target": 6666,
@@ -26857,9 +26874,9 @@
       {
        "label": "El S&P 500 cae por debajo de 6.845",
        "met": false,
-       "value": "7.345",
-       "note": "Su cierre de 2025; el nivel queda a −6,8% de hoy",
-       "as_of": "2026-11-30"
+       "value": "7.404",
+       "note": "Su cierre de 2025; el nivel queda a −7,5% de hoy",
+       "as_of": "2026-12-02"
       },
       {
        "label": "Las peticiones semanales de paro pasan de 250.000",
@@ -26871,9 +26888,9 @@
       {
        "label": "El diferencial del grado de inversión pasa de 100 pb",
        "met": false,
-       "value": "97 pb",
-       "note": "OAS de ICE BofA (FRED BAMLC0A0CM); +8 pb en un mes",
-       "as_of": "2026-11-27"
+       "value": "95 pb",
+       "note": "OAS de ICE BofA (FRED BAMLC0A0CM); +1 pb en un mes",
+       "as_of": "2026-12-01"
       }
      ],
      "n": 0
@@ -26890,10 +26907,10 @@
      ],
      "since": "2026-11-13",
      "note": "pulso por el techo de deuda del 1-feb",
-     "last": "2026-12-01",
-     "r_since": -2.4,
-     "r_1m": -0.8,
-     "r_3m": -12.1
+     "last": "2026-12-02",
+     "r_since": -3.5,
+     "r_1m": -5.8,
+     "r_3m": -13.7
     },
     {
      "label": "Bonos de grado de inversión antes que acciones tecnológicas",
@@ -26905,10 +26922,10 @@
      ],
      "since": "2026-11-13",
      "note": "aproximación: LQD es todo el grado de inversión, no solo tecnológicas",
-     "last": "2026-11-30",
-     "r_since": 6.1,
-     "r_1m": 14.4,
-     "r_3m": 12.2
+     "last": "2026-12-02",
+     "r_since": 3.9,
+     "r_1m": 5.2,
+     "r_3m": 9.2
     },
     {
      "label": "Bolsa europea",
@@ -26920,10 +26937,10 @@
      ],
      "since": "2026-11-13",
      "note": null,
-     "last": "2026-11-30",
-     "r_since": -1.2,
-     "r_1m": 1.7,
-     "r_3m": -2.3
+     "last": "2026-12-02",
+     "r_since": -0.9,
+     "r_1m": -0.1,
+     "r_3m": -1.6
     },
     {
      "label": "Tecnología china",
@@ -26935,10 +26952,10 @@
      ],
      "since": "2026-11-13",
      "note": "sin los cuellos de botella eléctricos de EE. UU.",
-     "last": "2026-11-30",
-     "r_since": -1.6,
-     "r_1m": 3.8,
-     "r_3m": -7.3
+     "last": "2026-12-02",
+     "r_since": -3.4,
+     "r_1m": -4.9,
+     "r_3m": -9.6
     },
     {
      "label": "Pequeñas compañías frente a los monopolios",
@@ -26950,10 +26967,10 @@
      ],
      "since": "2026-11-13",
      "note": null,
-     "last": "2026-11-30",
-     "r_since": 0.2,
-     "r_1m": -0.6,
-     "r_3m": -5.0
+     "last": "2026-12-02",
+     "r_since": 1.0,
+     "r_1m": -0.3,
+     "r_3m": -4.2
     },
     {
      "label": "Constructoras de viviendas frente a los monopolios",
@@ -26965,10 +26982,10 @@
      ],
      "since": "2026-11-13",
      "note": null,
-     "last": "2026-11-30",
-     "r_since": 4.0,
-     "r_1m": 7.6,
-     "r_3m": 4.2
+     "last": "2026-12-02",
+     "r_since": 2.1,
+     "r_1m": -1.7,
+     "r_3m": 4.4
     },
     {
      "label": "Consumo discrecional y salud frente a energía",
@@ -26981,10 +26998,10 @@
      ],
      "since": "2026-11-13",
      "note": null,
-     "last": "2026-11-30",
-     "r_since": 2.9,
-     "r_1m": 11.0,
-     "r_3m": 7.8
+     "last": "2026-12-02",
+     "r_since": 0.9,
+     "r_1m": 6.2,
+     "r_3m": 7.6
     },
     {
      "label": "Oro frente a petróleo",
@@ -26996,10 +27013,10 @@
      ],
      "since": "2026-11-06",
      "note": "corto en crudo para el 1S desde el Flow Show del 6-nov; el 20-nov, oro frente a petróleo como cobertura del techo de deuda",
-     "last": "2026-12-01",
-     "r_since": -0.2,
-     "r_1m": 18.7,
-     "r_3m": -10.3
+     "last": "2026-12-02",
+     "r_since": -4.0,
+     "r_1m": 4.2,
+     "r_3m": -13.5
     },
     {
      "label": "Bonos del Tesoro frente a las grandes tecnológicas",
@@ -27011,10 +27028,10 @@
      ],
      "since": "2026-11-20",
      "note": "aproximación: Tesoro a 7-10 años; los bonos van mejor con aterrizaje suave que con recesión",
-     "last": "2026-11-30",
-     "r_since": -9.6,
-     "r_1m": 3.8,
-     "r_3m": 1.6
+     "last": "2026-12-02",
+     "r_since": -11.2,
+     "r_1m": -0.5,
+     "r_3m": 0.3
     },
     {
      "label": "Bonos del Tesoro a largo plazo frente a la bolsa",
@@ -27026,10 +27043,10 @@
      ],
      "since": "2026-11-27",
      "note": "perspectivas 2027: fin de «todo menos bonos»; Tesoro a más de 20 años",
-     "last": "2026-11-30",
-     "r_since": -0.3,
-     "r_1m": 5.2,
-     "r_3m": 4.2
+     "last": "2026-12-02",
+     "r_since": -3.2,
+     "r_1m": -0.5,
+     "r_3m": 1.4
     },
     {
      "label": "China frente a la bolsa mundial",
@@ -27041,23 +27058,15 @@
      ],
      "since": "2026-11-27",
      "note": "perspectivas 2027: fin de «todo menos China»",
-     "last": "2026-11-30",
-     "r_since": -1.1,
-     "r_1m": 2.1,
-     "r_3m": -7.1
+     "last": "2026-12-02",
+     "r_since": -2.6,
+     "r_1m": -2.3,
+     "r_3m": -8.4
     }
    ]
   },
   "charts": {
    "mags": [
-    [
-     "2025-11-17",
-     63.81
-    ],
-    [
-     "2025-11-18",
-     62.62
-    ],
     [
      "2025-11-19",
      63.13
@@ -28089,17 +28098,17 @@
     [
      "2026-11-30",
      67.56
+    ],
+    [
+     "2026-12-01",
+     68.39
+    ],
+    [
+     "2026-12-02",
+     67.75
     ]
    ],
    "smh": [
-    [
-     "2025-11-17",
-     339.24
-    ],
-    [
-     "2025-11-18",
-     332.26
-    ],
     [
      "2025-11-19",
      338.39
@@ -29131,17 +29140,17 @@
     [
      "2026-11-30",
      449.22
+    ],
+    [
+     "2026-12-01",
+     467.13
+    ],
+    [
+     "2026-12-02",
+     456.24
     ]
    ],
    "qqq_ma200": [
-    [
-     "2025-11-17",
-     11.5
-    ],
-    [
-     "2025-11-18",
-     10.1
-    ],
     [
      "2025-11-19",
      10.7
@@ -30173,13 +30182,17 @@
     [
      "2026-11-30",
      -3.6
+    ],
+    [
+     "2026-12-01",
+     -2.0
+    ],
+    [
+     "2026-12-02",
+     -2.6
     ]
    ],
    "gold": [
-    [
-     "2025-11-18",
-     4066.0
-    ],
     [
      "2025-11-19",
      4083.0
@@ -31214,1060 +31227,1056 @@
     ],
     [
      "2026-12-01",
-     3681.0
+     3628.0
+    ],
+    [
+     "2026-12-02",
+     3670.0
     ]
    ],
    "rsp_spy": [
     [
-     "2025-11-17",
-     100.0
-    ],
-    [
-     "2025-11-18",
-     100.9
-    ],
-    [
      "2025-11-19",
-     100.2
+     100.0
     ],
     [
      "2025-11-20",
-     100.5
+     100.3
     ],
     [
      "2025-11-21",
-     101.5
+     101.3
     ],
     [
      "2025-11-24",
-     100.4
+     100.2
     ],
     [
      "2025-11-25",
-     100.9
-    ],
-    [
-     "2025-11-26",
-     100.9
-    ],
-    [
-     "2025-11-28",
-     100.9
-    ],
-    [
-     "2025-12-01",
      100.7
     ],
     [
+     "2025-11-26",
+     100.7
+    ],
+    [
+     "2025-11-28",
+     100.7
+    ],
+    [
+     "2025-12-01",
+     100.5
+    ],
+    [
      "2025-12-02",
-     100.4
+     100.2
     ],
     [
      "2025-12-03",
-     100.8
+     100.6
     ],
     [
      "2025-12-04",
-     100.8
+     100.6
     ],
     [
      "2025-12-05",
-     100.8
+     100.6
     ],
     [
      "2025-12-08",
-     100.5
+     100.3
     ],
     [
      "2025-12-09",
-     100.4
+     100.2
     ],
     [
      "2025-12-10",
-     101.2
+     100.9
     ],
     [
      "2025-12-11",
-     101.7
-    ],
-    [
-     "2025-12-12",
-     102.1
-    ],
-    [
-     "2025-12-15",
-     102.4
-    ],
-    [
-     "2025-12-16",
-     102.0
-    ],
-    [
-     "2025-12-17",
-     102.8
-    ],
-    [
-     "2025-12-18",
-     102.3
-    ],
-    [
-     "2025-12-19",
-     101.7
-    ],
-    [
-     "2025-12-22",
-     101.9
-    ],
-    [
-     "2025-12-23",
-     101.2
-    ],
-    [
-     "2025-12-24",
-     101.2
-    ],
-    [
-     "2025-12-26",
-     101.2
-    ],
-    [
-     "2025-12-29",
-     101.4
-    ],
-    [
-     "2025-12-30",
-     101.4
-    ],
-    [
-     "2025-12-31",
-     101.2
-    ],
-    [
-     "2026-01-02",
-     101.7
-    ],
-    [
-     "2026-01-05",
-     102.0
-    ],
-    [
-     "2026-01-06",
-     102.6
-    ],
-    [
-     "2026-01-07",
-     101.8
-    ],
-    [
-     "2026-01-08",
-     102.7
-    ],
-    [
-     "2026-01-09",
-     102.6
-    ],
-    [
-     "2026-01-12",
-     102.5
-    ],
-    [
-     "2026-01-13",
-     102.7
-    ],
-    [
-     "2026-01-14",
-     103.7
-    ],
-    [
-     "2026-01-15",
-     103.9
-    ],
-    [
-     "2026-01-16",
-     103.7
-    ],
-    [
-     "2026-01-20",
-     104.3
-    ],
-    [
-     "2026-01-21",
-     104.9
-    ],
-    [
-     "2026-01-22",
-     104.4
-    ],
-    [
-     "2026-01-23",
-     103.9
-    ],
-    [
-     "2026-01-26",
-     103.7
-    ],
-    [
-     "2026-01-27",
-     103.1
-    ],
-    [
-     "2026-01-28",
-     102.8
-    ],
-    [
-     "2026-01-29",
-     103.1
-    ],
-    [
-     "2026-01-30",
-     103.2
-    ],
-    [
-     "2026-02-02",
-     103.2
-    ],
-    [
-     "2026-02-03",
-     103.8
-    ],
-    [
-     "2026-02-04",
-     105.2
-    ],
-    [
-     "2026-02-05",
-     105.6
-    ],
-    [
-     "2026-02-06",
-     105.6
-    ],
-    [
-     "2026-02-09",
-     105.1
-    ],
-    [
-     "2026-02-10",
-     105.8
-    ],
-    [
-     "2026-02-11",
-     106.0
-    ],
-    [
-     "2026-02-12",
-     106.2
-    ],
-    [
-     "2026-02-13",
-     107.3
-    ],
-    [
-     "2026-02-17",
-     106.9
-    ],
-    [
-     "2026-02-18",
-     106.9
-    ],
-    [
-     "2026-02-19",
-     107.0
-    ],
-    [
-     "2026-02-20",
-     106.7
-    ],
-    [
-     "2026-02-23",
-     106.6
-    ],
-    [
-     "2026-02-24",
-     106.7
-    ],
-    [
-     "2026-02-25",
-     105.9
-    ],
-    [
-     "2026-02-26",
-     107.0
-    ],
-    [
-     "2026-02-27",
-     107.7
-    ],
-    [
-     "2026-03-02",
-     107.4
-    ],
-    [
-     "2026-03-03",
-     107.1
-    ],
-    [
-     "2026-03-04",
-     106.7
-    ],
-    [
-     "2026-03-05",
-     106.1
-    ],
-    [
-     "2026-03-06",
-     106.2
-    ],
-    [
-     "2026-03-09",
-     105.6
-    ],
-    [
-     "2026-03-10",
-     105.0
-    ],
-    [
-     "2026-03-11",
-     104.8
-    ],
-    [
-     "2026-03-12",
-     104.7
-    ],
-    [
-     "2026-03-13",
-     105.3
-    ],
-    [
-     "2026-03-16",
-     105.0
-    ],
-    [
-     "2026-03-17",
-     105.3
-    ],
-    [
-     "2026-03-18",
-     105.4
-    ],
-    [
-     "2026-03-19",
-     105.6
-    ],
-    [
-     "2026-03-20",
-     105.6
-    ],
-    [
-     "2026-03-23",
-     105.6
-    ],
-    [
-     "2026-03-24",
-     106.1
-    ],
-    [
-     "2026-03-25",
-     106.0
-    ],
-    [
-     "2026-03-26",
-     106.9
-    ],
-    [
-     "2026-03-27",
-     107.3
-    ],
-    [
-     "2026-03-30",
-     107.4
-    ],
-    [
-     "2026-03-31",
-     106.5
-    ],
-    [
-     "2026-04-01",
-     106.1
-    ],
-    [
-     "2026-04-02",
-     106.3
-    ],
-    [
-     "2026-04-06",
-     106.2
-    ],
-    [
-     "2026-04-07",
-     106.0
-    ],
-    [
-     "2026-04-08",
-     105.7
-    ],
-    [
-     "2026-04-09",
-     105.2
-    ],
-    [
-     "2026-04-10",
-     104.5
-    ],
-    [
-     "2026-04-13",
-     104.6
-    ],
-    [
-     "2026-04-14",
-     103.8
-    ],
-    [
-     "2026-04-15",
-     103.0
-    ],
-    [
-     "2026-04-16",
-     103.2
-    ],
-    [
-     "2026-04-17",
-     103.3
-    ],
-    [
-     "2026-04-20",
-     103.8
-    ],
-    [
-     "2026-04-21",
-     103.8
-    ],
-    [
-     "2026-04-22",
-     102.8
-    ],
-    [
-     "2026-04-23",
-     103.2
-    ],
-    [
-     "2026-04-24",
-     102.1
-    ],
-    [
-     "2026-04-27",
-     101.9
-    ],
-    [
-     "2026-04-28",
-     101.8
-    ],
-    [
-     "2026-04-29",
-     101.7
-    ],
-    [
-     "2026-04-30",
-     102.2
-    ],
-    [
-     "2026-05-01",
-     101.6
-    ],
-    [
-     "2026-05-04",
-     101.4
-    ],
-    [
-     "2026-05-05",
-     101.4
-    ],
-    [
-     "2026-05-06",
-     100.8
-    ],
-    [
-     "2026-05-07",
-     100.4
-    ],
-    [
-     "2026-05-08",
-     99.9
-    ],
-    [
-     "2026-05-11",
-     99.6
-    ],
-    [
-     "2026-05-12",
-     99.7
-    ],
-    [
-     "2026-05-13",
-     98.7
-    ],
-    [
-     "2026-05-14",
-     98.3
-    ],
-    [
-     "2026-05-15",
-     98.4
-    ],
-    [
-     "2026-05-18",
-     99.1
-    ],
-    [
-     "2026-05-19",
-     99.2
-    ],
-    [
-     "2026-05-20",
-     99.3
-    ],
-    [
-     "2026-05-21",
-     99.5
-    ],
-    [
-     "2026-05-22",
-     100.0
-    ],
-    [
-     "2026-05-26",
-     99.9
-    ],
-    [
-     "2026-05-27",
-     99.8
-    ],
-    [
-     "2026-05-28",
-     99.6
-    ],
-    [
-     "2026-05-29",
-     99.7
-    ],
-    [
-     "2026-06-01",
-     99.6
-    ],
-    [
-     "2026-06-02",
-     99.8
-    ],
-    [
-     "2026-06-03",
-     100.1
-    ],
-    [
-     "2026-06-04",
-     100.5
-    ],
-    [
-     "2026-06-05",
-     101.7
-    ],
-    [
-     "2026-06-08",
-     101.4
-    ],
-    [
-     "2026-06-09",
-     102.5
-    ],
-    [
-     "2026-06-10",
-     102.8
-    ],
-    [
-     "2026-06-11",
-     102.6
-    ],
-    [
-     "2026-06-12",
-     103.0
-    ],
-    [
-     "2026-06-15",
-     101.8
-    ],
-    [
-     "2026-06-16",
-     102.1
-    ],
-    [
-     "2026-06-17",
-     101.8
-    ],
-    [
-     "2026-06-18",
-     101.2
-    ],
-    [
-     "2026-06-22",
-     101.8
-    ],
-    [
-     "2026-06-23",
-     102.9
-    ],
-    [
-     "2026-06-24",
-     103.7
-    ],
-    [
-     "2026-06-25",
-     104.2
-    ],
-    [
-     "2026-06-26",
-     104.3
-    ],
-    [
-     "2026-06-29",
-     103.9
-    ],
-    [
-     "2026-06-30",
-     103.0
-    ],
-    [
-     "2026-07-01",
-     103.4
-    ],
-    [
-     "2026-07-02",
-     104.3
-    ],
-    [
-     "2026-07-06",
-     103.4
-    ],
-    [
-     "2026-07-07",
-     103.8
-    ],
-    [
-     "2026-07-08",
-     102.9
-    ],
-    [
-     "2026-07-09",
-     102.7
-    ],
-    [
-     "2026-07-10",
-     102.6
-    ],
-    [
-     "2026-07-13",
-     103.4
-    ],
-    [
-     "2026-07-14",
-     102.6
-    ],
-    [
-     "2026-07-15",
-     102.0
-    ],
-    [
-     "2026-07-16",
-     103.5
-    ],
-    [
-     "2026-07-17",
-     103.8
-    ],
-    [
-     "2026-07-20",
-     103.5
-    ],
-    [
-     "2026-07-21",
-     102.8
-    ],
-    [
-     "2026-07-22",
-     102.9
-    ],
-    [
-     "2026-07-23",
-     103.8
-    ],
-    [
-     "2026-07-24",
-     104.5
-    ],
-    [
-     "2026-07-27",
-     105.2
-    ],
-    [
-     "2026-07-28",
-     106.2
-    ],
-    [
-     "2026-07-29",
-     106.9
-    ],
-    [
-     "2026-07-30",
-     105.0
-    ],
-    [
-     "2026-07-31",
-     104.0
-    ],
-    [
-     "2026-08-03",
-     103.6
-    ],
-    [
-     "2026-08-04",
-     103.2
-    ],
-    [
-     "2026-08-05",
-     103.2
-    ],
-    [
-     "2026-08-06",
-     102.8
-    ],
-    [
-     "2026-08-07",
-     102.9
-    ],
-    [
-     "2026-08-10",
-     103.0
-    ],
-    [
-     "2026-08-11",
-     103.5
-    ],
-    [
-     "2026-08-12",
-     103.4
-    ],
-    [
-     "2026-08-13",
-     103.5
-    ],
-    [
-     "2026-08-14",
-     103.7
-    ],
-    [
-     "2026-08-17",
-     103.3
-    ],
-    [
-     "2026-08-18",
-     103.5
-    ],
-    [
-     "2026-08-19",
-     104.4
-    ],
-    [
-     "2026-08-20",
-     104.4
-    ],
-    [
-     "2026-08-21",
-     104.6
-    ],
-    [
-     "2026-08-24",
-     105.1
-    ],
-    [
-     "2026-08-25",
-     104.7
-    ],
-    [
-     "2026-08-26",
-     104.8
-    ],
-    [
-     "2026-08-27",
-     103.8
-    ],
-    [
-     "2026-08-28",
-     103.7
-    ],
-    [
-     "2026-08-31",
-     103.4
-    ],
-    [
-     "2026-09-01",
-     103.2
-    ],
-    [
-     "2026-09-02",
-     103.3
-    ],
-    [
-     "2026-09-03",
-     102.9
-    ],
-    [
-     "2026-09-04",
-     102.8
-    ],
-    [
-     "2026-09-08",
-     102.3
-    ],
-    [
-     "2026-09-09",
-     101.8
-    ],
-    [
-     "2026-09-10",
-     101.7
-    ],
-    [
-     "2026-09-11",
-     101.6
-    ],
-    [
-     "2026-09-14",
-     102.1
-    ],
-    [
-     "2026-09-15",
-     102.1
-    ],
-    [
-     "2026-09-16",
-     101.8
-    ],
-    [
-     "2026-09-17",
-     101.1
-    ],
-    [
-     "2026-09-18",
-     100.5
-    ],
-    [
-     "2026-09-21",
-     99.5
-    ],
-    [
-     "2026-09-22",
-     99.6
-    ],
-    [
-     "2026-09-23",
-     99.6
-    ],
-    [
-     "2026-09-24",
-     99.2
-    ],
-    [
-     "2026-09-25",
-     99.0
-    ],
-    [
-     "2026-09-28",
-     99.1
-    ],
-    [
-     "2026-09-29",
-     99.2
-    ],
-    [
-     "2026-09-30",
-     98.7
-    ],
-    [
-     "2026-10-01",
-     99.0
-    ],
-    [
-     "2026-10-02",
-     98.6
-    ],
-    [
-     "2026-10-05",
-     98.6
-    ],
-    [
-     "2026-10-06",
-     98.6
-    ],
-    [
-     "2026-10-07",
-     98.1
-    ],
-    [
-     "2026-10-08",
-     99.1
-    ],
-    [
-     "2026-10-09",
-     99.0
-    ],
-    [
-     "2026-10-12",
-     99.2
-    ],
-    [
-     "2026-10-13",
-     99.2
-    ],
-    [
-     "2026-10-14",
-     99.7
-    ],
-    [
-     "2026-10-15",
-     100.8
-    ],
-    [
-     "2026-10-16",
      101.5
     ],
     [
-     "2026-10-19",
-     100.8
-    ],
-    [
-     "2026-10-20",
-     101.6
-    ],
-    [
-     "2026-10-21",
-     101.4
-    ],
-    [
-     "2026-10-22",
-     103.4
-    ],
-    [
-     "2026-10-23",
-     103.1
-    ],
-    [
-     "2026-10-26",
-     102.7
-    ],
-    [
-     "2026-10-27",
-     102.3
-    ],
-    [
-     "2026-10-28",
+     "2025-12-12",
      101.9
     ],
     [
-     "2026-10-29",
+     "2025-12-15",
+     102.2
+    ],
+    [
+     "2025-12-16",
+     101.8
+    ],
+    [
+     "2025-12-17",
+     102.6
+    ],
+    [
+     "2025-12-18",
+     102.1
+    ],
+    [
+     "2025-12-19",
+     101.5
+    ],
+    [
+     "2025-12-22",
+     101.6
+    ],
+    [
+     "2025-12-23",
+     100.9
+    ],
+    [
+     "2025-12-24",
+     101.0
+    ],
+    [
+     "2025-12-26",
+     101.0
+    ],
+    [
+     "2025-12-29",
+     101.2
+    ],
+    [
+     "2025-12-30",
+     101.1
+    ],
+    [
+     "2025-12-31",
+     101.0
+    ],
+    [
+     "2026-01-02",
+     101.5
+    ],
+    [
+     "2026-01-05",
+     101.8
+    ],
+    [
+     "2026-01-06",
+     102.4
+    ],
+    [
+     "2026-01-07",
+     101.6
+    ],
+    [
+     "2026-01-08",
+     102.5
+    ],
+    [
+     "2026-01-09",
+     102.4
+    ],
+    [
+     "2026-01-12",
+     102.3
+    ],
+    [
+     "2026-01-13",
+     102.5
+    ],
+    [
+     "2026-01-14",
      103.5
     ],
     [
-     "2026-10-30",
-     104.5
+     "2026-01-15",
+     103.7
     ],
     [
-     "2026-11-02",
-     105.9
+     "2026-01-16",
+     103.5
     ],
     [
-     "2026-11-03",
-     105.2
+     "2026-01-20",
+     104.1
     ],
     [
-     "2026-11-04",
+     "2026-01-21",
+     104.6
+    ],
+    [
+     "2026-01-22",
+     104.2
+    ],
+    [
+     "2026-01-23",
+     103.7
+    ],
+    [
+     "2026-01-26",
+     103.4
+    ],
+    [
+     "2026-01-27",
+     102.9
+    ],
+    [
+     "2026-01-28",
+     102.5
+    ],
+    [
+     "2026-01-29",
+     102.9
+    ],
+    [
+     "2026-01-30",
+     103.0
+    ],
+    [
+     "2026-02-02",
+     103.0
+    ],
+    [
+     "2026-02-03",
+     103.6
+    ],
+    [
+     "2026-02-04",
+     105.0
+    ],
+    [
+     "2026-02-05",
      105.4
     ],
     [
-     "2026-11-05",
-     107.1
+     "2026-02-06",
+     105.3
     ],
     [
-     "2026-11-06",
-     106.3
+     "2026-02-09",
+     104.9
     ],
     [
-     "2026-11-09",
-     106.2
-    ],
-    [
-     "2026-11-10",
-     106.6
-    ],
-    [
-     "2026-11-11",
-     106.1
-    ],
-    [
-     "2026-11-12",
+     "2026-02-10",
      105.5
     ],
     [
-     "2026-11-13",
-     106.1
+     "2026-02-11",
+     105.7
     ],
     [
-     "2026-11-16",
-     107.1
+     "2026-02-12",
+     106.0
     ],
     [
-     "2026-11-17",
-     106.6
-    ],
-    [
-     "2026-11-18",
-     106.8
-    ],
-    [
-     "2026-11-19",
+     "2026-02-13",
      107.0
     ],
     [
+     "2026-02-17",
+     106.7
+    ],
+    [
+     "2026-02-18",
+     106.7
+    ],
+    [
+     "2026-02-19",
+     106.7
+    ],
+    [
+     "2026-02-20",
+     106.5
+    ],
+    [
+     "2026-02-23",
+     106.4
+    ],
+    [
+     "2026-02-24",
+     106.5
+    ],
+    [
+     "2026-02-25",
+     105.6
+    ],
+    [
+     "2026-02-26",
+     106.8
+    ],
+    [
+     "2026-02-27",
+     107.5
+    ],
+    [
+     "2026-03-02",
+     107.2
+    ],
+    [
+     "2026-03-03",
+     106.8
+    ],
+    [
+     "2026-03-04",
+     106.5
+    ],
+    [
+     "2026-03-05",
+     105.9
+    ],
+    [
+     "2026-03-06",
+     106.0
+    ],
+    [
+     "2026-03-09",
+     105.4
+    ],
+    [
+     "2026-03-10",
+     104.7
+    ],
+    [
+     "2026-03-11",
+     104.5
+    ],
+    [
+     "2026-03-12",
+     104.5
+    ],
+    [
+     "2026-03-13",
+     105.1
+    ],
+    [
+     "2026-03-16",
+     104.8
+    ],
+    [
+     "2026-03-17",
+     105.1
+    ],
+    [
+     "2026-03-18",
+     105.2
+    ],
+    [
+     "2026-03-19",
+     105.4
+    ],
+    [
+     "2026-03-20",
+     105.3
+    ],
+    [
+     "2026-03-23",
+     105.4
+    ],
+    [
+     "2026-03-24",
+     105.8
+    ],
+    [
+     "2026-03-25",
+     105.8
+    ],
+    [
+     "2026-03-26",
+     106.7
+    ],
+    [
+     "2026-03-27",
+     107.1
+    ],
+    [
+     "2026-03-30",
+     107.2
+    ],
+    [
+     "2026-03-31",
+     106.3
+    ],
+    [
+     "2026-04-01",
+     105.8
+    ],
+    [
+     "2026-04-02",
+     106.1
+    ],
+    [
+     "2026-04-06",
+     106.0
+    ],
+    [
+     "2026-04-07",
+     105.7
+    ],
+    [
+     "2026-04-08",
+     105.5
+    ],
+    [
+     "2026-04-09",
+     104.9
+    ],
+    [
+     "2026-04-10",
+     104.3
+    ],
+    [
+     "2026-04-13",
+     104.4
+    ],
+    [
+     "2026-04-14",
+     103.6
+    ],
+    [
+     "2026-04-15",
+     102.8
+    ],
+    [
+     "2026-04-16",
+     103.0
+    ],
+    [
+     "2026-04-17",
+     103.0
+    ],
+    [
+     "2026-04-20",
+     103.6
+    ],
+    [
+     "2026-04-21",
+     103.6
+    ],
+    [
+     "2026-04-22",
+     102.5
+    ],
+    [
+     "2026-04-23",
+     102.9
+    ],
+    [
+     "2026-04-24",
+     101.9
+    ],
+    [
+     "2026-04-27",
+     101.6
+    ],
+    [
+     "2026-04-28",
+     101.6
+    ],
+    [
+     "2026-04-29",
+     101.4
+    ],
+    [
+     "2026-04-30",
+     102.0
+    ],
+    [
+     "2026-05-01",
+     101.4
+    ],
+    [
+     "2026-05-04",
+     101.2
+    ],
+    [
+     "2026-05-05",
+     101.1
+    ],
+    [
+     "2026-05-06",
+     100.6
+    ],
+    [
+     "2026-05-07",
+     100.2
+    ],
+    [
+     "2026-05-08",
+     99.7
+    ],
+    [
+     "2026-05-11",
+     99.4
+    ],
+    [
+     "2026-05-12",
+     99.5
+    ],
+    [
+     "2026-05-13",
+     98.5
+    ],
+    [
+     "2026-05-14",
+     98.1
+    ],
+    [
+     "2026-05-15",
+     98.2
+    ],
+    [
+     "2026-05-18",
+     98.9
+    ],
+    [
+     "2026-05-19",
+     99.0
+    ],
+    [
+     "2026-05-20",
+     99.1
+    ],
+    [
+     "2026-05-21",
+     99.3
+    ],
+    [
+     "2026-05-22",
+     99.8
+    ],
+    [
+     "2026-05-26",
+     99.6
+    ],
+    [
+     "2026-05-27",
+     99.6
+    ],
+    [
+     "2026-05-28",
+     99.4
+    ],
+    [
+     "2026-05-29",
+     99.4
+    ],
+    [
+     "2026-06-01",
+     99.3
+    ],
+    [
+     "2026-06-02",
+     99.6
+    ],
+    [
+     "2026-06-03",
+     99.9
+    ],
+    [
+     "2026-06-04",
+     100.3
+    ],
+    [
+     "2026-06-05",
+     101.5
+    ],
+    [
+     "2026-06-08",
+     101.2
+    ],
+    [
+     "2026-06-09",
+     102.2
+    ],
+    [
+     "2026-06-10",
+     102.6
+    ],
+    [
+     "2026-06-11",
+     102.4
+    ],
+    [
+     "2026-06-12",
+     102.8
+    ],
+    [
+     "2026-06-15",
+     101.6
+    ],
+    [
+     "2026-06-16",
+     101.9
+    ],
+    [
+     "2026-06-17",
+     101.6
+    ],
+    [
+     "2026-06-18",
+     101.0
+    ],
+    [
+     "2026-06-22",
+     101.6
+    ],
+    [
+     "2026-06-23",
+     102.7
+    ],
+    [
+     "2026-06-24",
+     103.5
+    ],
+    [
+     "2026-06-25",
+     104.0
+    ],
+    [
+     "2026-06-26",
+     104.1
+    ],
+    [
+     "2026-06-29",
+     103.7
+    ],
+    [
+     "2026-06-30",
+     102.8
+    ],
+    [
+     "2026-07-01",
+     103.2
+    ],
+    [
+     "2026-07-02",
+     104.1
+    ],
+    [
+     "2026-07-06",
+     103.2
+    ],
+    [
+     "2026-07-07",
+     103.6
+    ],
+    [
+     "2026-07-08",
+     102.7
+    ],
+    [
+     "2026-07-09",
+     102.4
+    ],
+    [
+     "2026-07-10",
+     102.4
+    ],
+    [
+     "2026-07-13",
+     103.1
+    ],
+    [
+     "2026-07-14",
+     102.4
+    ],
+    [
+     "2026-07-15",
+     101.8
+    ],
+    [
+     "2026-07-16",
+     103.3
+    ],
+    [
+     "2026-07-17",
+     103.5
+    ],
+    [
+     "2026-07-20",
+     103.2
+    ],
+    [
+     "2026-07-21",
+     102.6
+    ],
+    [
+     "2026-07-22",
+     102.6
+    ],
+    [
+     "2026-07-23",
+     103.5
+    ],
+    [
+     "2026-07-24",
+     104.2
+    ],
+    [
+     "2026-07-27",
+     105.0
+    ],
+    [
+     "2026-07-28",
+     106.0
+    ],
+    [
+     "2026-07-29",
+     106.7
+    ],
+    [
+     "2026-07-30",
+     104.7
+    ],
+    [
+     "2026-07-31",
+     103.8
+    ],
+    [
+     "2026-08-03",
+     103.4
+    ],
+    [
+     "2026-08-04",
+     103.0
+    ],
+    [
+     "2026-08-05",
+     103.0
+    ],
+    [
+     "2026-08-06",
+     102.6
+    ],
+    [
+     "2026-08-07",
+     102.7
+    ],
+    [
+     "2026-08-10",
+     102.7
+    ],
+    [
+     "2026-08-11",
+     103.3
+    ],
+    [
+     "2026-08-12",
+     103.2
+    ],
+    [
+     "2026-08-13",
+     103.3
+    ],
+    [
+     "2026-08-14",
+     103.5
+    ],
+    [
+     "2026-08-17",
+     103.1
+    ],
+    [
+     "2026-08-18",
+     103.3
+    ],
+    [
+     "2026-08-19",
+     104.1
+    ],
+    [
+     "2026-08-20",
+     104.2
+    ],
+    [
+     "2026-08-21",
+     104.4
+    ],
+    [
+     "2026-08-24",
+     104.8
+    ],
+    [
+     "2026-08-25",
+     104.4
+    ],
+    [
+     "2026-08-26",
+     104.6
+    ],
+    [
+     "2026-08-27",
+     103.6
+    ],
+    [
+     "2026-08-28",
+     103.5
+    ],
+    [
+     "2026-08-31",
+     103.2
+    ],
+    [
+     "2026-09-01",
+     103.0
+    ],
+    [
+     "2026-09-02",
+     103.0
+    ],
+    [
+     "2026-09-03",
+     102.7
+    ],
+    [
+     "2026-09-04",
+     102.6
+    ],
+    [
+     "2026-09-08",
+     102.1
+    ],
+    [
+     "2026-09-09",
+     101.5
+    ],
+    [
+     "2026-09-10",
+     101.5
+    ],
+    [
+     "2026-09-11",
+     101.4
+    ],
+    [
+     "2026-09-14",
+     101.9
+    ],
+    [
+     "2026-09-15",
+     101.9
+    ],
+    [
+     "2026-09-16",
+     101.5
+    ],
+    [
+     "2026-09-17",
+     100.9
+    ],
+    [
+     "2026-09-18",
+     100.3
+    ],
+    [
+     "2026-09-21",
+     99.3
+    ],
+    [
+     "2026-09-22",
+     99.4
+    ],
+    [
+     "2026-09-23",
+     99.4
+    ],
+    [
+     "2026-09-24",
+     99.0
+    ],
+    [
+     "2026-09-25",
+     98.8
+    ],
+    [
+     "2026-09-28",
+     98.9
+    ],
+    [
+     "2026-09-29",
+     99.0
+    ],
+    [
+     "2026-09-30",
+     98.5
+    ],
+    [
+     "2026-10-01",
+     98.8
+    ],
+    [
+     "2026-10-02",
+     98.4
+    ],
+    [
+     "2026-10-05",
+     98.4
+    ],
+    [
+     "2026-10-06",
+     98.4
+    ],
+    [
+     "2026-10-07",
+     97.9
+    ],
+    [
+     "2026-10-08",
+     98.9
+    ],
+    [
+     "2026-10-09",
+     98.8
+    ],
+    [
+     "2026-10-12",
+     98.9
+    ],
+    [
+     "2026-10-13",
+     99.0
+    ],
+    [
+     "2026-10-14",
+     99.5
+    ],
+    [
+     "2026-10-15",
+     100.6
+    ],
+    [
+     "2026-10-16",
+     101.3
+    ],
+    [
+     "2026-10-19",
+     100.5
+    ],
+    [
+     "2026-10-20",
+     101.4
+    ],
+    [
+     "2026-10-21",
+     101.2
+    ],
+    [
+     "2026-10-22",
+     103.2
+    ],
+    [
+     "2026-10-23",
+     102.9
+    ],
+    [
+     "2026-10-26",
+     102.5
+    ],
+    [
+     "2026-10-27",
+     102.1
+    ],
+    [
+     "2026-10-28",
+     101.7
+    ],
+    [
+     "2026-10-29",
+     103.3
+    ],
+    [
+     "2026-10-30",
+     104.3
+    ],
+    [
+     "2026-11-02",
+     105.6
+    ],
+    [
+     "2026-11-03",
+     105.0
+    ],
+    [
+     "2026-11-04",
+     105.2
+    ],
+    [
+     "2026-11-05",
+     106.8
+    ],
+    [
+     "2026-11-06",
+     106.1
+    ],
+    [
+     "2026-11-09",
+     106.0
+    ],
+    [
+     "2026-11-10",
+     106.4
+    ],
+    [
+     "2026-11-11",
+     105.8
+    ],
+    [
+     "2026-11-12",
+     105.3
+    ],
+    [
+     "2026-11-13",
+     105.9
+    ],
+    [
+     "2026-11-16",
+     106.8
+    ],
+    [
+     "2026-11-17",
+     106.4
+    ],
+    [
+     "2026-11-18",
+     106.5
+    ],
+    [
+     "2026-11-19",
+     106.8
+    ],
+    [
      "2026-11-20",
-     108.8
+     108.6
     ],
     [
      "2026-11-23",
-     106.6
+     106.4
     ],
     [
      "2026-11-24",
-     107.7
+     107.5
     ],
     [
      "2026-11-25",
-     108.9
+     108.7
     ],
     [
      "2026-11-27",
-     108.5
+     108.3
     ],
     [
      "2026-11-30",
-     107.5
+     107.3
+    ],
+    [
+     "2026-12-01",
+     106.8
+    ],
+    [
+     "2026-12-02",
+     107.4
     ]
    ],
    "aapl_corr": [
-    [
-     "2025-11-17",
-     0.42
-    ],
-    [
-     "2025-11-18",
-     0.36
-    ],
     [
      "2025-11-19",
      0.36
@@ -33299,13 +33308,17 @@
     [
      "2026-11-30",
      0.56
+    ],
+    [
+     "2026-12-01",
+     0.52
+    ],
+    [
+     "2026-12-02",
+     0.51
     ]
    ],
    "es": [
-    [
-     "2025-11-18",
-     6640.0
-    ],
     [
      "2025-11-19",
      6662.0
@@ -34340,7 +34353,11 @@
     ],
     [
      "2026-12-01",
-     7373.0
+     7415.0
+    ],
+    [
+     "2026-12-02",
+     7411.0
     ]
    ],
    "breadth": [
@@ -37630,18 +37647,10 @@
     ],
     [
      "2026-12-04",
-     69.0
+     52.0
     ]
    ],
    "sox_ma200": [
-    [
-     "2024-11-01",
-     0.5
-    ],
-    [
-     "2024-11-04",
-     -0.2
-    ],
     [
      "2024-11-05",
      1.5
@@ -39713,6 +39722,14 @@
     [
      "2026-11-30",
      -13.8
+    ],
+    [
+     "2026-12-01",
+     -9.8
+    ],
+    [
+     "2026-12-02",
+     -12.0
     ]
    ]
   }
