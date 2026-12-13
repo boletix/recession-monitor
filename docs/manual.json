@@ -1,8 +1,8 @@
 {
  "_nota": "Datos que no se pueden descargar y se actualizan a mano. Cambia el valor y la fecha; el panel avisa cuando un dato es viejo (gas: más de 21 días; Bull & Bear: más de 45). fms_cash: liquidez media de los gestores de la encuesta mensual de BofA (regla de la liquidez: venta contraria en sell o menos, compra en buy o más). Las notas semanales van en market_notes, la más reciente primero.",
  "bull_bear": {
-  "value": 7.1,
-  "date": "2026-11-20",
+  "value": 6.1,
+  "date": "2026-12-11",
   "sell_signal": 8.0,
   "buy_signal": 2.0,
   "source": "BofA Global Research (Hartnett), Flow Show",
@@ -12,13 +12,16 @@
    {"date": "2026-10-30", "value": 7.1},
    {"date": "2026-11-06", "value": 7.2},
    {"date": "2026-11-13", "value": 7.4},
-   {"date": "2026-11-20", "value": 7.1}
+   {"date": "2026-11-20", "value": 7.1},
+   {"date": "2026-12-04", "value": 6.5},
+   {"date": "2026-12-11", "value": 6.1}
   ]
  },
  "cb_hikes_6m": {
-  "value": 42,
-  "date": "2026-10-30",
-  "source": "Hartnett (BofA), Flow Show: subidas de tipos de bancos centrales del mundo en los últimos 6 meses"
+  "value": 54,
+  "date": "2026-12-11",
+  "window": "desde mayo de 2026",
+  "source": "Hartnett (BofA), Flow Show del 11-dic: 54 subidas de bancos centrales del mundo desde mayo de 2026 y 24 más previstas hasta el pico de mayo de 2027 (el 30-oct eran 42 en 6 meses)"
  },
  "fms_cash": {
   "value": 3.6,
@@ -27,12 +30,13 @@
   "buy": 5.0,
   "source": "Encuesta de gestores de BofA (Global Fund Manager Survey) de noviembre, 461.000 M$ gestionados; cifra que da Cárpatos el 21-nov (fecha de publicación aproximada)",
   "note": "52% prevé que al menos un hiperescalador recorte el capex en los próximos 6 meses; 38% cree que se invierte demasiado en IA; 38% ve la deuda de los hiperescaladores como origen probable de un choque de crédito",
+  "next": "La encuesta de diciembre sale el 15-dic. Hartnett vigila que la liquidez pase del 3,6% a más del 4,0%, la sobreponderación en bolsa baje del 41% a menos del 25% y el aterrizaje duro esperado suba del 3% al 20%",
   "history": [
    {"date": "2026-11-17", "value": 3.6}
   ]
  },
  "levels": {
-  "_nota": "Umbrales de los niveles que vigilan Hartnett y Cárpatos. Cámbialos aquí si ellos los mueven. Los h_ son las señales de compra de Hartnett y los h27_ sus alarmas para 2027 (S&P 500, peticiones semanales de paro y diferencial del grado de inversión en pb) y el nivel del S&P en su aterrizaje duro.",
+  "_nota": "Umbrales de los niveles que vigilan Hartnett y Cárpatos. Cámbialos aquí si ellos los mueven. Los h_ son las señales de compra de Hartnett y los h27_ sus alarmas para 2027 (S&P 500, peticiones semanales de paro y diferencial del grado de inversión en pb) y el nivel del S&P en su aterrizaje duro. Los h3p_ son sus 3 P (Flow Show del 11-dic): salidas de los fondos de bolsa y de grado de inversión en miles de M$, liquidez de la encuesta de gestores, paro semanal, S&P 500, CDX IG en pb y las tres bolsas de su regla de amplitud. Oro: soporte y resistencias de Cárpatos (13-dic: 3.430-3.440 y 3.930-4.000; antes 3.880, 4.155 y 4.565).",
   "mags": 70,
   "smh": 520,
   "tsm": 400,
@@ -51,9 +55,9 @@
   "t10y_alert": 5.25,
   "vol_band": 0.5,
   "hy_widen": 0.25,
-  "gold": 3880,
-  "gold_res": 4155,
-  "gold_res2": 4565,
+  "gold": 3435,
+  "gold_res": 4000,
+  "gold_res2": 4155,
   "brent": 70,
   "bb_sell": 8,
   "bb_buy": 2,
@@ -65,13 +69,22 @@
   "h27_hard": 6666,
   "h27_spx": 6845,
   "h27_claims": 250000,
-  "h27_ig": 100
+  "h27_ig": 100,
+  "h3p_eq_out": 100,
+  "h3p_ig_out": 50,
+  "h3p_fms": 4.0,
+  "h3p_claims": 240000,
+  "h3p_spx": 6800,
+  "h3p_cdx": 80,
+  "h3p_cac": 8050,
+  "h3p_ftse": 10500,
+  "h3p_nifty": 24000
  },
  "hartnett": {
-  "_nota": "Datos de Hartnett que no se pueden descargar. rate_cycle_over: pon true cuando el Flow Show dé por terminado el ciclo mundial de subidas de tipos (desde el 13-nov ya no es condición de compra: entra en el escenario bajista como «error de política»). hyperscaler_spread_bp: diferencial de los bonos de los hiperescaladores (pánico por encima de 200 pb). summit_oil_peak y liquidity_withdrawing: condiciones de sus escenarios del S&P 500 (true, false o null si no se sabe). coreweave_cds_bp: CDS de CoreWeave. calls: sus ideas, que el panel mide desde la fecha (cesta long frente a cesta short, tickers de Yahoo).",
+  "_nota": "Datos de Hartnett que no se pueden descargar. rate_cycle_over: pon true cuando el Flow Show dé por terminado el ciclo mundial de subidas de tipos (desde el 13-nov ya no es condición de compra: entra en el escenario bajista como «error de política»). hyperscaler_spread_bp: diferencial de los bonos de los hiperescaladores (pánico por encima de 200 pb). summit_oil_peak y liquidity_withdrawing: condiciones de sus escenarios del S&P 500 (true, false o null si no se sabe). coreweave_cds_bp: CDS de CoreWeave. calls: sus ideas, que el panel mide desde la fecha (cesta long frente a cesta short, tickers de Yahoo). Las 3 P (Flow Show del 11-dic-2026): breadth_bofa (regla de amplitud de BofA, neto), profit_pessimism (true cuando se giren las previsiones de beneficios), ig_cdx_bp (CDX del grado de inversión, sin serie gratuita), hikes_left y hikes_peak (subidas que faltan y cuándo acaban), ig_base (fecha desde la que se suman las salidas del grado de inversión), three_ps_date y three_ps_then (qué compraría cuando se alineen).",
   "rate_cycle_over": false,
-  "rate_cycle_date": "2026-11-27",
-  "rate_cycle_note": "Sigue abierto: 42 subidas de bancos centrales en 6 meses (Flow Show del 30-oct; Hartnett habla de «más de 40»). Fed: Waller (18-nov) plantea 50 pb en diciembre si el IPC subyacente vuelve a dar un 0,3%; actas del 27-28 oct: casi todos ven más subidas. El mercado descuenta 25 pb el 9-dic (CME, 19-nov: 91%). Perspectivas 2027 (27-nov): Hartnett espera el final de las subidas en marzo-abril de 2027; la senda de BofA llega al 4,00-4,25% a final de 2026 y al 4,50-4,75% a final de 2027.",
+  "rate_cycle_date": "2026-12-11",
+  "rate_cycle_note": "Sigue abierto y se acelera: 54 subidas de bancos centrales desde mayo de 2026 y 24 más previstas hasta el pico de mayo de 2027 (Flow Show del 11-dic; el del 4-dic contaba 10 en diciembre: Fed y Canadá el 9, BCE e Inglaterra el 17 y Japón el 18). Fed: +25 pb el 9-dic, al 4,00-4,25%, por 12 votos a 0; en el diagrama de puntos la mediana de 2027 pasa del 4,1% al 4,6% (4,50-4,75%): 9 miembros ven dos subidas más y 8 ven tres. Waller (11-dic): 25 pb en diciembre y otros 25 en enero equivalen a una subida mayor. Antes: perspectivas 2027 (27-nov), fin de las subidas en marzo-abril de 2027.",
   "debt_limit_date": "2027-02-01",
   "congress_date": "2027-01-03",
   "hyperscaler_spread_bp": {
@@ -87,14 +100,34 @@
   },
   "liquidity_withdrawing": {
    "value": true,
-   "date": "2026-11-20",
-   "note": "Flow Show del 13-nov: escasea la liquidez excedente del G10 (dato de Hartnett, sin serie pública). Semana del 20-nov: la OPV de Anthropic absorbe hasta 119.500 M$ (OPV, opción de los bancos y colocación privada) y salen 7.400 M$ de bonos y 1.100 M$ de cripto"
+   "date": "2026-12-11",
+   "note": "Flow Show del 11-dic: Hartnett sigue en «risk-off» y largo en dólar, con 54 subidas de bancos centrales desde mayo y la Fed subiendo el 9-dic. Flujos: +96.300 M$ (semana al 2-dic) y +19.300 M$ (al 9-dic) a liquidez; la gestión activa de bolsa pierde 38.000 M$ en una semana y el grado de inversión 19.000 M$ en cuatro. Antes: escasea la liquidez excedente del G10 (13-nov) y la OPV de Anthropic absorbe hasta 119.500 M$ (20-nov)"
   },
   "coreweave_cds_bp": {
    "value": 1314,
    "date": "2026-11-25",
    "note": "Seguro contra impago a 5 años del mayor de los neoclouds (dato manual de prensa): 1.314 pb el 25-nov, máximo intradía 1.534; implica cerca de un 68% de impago en cinco años. Cárpatos cita 1.411 el 28-nov, sin confirmar. Antes, 1.163 (13-nov)"
   },
+  "breadth_bofa": {
+   "value": 63.6,
+   "date": "2026-12-11",
+   "note": "Regla de amplitud global de BofA: neto de índices bajo sus medias de 50 y 200 sesiones (Flow Show del 11-dic; −50,0% el 4-dic). Compra contraria en el 88%"
+  },
+  "profit_pessimism": {
+   "value": false,
+   "date": "2026-12-11",
+   "note": "Aún no: el modelo de crecimiento del BPA mundial de BofA sigue al alza (+35%). Primeros avisos del Flow Show del 11-dic: la perspectiva a 6 meses de las pequeñas empresas de EE. UU. sufre su mayor caída mensual desde 2020 y la riqueza en bolsa de los hogares cae 4 billones $"
+  },
+  "ig_cdx_bp": {
+   "value": null,
+   "date": null,
+   "note": "Sin serie gratuita del CDX IG: apuntarlo a mano cuando salga en prensa"
+  },
+  "hikes_left": 24,
+  "hikes_peak": "mayo de 2027",
+  "ig_base": "2026-12-09",
+  "three_ps_date": "2026-12-11",
+  "three_ps_then": "Cuando se alineen (Hartnett lo espera para el 1T 2027): techo del dólar → emergentes (EEM); techo de las rentabilidades → constructoras de viviendas (XHB); techo del petróleo → consumo (XRT); y después cíclicas: chips analógicos (Texas Instruments, Analog Devices, NXP, Microchip, ON), cobre y Europa. Hasta entonces: «risk-off», largo en dólar, aplanamientos de curva, coberturas contra un aterrizaje duro hasta San Valentín (14-feb) y aligerar la «Cloud 9».",
   "calls": [
    {"label": "Oro como cobertura fiscal", "long": ["GC=F"], "short": ["SPY"], "since": "2026-11-13", "note": "pulso por el techo de deuda del 1-feb"},
    {"label": "Bonos de grado de inversión antes que acciones tecnológicas", "long": ["LQD"], "short": ["XLK"], "since": "2026-11-13", "note": "aproximación: LQD es todo el grado de inversión, no solo tecnológicas"},
@@ -106,7 +139,9 @@
    {"label": "Oro frente a petróleo", "long": ["GC=F"], "short": ["BZ=F"], "since": "2026-11-06", "note": "corto en crudo para el 1S desde el Flow Show del 6-nov; el 20-nov, oro frente a petróleo como cobertura del techo de deuda"},
    {"label": "Bonos del Tesoro frente a las grandes tecnológicas", "long": ["IEF"], "short": ["MAGS"], "since": "2026-11-20", "note": "aproximación: Tesoro a 7-10 años; los bonos van mejor con aterrizaje suave que con recesión"},
    {"label": "Bonos del Tesoro a largo plazo frente a la bolsa", "long": ["TLT"], "short": ["SPY"], "since": "2026-11-27", "note": "perspectivas 2027: fin de «todo menos bonos»; Tesoro a más de 20 años"},
-   {"label": "China frente a la bolsa mundial", "long": ["MCHI"], "short": ["ACWI"], "since": "2026-11-27", "note": "perspectivas 2027: fin de «todo menos China»"}
+   {"label": "China frente a la bolsa mundial", "long": ["MCHI"], "short": ["ACWI"], "since": "2026-11-27", "note": "perspectivas 2027: fin de «todo menos China»"},
+   {"label": "Largo en dólar", "long": ["UUP"], "short": [], "since": "2026-12-04", "note": "Flow Show del 4-dic: «risk-off», largo en dólar y aplanamientos de curva; rentabilidad absoluta del ETF del dólar"},
+   {"label": "Aligerar la «Cloud 9»: bonos del Tesoro frente a los nueve refugios", "long": ["IEF"], "short": ["COST", "WMT", "LLY", "BRK-B", "AAPL", "PG", "BIIB", "V", "MA"], "since": "2026-12-11", "note": "Flow Show del 11-dic: refugios saturados, expuestos a que los gestores vendan bolsa para comprar bonos; la cesta subía un 18% desde el 30-sep"}
   ]
  },
  "materials_weight_sp500": {
@@ -120,7 +155,135 @@
   "source": "AGSI+ (GIE), % de capacidad de la UE. La API pide clave: dato copiado a mano del informe del 23-oct-2026",
   "alarm": "<50% en enero"
  },
+ "fund_flows": {
+  "_nota": "Flujos semanales de los fondos (EPFR) que publica Hartnett en el Flow Show, en miles de M$ (positivo = entradas). La semana acaba el miércoles y el Flow Show sale el jueves o el viernes. Se apuntan a mano, la más reciente primero; null = cifra no publicada en las fuentes. «Bolsa» = ETF + gestión activa; ig_4w = acumulado de 4 semanas del grado de inversión que publica el propio Flow Show. Fuente: resúmenes publicados del Flow Show (Tickmill y prensa), no el informe original. Hartnett (11-dic) pide unos 100.000 M$ de salidas de bolsa en 1-2 meses y otros 50.000 M$ de salidas del grado de inversión para hablar de posicionamiento bajista «físico».",
+  "weeks": [
+   {"week_end": "2026-12-09", "report": "Flow Show del 11-dic «Off Cloud 9»", "cash": 19.3, "equity": 9.9, "equity_etf": 48.0, "equity_active": -38.0, "bonds": 0.8, "ig": -6.1, "ig_4w": -19.0, "treasuries": 3.8, "gold": 1.6, "crypto": -0.3, "tech": 6.7, "note": "la mayor salida de gestión activa desde dic-2025; grado de inversión −19.000 M$ en 4 semanas, lo peor desde abr-2025"},
+   {"week_end": "2026-12-02", "report": "Flow Show del 4-dic «A Swarm of Hikes»", "cash": 96.3, "equity": 22.0, "equity_etf": 31.8, "equity_active": -9.7, "bonds": -12.0, "ig": -3.4, "treasuries": -1.1, "gold": 1.2, "crypto": -0.9, "tech": -1.4, "note": "tercera semana seguida de salidas de bonos; deuda emergente −24.200 M$ en 5 semanas"},
+   {"week_end": "2026-11-25", "report": "Sin Flow Show (Acción de Gracias)", "cash": null, "equity": null, "equity_etf": null, "equity_active": null, "bonds": null, "ig": null, "treasuries": null, "gold": null, "crypto": -3.2, "tech": null, "note": "cripto: salida récord, según el Flow Show del 4-dic"},
+   {"week_end": "2026-11-18", "report": "Flow Show del 20-nov", "cash": null, "equity": 66.6, "equity_etf": null, "equity_active": null, "bonds": -7.4, "ig": null, "treasuries": null, "gold": null, "crypto": -1.1, "tech": null},
+   {"week_end": "2026-11-11", "report": "Flow Show del 13-nov", "cash": -17.9, "equity": 98.3, "equity_etf": null, "equity_active": null, "bonds": null, "ig": null, "treasuries": null, "gold": null, "crypto": -1.8, "tech": null},
+   {"week_end": "2026-10-28", "report": "Flow Show del 30-oct", "cash": 3.4, "equity": 56.2, "equity_etf": null, "equity_active": null, "bonds": 15.4, "ig": null, "treasuries": null, "gold": -0.017, "crypto": -0.5, "tech": null, "note": "primera salida neta de oro desde julio de 2026"}
+  ]
+ },
  "market_notes": [
+  {
+   "date": "2026-12-12",
+   "title": "«¿Se repite el año 2000? El pinchazo de la IA»",
+   "source": "Vídeo de José Luis Cárpatos de mediados de diciembre (fecha aproximada; primera entrega en dos semanas), con el Flow Show de Michael Hartnett del 11-dic («Off Cloud 9»), resumidos por Roger",
+   "checked": "Comprobado el 13-dic con los cierres del 11-dic (Yahoo Finance, Treasury.gov, FRED y los datos del panel) y prensa del 3 al 13-dic. Las cifras de BofA (flujos, Bull & Bear, amplitud y 3 P) salen de resúmenes publicados del Flow Show (Tickmill y prensa), no del informe original; las de Goldman, Polymarket, el WSJ y Nscale, de prensa.",
+   "items": [
+    {
+     "t": "Falsa capitulación: el rebote que provocaron las intervenciones de finales de noviembre fue efímero y no ha habido capitulación real.",
+     "v": "Cierto. El S&P 500 subió de 6.910 (20-nov) a 7.406 (3-dic, +7,2%) y ha devuelto buena parte: 7.066 el 11-dic (−4,6% desde el 3-dic y −9,6% desde su máximo de 7.819 del 6-oct). El panel sigue sin capitulación: 0 de 3 señales (amplitud global 78,6% frente al 88%, SOX un 16,6% bajo su MM200 frente al 20% y Bull & Bear 6,1 frente a 2)."
+    },
+    {
+     "t": "El indicador de sentimiento de Goldman Sachs está en −0,4: no hay miedo extremo ni compradores.",
+     "v": "Solo hay fuente de prensa: lo sitúa en −0,4 después de tocar −1 (el 28-nov Cárpatos daba −0,9), así que va hacia menos miedo, no más. Goldman pone la zona de suelo por debajo de −1,5, y los grandes pánicos (2008 y 2020) llegaron a entre −2 y −4."
+    },
+    {
+     "t": "En las sesiones de caída masiva el volumen apenas llegó al 0,43% de la media anual: el dinero real no ha liquidado posiciones.",
+     "v": "La cifra no puede ser así: un 0,43% sería casi no negociar. La idea sí cuadra: en el SPY, las caídas de diciembre fueron con poco volumen, 0,88 veces su media de un año el 4-dic (−1,5%) y 1,14 veces el 10-dic (−2,9%), frente a 2,41 veces el 20-nov (−3,6%) y 1,97 veces el 5-nov (−4,4%).",
+     "warn": true
+    },
+    {
+     "t": "Nvidia acumula una caída de más del 50% desde sus máximos.",
+     "v": "Casi, pero no: −46,7% al cierre del 11-dic (127,53 $ frente a 239,24 $ del 6-oct). En el peor cierre, −47,5% (125,57 $ el 10-dic), y en mínimos de sesión, −49,1% (123,88 $ el 11-dic frente a 243,37 $). Desde el 1-dic pierde un 18,6%.",
+     "warn": true
+    },
+    {
+     "t": "La Fed volvió a subir tipos con tono duro. Waller prevé más subidas en enero y a lo largo del año, y dice que borró un correo de Trump que le pedía bajarlos.",
+     "v": "Cierto. El 9-dic la Fed subió 25 pb, al 4,00-4,25%, por 12 votos a 0. Waller, que antes pedía 50 pb, explicó que aceptó 25 porque el diagrama de puntos ya era bastante duro y que 25 en diciembre y otros 25 en enero equivalen a una subida mayor. El 11-dic (Atlantic Council) contó que leyó y borró el correo; según la prensa lo envió la asesora Natalie Harp en nombre de Trump. Warsh dice que él no lo recibió."
+    },
+    {
+     "t": "El IPC subyacente repuntó al 0,245%, a 6 milésimas del 0,3%. En el diagrama de puntos, 9 miembros prevén 2 subidas más y 8 prevén 3.",
+     "v": "El IPC subyacente de noviembre (10-dic) subió un 0,2% mensual, unos 0,24 sin redondear: se quedó a unas milésimas de redondearse al 0,3% (el corte está en 0,25), no del 0,3%. Interanual, 2,9%, el más alto desde septiembre de 2025. El general bajó un 0,1% en el mes por la gasolina (−8,6%) y está en el 3,7%. Diagrama de puntos: cierto, 9 ven dos subidas en 2027 y 8 ven tres; la mediana de 2027 pasa del 4,1% al 4,6% (4,50-4,75%)."
+    },
+    {
+     "t": "Polymarket da un 55% a que Jensen Huang dimita o sea destituido antes de fin de año, por las investigaciones y las exportaciones no autorizadas de chips Blackwell a Shanghái.",
+     "v": "Mezcla contratos: el 55% es el de su salida antes de final de 2027; el de antes de final de 2026 cotizaba entre el 12% y el 24% según la fuente. Nvidia presentó el 10-Q el 9-dic, dentro de la prórroga que pidió el 4-dic (NT 10-Q): la SEC, el Departamento de Justicia y Comercio investigan el cumplimiento de los controles de exportación y a la empresa Megaspeed, y Nvidia revisa entregas en Taiwán a un cliente, con multas posibles y quizá materiales. No encuentro lo de Shanghái; Nvidia dice que no pide licencias nuevas para vender Blackwell en China.",
+     "warn": true
+    },
+    {
+     "t": "El «banco de Nvidia» devuelve su primer cheque: el macroproyecto de centros de datos de Scale para Anthropic en Virginia (44.600 M$) se aplaza al no conseguir financiación ni avales.",
+     "v": "Es Nscale, no Scale, y está en Virginia Occidental (campus Monarch, condado de Mason). El 9-dic anunció que frena la obra hasta cerrar la financiación, que espera en el 1T 2027. Los 44.600 M$ son el valor del contrato de cómputo con Anthropic a varios años, no el coste de la obra; si Nscale no consigue financiarse a tiempo, Anthropic puede rescindirlo sin coste. Nvidia avisa en su 10-Q de que sus socios neocloud han sufrido retrasos al captar capital.",
+     "warn": true
+    },
+    {
+     "t": "Las empresas de alquiler de cómputo (neoclouds) cayeron un 12,5% en dos días.",
+     "v": "Más: la cesta CoreWeave + Nebius del panel cayó un 17,7% en dos sesiones (del 3 al 7-dic) y un 14,4% en otras dos (del 9 al 11-dic); pierde un 39,2% en un mes. CoreWeave cerró el 11-dic en 40,75 $ y Nebius en 84,29 $."
+    },
+    {
+     "t": "Según el WSJ, OpenAI se ha estancado en 50.000 M$ de ingresos anualizados, frente a los 70.000 M$ previstos, y sus productos para empresas quedaron un 42% por debajo de lo esperado.",
+     "v": "El WSJ (3-5 dic) habla de unos 50.000 M$ anualizados a finales de noviembre, planos desde hace dos meses y cerca de un 20% por debajo de su objetivo interno del 4T: eso da un objetivo de unos 62.000 M$, no 70.000. El 42% de empresas es de noviembre y solo lo encuentro en resúmenes de la noticia. OpenAI responde que sus ingresos de empresas se duplicaron en el 3T.",
+     "warn": true
+    },
+    {
+     "t": "El bitcoin se hunde por el miedo a que la IA rompa su criptografía, y el dinero pasa a ciberseguridad: su ETF rebota un 25%.",
+     "v": "Cierto en lo grueso. Tras un aviso de la NSA sobre la IA y el cifrado, el bitcoin cayó de 58.868 $ (2-dic) a 43.018 $ (5-dic; mínimo de sesión cerca de 40.900 $, el menor en casi tres años) y ronda 47.600 $: −62% desde su máximo de octubre de 2025. Ciberseguridad, de sus mínimos de noviembre al 8-dic: BUG +35%, HACK +31% y CIBR +24%; al cierre del 11-dic, +24%, +22% y +17%. El día del aviso CIBR subió un 8,3% y Palo Alto, CrowdStrike y Zscaler, en torno a un 14%."
+    },
+    {
+     "t": "Hartnett: el Bull & Bear baja de 7,1 a 6,1, zona neutra, lejos de la venta y aún más de la compra contraria.",
+     "v": "Baja a 6,1 desde 6,5, no desde 7,1: el Flow Show del 4-dic ya lo había dejado en 6,5 (el panel no lo tenía). Cae por la ampliación de los diferenciales del high yield y de la deuda subordinada de los bancos y por más posiciones bajistas de los hedge funds en futuros. La compra contraria está en 2.",
+     "warn": true
+    },
+    {
+     "t": "Flujos de la semana: +19.300 M$ a liquidez, +9.900 M$ a bolsa, +1.600 M$ a oro, +800 M$ a bonos y −300 M$ de cripto.",
+     "v": "Cuadran (semana hasta el 9-dic). Pero el +9.900 M$ de bolsa esconde dos movimientos: +48.000 M$ a ETF y −38.000 M$ de fondos de gestión activa, la mayor salida desde diciembre de 2025. En bonos, el grado de inversión pierde 6.100 M$ (19.000 M$ en 4 semanas, lo peor desde abril de 2025) y el Tesoro gana 3.800 M$. La semana anterior entraron 96.300 M$ en liquidez y 22.000 M$ en bolsa. Todo, en la nueva tabla de flujos."
+    },
+    {
+     "t": "Las «7 Magníficas» dejan paso a la «Cloud 9» de Hartnett: Costco, Walmart, Eli Lilly, Berkshire Hathaway, Apple, Procter & Gamble, Biogen, Visa y Mastercard, donde se han refugiado los grandes fondos; suben un 19% desde principios de octubre frente al −9% del S&P 500.",
+     "v": "Las cifras cuadran: a partes iguales, la cesta sube un 17,8% desde el cierre del 30-sep (máximo, +20,6% el 8-dic) y el S&P 500 cae un 7,7% (−9,6% desde su máximo del 6-oct). La lidera Biogen (+33,6%); Apple solo sube un 1,7%. Pero Hartnett no la recomienda: la ve como un refugio saturado, expuesto a que los gestores vendan bolsa para comprar bonos, y aconseja aligerarla. La medimos en la tabla de ideas (Tesoro frente a la Cloud 9, desde el 11-dic).",
+     "warn": true
+    },
+    {
+     "t": "Las 3 P para la gran compra: Posicionamiento (salidas reales y masivas de la bolsa hacia los bonos, no solo pesimismo), Pesimismo en beneficios (recortes fuertes del BPA) y Pánico de las autoridades (que los bancos centrales pasen de subir a bajar tipos; 54 subidas desde mayo de 2026 y 24 más previstas).",
+     "v": "Matices del Flow Show: el posicionamiento pide salidas de los dos lados, unos 100.000 M$ de los fondos de bolsa en 1-2 meses y otros 50.000 M$ del grado de inversión (hoy, dice, «emocionalmente bajista, aún no físicamente»). En beneficios, su disparador es el paro semanal por encima de 240.000 (hoy 193.000). En autoridades basta con que la Fed «parpadee»: CDX de grado de inversión por encima de 80 pb, S&P 500 bajo 6.800 o curva 2-10 años invertida (a 16 pb según él; 14 pb el 11-dic en Treasury.gov). Las 54 subidas y las 24 que faltan hasta el pico de mayo de 2027 cuadran. Espera que coincidan en el 1T 2027. Nuevo bloque en el panel.",
+     "warn": true
+    },
+    {
+     "t": "Regla de amplitud: el 64% de las bolsas del mundo está por debajo de sus medias de 50 y 200 sesiones. La compra contraria no salta hasta el 88%, para lo que tendrían que caer el CAC 40 por debajo de 8.050, el FTSE 100 de 10.500 o el Nifty de 24.000.",
+     "v": "Es la cifra de BofA (−63,6% neto; −50,0% el 4-dic). Nuestra aproximación con 42 ETF de países, medidos en dólares, no es comparable uno a uno y da más: 78,6% el 11-dic (33 de 42; faltan 4 países). Distancias el 11-dic: CAC 40 8.230 (le falta un −2,2% para 8.050), FTSE 100 10.791 (−2,7%) y Nifty 50 25.922 (−7,4%)."
+    },
+    {
+     "t": "Tras el techo del dólar, de los tipos y del crudo (10 años por debajo del 4,5% y petróleo por debajo de 70 $), Hartnett compraría chips analógicos, cobre, consumo discrecional, constructoras de viviendas y bolsa europea.",
+     "v": "Es la lista para cuando se alineen las 3 P, no para ahora: hasta entonces pide evitarlas y sigue en «risk-off», largo en dólar y con aplanamientos de curva. Su secuencia: techo del dólar → emergentes (EEM); techo de las rentabilidades → constructoras (XHB); techo del petróleo → consumo (XRT); y luego chips analógicos (Texas Instruments, Analog Devices, NXP, Microchip, ON), cobre y Europa. Los listones del 4,5% y los 70 $ son del Flow Show del 13-nov (las condiciones del panel). Hoy: 10 años 4,88%, Brent 84,8 $ y DXY un 5,0% por encima de su MM200."
+    },
+    {
+     "t": "Año 2000: la tecnología tocó techo el 10 de marzo, pero los sectores no tecnológicos y el S&P 500 equiponderado siguieron subiendo o aguantaron 10 meses más, haciendo creer que no había peligro.",
+     "v": "Cuadra. Del 10-mar al 29-dic-2000, con los ETF de sectores: tecnología −47,6%; financieras +49%, consumo básico +48%, utilities +35%, industriales +23% y energía +22%; el Dow +8,7% y el S&P 500 −5,4%. Financieras, consumo básico, utilities e industriales hicieron máximos entre diciembre de 2000 y enero de 2001, 9-10 meses después. El equiponderado no tiene serie en Yahoo para 2000; hoy el RSP gana al S&P un 2,4% en un mes."
+    },
+    {
+     "t": "La trampa de los 12 rebotes: en el crash de 2000 hubo 12 rebotes de más del 10%, y en cada uno se proclamó el fin de la crisis antes de otra caída del 20-30%. Habrá un rebote «trampa» violento que no será el suelo.",
+     "v": "Del orden correcto para el Nasdaq. Del máximo del 10-mar-2000 al mínimo del 9-oct-2002, el Nasdaq Composite tuvo 11 rebotes de al menos un 10% al cierre (el mayor, +44,7% de septiembre de 2001 a enero de 2002) y el Nasdaq 100, 16. El S&P 500 solo tuvo 4."
+    },
+    {
+     "t": "No hay que usar los rebotes para comprar tecnología endeudada, sino para reducir apalancamiento y pasar a empresas con flujo de caja libre positivo.",
+     "v": "Es una recomendación, no un dato. En el panel, el último mes las empresas con caja libre (VFLO) van un 0,7% peor que el S&P 500 y los defensivos ganan un 5,8% a la tecnología."
+    },
+    {
+     "t": "Apple es el ancla «anti-IA» del S&P 500 (+25,5% en 2026): los institucionales la usan como cobertura porque no depende del capex de los centros de datos.",
+     "v": "+24,6% en 2026 al cierre del 11-dic (338,65 $ frente a 271,86 $). Es la de las Siete Magníficas más cerca de su máximo (−5,5%) y está un 9,8% sobre su MM200. Pero desde el 30-sep solo sube un 1,7%, y su correlación con el Nasdaq 100 en 21 sesiones sigue en 0,51."
+    },
+    {
+     "t": "Niveles: S&P 500 con soporte de primer orden en el gráfico semanal entre 6.760 y 6.800 (media de 100 semanas y banda inferior de Mogalef), y Nasdaq 100 con soporte en la zona de 25.000 (media de 100 semanas).",
+     "v": "Cuadran: con cierres semanales, la MM100 del S&P 500 está en 6.747 (hoy 7.066, a −4,5%) y la del Nasdaq 100 en 25.080 (hoy 26.313, a −4,7%). La banda de Mogalef no la calculamos; la banda inferior de Bollinger de 20 semanas está en 7.063, justo donde cerró el S&P. Los 6.800 coinciden con el disparador de Hartnett para que la Fed «parpadee». Nuevos niveles en el panel."
+    },
+    {
+     "t": "Nvidia testea su media de 200 semanas por primera vez en años.",
+     "v": "Cierto: la media de 200 semanas ronda 125,4-125,9 $. El 10-dic cerró en 125,57 $ y el 11-dic la perforó en la sesión (123,88 $) para cerrar en 127,53 $. Ya la había rozado el 20-nov (cierre de 125,53 $)."
+    },
+    {
+     "t": "Oro: tras perder la media de 100 semanas, su soporte crítico está en 3.430-3.440 $ (mínimos del verano de 2025) y la resistencia, en 3.930-4.000 $.",
+     "v": "Perdió la MM100 semanal (3.955 $, dentro de la zona de resistencia); cierre del 11-dic, 3.744 $ en el futuro. Pero 3.430-3.450 $ no fueron los mínimos del verano de 2025 sino los máximos del rango de junio-julio: los mínimos rondaron los 3.290 $ al cierre. Su mínimo reciente fue 3.515 $ el 20-nov. Cambio los niveles del panel: soporte 3.435 $ (antes 3.880, ya perdido) y resistencia 4.000 $ (antes 4.155).",
+     "warn": true
+    },
+    {
+     "t": "Cuidado con los ETF triplemente apalancados: con un subyacente plano tras días de vaivenes del ±10%, el apalancado puede perder un 24,5%.",
+     "v": "La cuenta sale con tres pares de días de +10% y −10%: el subyacente pierde un 3,0% (no queda plano del todo) y el ETF x3, un 24,6%, frente al −9% que daría multiplicar por tres."
+    }
+   ]
+  },
   {
    "date": "2026-11-28",
    "title": "«Gobiernos rescatan bolsas»",

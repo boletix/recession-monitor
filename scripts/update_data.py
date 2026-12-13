@@ -684,6 +684,9 @@ def main():
              'nbis': 'NBIS', 'crwv': 'CRWV'}
     Q = {k: yf_close(t, '2y') for k, t in PULSE.items()}
     nvda_5y = yf_close('NVDA', '5y')     # media de 200 semanas de Nvidia (Cárpatos, 21-nov-2026)
+    ndx_5y = yf_close('^NDX', '5y')      # media de 100 semanas del Nasdaq 100 (Cárpatos, 13-dic-2026)
+    # Bolsas de la regla de amplitud de Hartnett (Flow Show del 11-dic-2026): CAC 40, FTSE 100 y Nifty 50
+    IDX3 = {k: yf_close(t, '1y') for k, t in (('cac', '^FCHI'), ('ftse', '^FTSE'), ('nifty', '^NSEI'))}
     print('Amplitud global (ETF de países MSCI), semis desde 1994 y techo de deuda…')
     BR = {t: yf_close(t, 'max') for t in BREADTH}
     acwi = yf_close('ACWI', 'max')
@@ -1006,6 +1009,8 @@ def main():
           't10y_alert': 5.25, 'spx_bull': 8000, 'spx_bear': 7000, 'vol_band': 0.5, 'hy_widen': 0.25,
           'h_10y': 4.5, 'h_oil': 70, 'h_breadth': 88, 'h_semis': -20, 'h_semis_strong': -25,
           'h27_hard': 6666, 'h27_spx': 6845, 'h27_claims': 250000, 'h27_ig': 100,
+          'h3p_eq_out': 100, 'h3p_ig_out': 50, 'h3p_fms': 4.0, 'h3p_claims': 240000, 'h3p_spx': 6800,
+          'h3p_cdx': 80, 'h3p_cac': 8050, 'h3p_ftse': 10500, 'h3p_nifty': 24000,
           **{k: v for k, v in manual.get('levels', {}).items() if not k.startswith('_')}}
     hk = manual.get('hartnett', {})
 
@@ -1080,7 +1085,8 @@ def main():
     if nv_w is not None and len(nv_w) >= 200:
         level('nvda_ma200w', 'Nvidia frente a su media de 200 semanas', *lastd(nvda_5y), ' $', 2,
               rnd(nv_w.rolling(200).mean().iloc[-1], 2), 'above',
-              'Cárpatos: su último gran soporte; la rozó el 20-nov-2026 tras perder un 14% en el día',
+              'Cárpatos: su último gran soporte; la rozó el 20-nov-2026 y la perforó en la sesión del 11-dic '
+              '(mínimo 123,88 $) sin cerrar por debajo',
               'Yahoo NVDA', 'tech')
     level('qqq_ma200', 'Nasdaq 100 (QQQ) sobre su media de 200 sesiones',
           num(qma.iloc[-1]) if qma is not None else None, lastd(Q['qqq'])[1], '%', 1, 0, 'above',
@@ -1130,6 +1136,17 @@ def main():
     level('nq_fibo', f"Futuro del Nasdaq 100 frente a {lv['nq_fibo']:,.0f}".replace(',', '.'), *lastd(Q['nq']), '', 0,
           lv['nq_fibo'], 'above', 'Cárpatos: superar el 61,8% de Fibonacci anula la estructura bajista de ondas',
           'Yahoo NQ=F', 'flows')
+    # Soportes semanales de Cárpatos (13-dic-2026): la media de 100 semanas del S&P 500 y del Nasdaq 100 (contado)
+    for key_, lab_, s_full, src_, note_ in (
+            ('spx_w100', 'S&P 500 frente a su media de 100 semanas', P['spx'], 'Yahoo ^GSPC',
+             'Cárpatos: soporte de primer orden en 6.760-6.800 (MM100 semanal y banda inferior de Mogalef); '
+             'Hartnett: por debajo de 6.800 la Fed «parpadea»'),
+            ('ndx_w100', 'Nasdaq 100 frente a su media de 100 semanas', ndx_5y, 'Yahoo ^NDX',
+             'Cárpatos: soporte clave en la zona de 25.000 (MM100 semanal)')):
+        w_ = s_full.resample('W-FRI').last().dropna() if s_full is not None else None
+        if w_ is not None and len(w_) >= 100:
+            level(key_, lab_, *lastd(s_full), '', 0, rnd(w_.rolling(100).mean().iloc[-1], 0), 'above', note_,
+                  src_, 'flows')
     if spx_s is not None and len(spx_s) > 22:
         rr = spx_s.pct_change().dropna() * 100
         n_out = int((rr.tail(10).abs() > lv['vol_band']).sum())
@@ -1178,9 +1195,11 @@ def main():
     gold_w = P['gold'].resample('W-FRI').last().dropna() if P['gold'] is not None else None
     gold_ma100w = num(gold_w.rolling(100).mean().iloc[-1]) if gold_w is not None and len(gold_w) >= 100 else None
     level('gold', 'Oro: soporte', *lastd(P['gold']), ' $', 0, lv['gold'], 'above',
-          f"Soporte de {lv['gold']:,.0f}-4.000 $ (media de 100 semanas: {gold_ma100w:,.0f} $). Hartnett: acumular oro "
+          f"Cárpatos (13-dic): perdida la media de 100 semanas ({gold_ma100w:,.0f} $); soporte crítico en "
+          f"{lv['gold']:,.0f} $ (techo del rango de junio-julio de 2025). Hartnett: acumular oro "
           f"antes del pulso por el techo de deuda".replace(',', '.') if gold_ma100w else
-          'Soporte de 3.880-4.000 $ (media de 100 semanas). Hartnett: acumular oro antes del techo de deuda',
+          f"Cárpatos (13-dic): soporte crítico en {lv['gold']:,.0f} $. Hartnett: acumular oro antes del techo de deuda"
+          .replace(',', '.'),
           'Yahoo GC=F', 'macro', P['gold'])
     level('gold_res', f"Oro: cierre semanal frente a {lv['gold_res']:,.0f} $".replace(',', '.'),
           lastd(gold_w)[0], lastd(P['gold'])[1], ' $', 0, lv['gold_res'], 'above',
@@ -1201,7 +1220,8 @@ def main():
               f"Regla de la liquidez de BofA: venta contraria con un {fes(fms.get('sell', 4.0), 1, '%')} o menos, "
               f"compra con un {fes(fms.get('buy', 5.0), 1, '%')} o más (dato manual de la encuesta mensual)",
               'BofA, manual.json', 'macro')
-    level('cb_hikes', 'Subidas de tipos de bancos centrales (6 meses)', cbh.get('value'), cbh.get('date'), '', 0,
+    level('cb_hikes', f"Subidas de tipos de bancos centrales ({cbh.get('window', '6 meses')})", cbh.get('value'),
+          cbh.get('date'), '', 0,
           None, None, 'Hartnett: «doloroso pero no mortal» mientras no se destruya empleo ni haya un evento de '
           'crédito (dato manual)', 'BofA, manual.json', 'macro')
 
@@ -1393,7 +1413,7 @@ def main():
             item('Error de política: suben tipos en plena desaceleración',
                  None if us is None else (hikes_on and us >= 35),
                  f"{fes(cbh.get('value'), 0)} subidas · score {fes(us, 0)}",
-                 f"Subidas de bancos centrales en 6 meses ({fdt(cbh['date']) if cbh.get('date') else 'sin fecha'}) y score de recesión de EE. UU. "
+                 f"Subidas de bancos centrales, {cbh.get('window', 'en 6 meses')} ({fdt(cbh['date']) if cbh.get('date') else 'sin fecha'}), y score de recesión de EE. UU. "
                  f"(desaceleración = 35 o más).{fed_txt}", spx_d),
             item('Se amplían los diferenciales de crédito', None if hy_chg is None else hy_chg >= lv['hy_widen'] * 100,
                  fes(hy_chg, 0, ' pb', True),
@@ -1428,6 +1448,103 @@ def main():
     for k_ in ('bull', 'bear', 'alarms'):
         scen[k_]['n'] = sum(1 for it in scen[k_]['items'] if it['met'])
     hartnett['scenarios'] = scen
+
+    # ── Las 3 P de Hartnett (Flow Show del 11-dic-2026, «Off Cloud 9»): no vuelve a comprar riesgo
+    #    hasta que coincidan el Posicionamiento bajista «físico» (salidas de dinero, no solo miedo),
+    #    el Pesimismo en beneficios y el Pánico de las autoridades (que la Fed «parpadee»).
+    #    Los flujos semanales (EPFR, vía el Flow Show) se apuntan a mano en manual.json → fund_flows.
+    ffw = sorted((w for w in (manual.get('fund_flows') or {}).get('weeks', []) if w.get('week_end')),
+                 key=lambda w: w['week_end'], reverse=True)
+
+    def flow_sum(field, days=None, after=None):
+        """Suma de un flujo semanal (miles de M$) en las semanas con dato: las de los últimos `days`
+        días contados desde la última semana apuntada, o las posteriores a la fecha `after`."""
+        if not ffw:
+            return None, 0
+        end = pd.Timestamp(ffw[0]['week_end'])
+        xs = [w[field] for w in ffw if w.get(field) is not None
+              and (days is None or pd.Timestamp(w['week_end']) > end - pd.Timedelta(days=days))
+              and (after is None or w['week_end'] > after)]
+        return (num(sum(xs)) if xs else None), len(xs)
+
+    def mbn(x):
+        return '–' if x is None else fes(x * 1000, 0, ' M$', True)
+
+    ff_last = ffw[0]['week_end'] if ffw else None
+    eq8, n_eq8 = flow_sum('equity', days=56)
+    ig_base = hk.get('ig_base', '2026-12-09')
+    ig_new, n_ig_new = flow_sum('ig', after=ig_base)
+    ig4, n_ig4 = flow_sum('ig', days=28)
+    ig4_pub = ffw[0].get('ig_4w') if ffw else None     # acumulado de 4 semanas que publica el Flow Show
+    ig4_txt = (f"{mbn(ig4_pub)} (cifra del Flow Show)" if ig4_pub is not None
+               else f"{mbn(ig4)} ({n_ig4} semana(s) con dato)")
+    bofa_br = hk.get('breadth_bofa') or {}
+    idx_txt = ', '.join(f"{n_} bajo {fes(lv[k_], 0)} (hoy {fes(lastd(IDX3.get(c_))[0], 0)})"
+                        for c_, n_, k_ in (('cac', 'CAC 40', 'h3p_cac'), ('ftse', 'FTSE 100', 'h3p_ftse'),
+                                           ('nifty', 'Nifty 50', 'h3p_nifty')))
+    br_val = breadth['value'] if breadth else None
+    fms_v = fms.get('value')
+    prof = man('profit_pessimism')
+    cdx = man('ig_cdx_bp')
+    c2s10s = info['curve_10y2y'][0]
+    c2s10s_bp = num(c2s10s * 100) if c2s10s is not None else None
+    hikes_left = hk.get('hikes_left')
+    groups = [
+        {'key': 'p1', 'title': '1 · Posicionamiento bajista «físico»',
+         'sub': 'Hoy, según él, «emocionalmente bajista, aún no físicamente»', 'items': [
+            item(f"Salen unos {fes(lv['h3p_eq_out'] * 1000, 0, ' M$')} de los fondos de bolsa en 1-2 meses",
+                 None if eq8 is None else eq8 <= -lv['h3p_eq_out'], mbn(eq8),
+                 f"Suma de las {n_eq8} semanas con dato de las últimas 8 (EPFR, vía el Flow Show; positivo = "
+                 'siguen entrando)', ff_last),
+            item(f"Otros {fes(lv['h3p_ig_out'] * 1000, 0, ' M$')} de salidas de los fondos de grado de inversión",
+                 None if not ffw else (ig_new or 0) <= -lv['h3p_ig_out'],
+                 mbn(ig_new) if n_ig_new else '0 M$',
+                 f"Salidas sumadas después de la semana del {fdt(ig_base)} ({n_ig_new} semana(s) con dato). "
+                 f"En las 4 semanas hasta esa fecha: {ig4_txt}", ff_last),
+            item(f"Regla de amplitud global en el {fes(lv['h_breadth'], 0, '%')}",
+                 None if br_val is None else br_val >= lv['h_breadth'], fes(br_val, 0, '%'),
+                 (f"Nuestra aproximación con ETF de países; BofA da un {fes(bofa_br.get('value'), 0, '%')} neto "
+                  f"({fdt(bofa_br['date'])}). " if bofa_br.get('date') else '')
+                 + f"Para llegar al 88%: {idx_txt}", breadth['date'] if breadth else None),
+            item(f"Liquidez de los gestores por encima del {fes(lv['h3p_fms'], 1, '%')}",
+                 None if fms_v is None else fms_v > lv['h3p_fms'], fes(fms_v, 1, '%'),
+                 fms.get('next') or 'Encuesta mensual de gestores de BofA (dato manual)', fms.get('date')),
+        ]},
+        {'key': 'p2', 'title': '2 · Pesimismo en beneficios',
+         'sub': 'Que el consenso dé por hecho el recorte de beneficios', 'items': [
+            item(f"Las peticiones semanales de paro pasan de {fes(lv['h3p_claims'], 0)}",
+                 None if claims_now is None else claims_now > lv['h3p_claims'], fes(claims_now, 0),
+                 f"FRED ICSA; media de 4 semanas, {fes(claims_4w, 0)}. Su disparador para los beneficios", claims_d),
+            item('Las previsiones de beneficios se giran a la baja', prof[0],
+                 'sí' if prof[0] else 'no' if prof[0] is False else '–',
+                 prof[2] or 'Dato manual: hartnett.profit_pessimism en manual.json', prof[1]),
+        ]},
+        {'key': 'p3', 'title': '3 · Pánico de las autoridades',
+         'sub': 'La Fed «parpadea» si salta una de las tres primeras', 'items': [
+            item(f"El S&P 500 cae por debajo de {fes(lv['h3p_spx'], 0)}",
+                 None if spx_now is None else spx_now < lv['h3p_spx'], fes(spx_now, 0),
+                 f"A {fes((lv['h3p_spx'] / spx_now - 1) * 100, 1, '%', True)} de hoy; la media de 100 semanas, "
+                 'el soporte de Cárpatos, está en la misma zona' if spx_now else 'Sin datos', spx_d),
+            item('La curva 2-10 años se invierte', None if c2s10s is None else c2s10s < 0,
+                 fes(c2s10s_bp, 0, ' pb', True), '10 años menos 2 años (Treasury.gov). Hartnett: a 16 pb de '
+                 'invertirse el 11-dic; Alemania a 14 y Australia a 17', info['curve_10y2y'][1]),
+            item(f"El CDS del grado de inversión (CDX IG) pasa de {fes(lv['h3p_cdx'], 0, ' pb')}",
+                 None if cdx[0] is None else cdx[0] > lv['h3p_cdx'], fes(cdx[0], 0, ' pb'),
+                 (cdx[2] or 'Sin serie gratuita: dato manual en hartnett.ig_cdx_bp')
+                 + (f". Referencia: el diferencial del grado de inversión (OAS, FRED) está en {fes(ig_now, 0, ' pb')}"
+                    if ig_now is not None else ''), cdx[1]),
+            item('Los bancos centrales dejan de subir tipos', None if hk.get('rate_cycle_over') is None
+                 else hk.get('rate_cycle_over') is True,
+                 f"{fes(cbh.get('value'), 0)} subidas" + (f" · quedan {hikes_left}" if hikes_left else ''),
+                 f"Subidas de bancos centrales, {cbh.get('window', 'en 6 meses')}"
+                 + (f"; BofA prevé {hikes_left} más hasta el pico de {hk.get('hikes_peak')}" if hikes_left else '')
+                 + '.' + fed_txt, hk.get('rate_cycle_date')),
+        ]},
+    ]
+    for g_ in groups:
+        g_['n'] = sum(1 for it in g_['items'] if it['met'])
+    hartnett['three_ps'] = {'groups': groups, 'source_date': hk.get('three_ps_date'),
+                            'then': hk.get('three_ps_then'), 'flows_last': ff_last}
 
     # ── Lo que recomienda Hartnett, medido: cesta larga frente a cesta corta desde la fecha de la idea.
     alias = {t: k for k, t in PULSE.items()}
