@@ -464,6 +464,20 @@ td.pos { color: var(--ink); } td.neg { color: var(--neg); }
       </div>
       <p class="small-sub mt" id="hCross" style="margin-bottom:0"></p>
     </div>
+    <div class="card mt">
+      <h2>Las 3 P de Hartnett: cuándo volvería a comprar riesgo <span class="hint" id="p3Hint"></span></h2>
+      <div class="grid g-3">
+        <div><div class="subh" id="p3H0"></div><div class="list" id="p3L0"></div></div>
+        <div><div class="subh" id="p3H1"></div><div class="list" id="p3L1"></div></div>
+        <div><div class="subh" id="p3H2"></div><div class="list" id="p3L2"></div></div>
+      </div>
+      <p class="small-sub mt" id="p3Then" style="margin-bottom:0"></p>
+    </div>
+    <div class="card mt">
+      <h2>Flujos semanales de los fondos <span class="hint" id="ffHint"></span></h2>
+      <div class="tscroll"><table id="ffTable"></table></div>
+      <p class="small-sub mt" id="ffNote" style="margin-bottom:0"></p>
+    </div>
     <div class="grid g-2 mt">
       <div class="card">
         <h2>Escenarios de Hartnett para el S&amp;P 500 <span class="hint" id="scHint"></span></h2>
@@ -611,7 +625,7 @@ td.pos { color: var(--ink); } td.neg { color: var(--neg); }
           <li><b>Yahoo Finance</b>: S&amp;P 500, VIX, cobre, oro, TTF, Brent, WTI, dólar, sectores.</li>
           <li><b>Treasury.gov</b>: curva oficial diaria. <b>Fiscal Data del Tesoro</b>: deuda sujeta al techo legal (Daily Treasury Statement).</li>
           <li><b>Pestaña Hartnett y Cárpatos</b>: ETF de MAGS, semis, bancos, medianas y bonos basura; futuros del S&amp;P 500 y del Nasdaq; 42 ETF de países MSCI para la regla de amplitud; SOX desde 1994.</li>
-          <li><b>Manual</b> (<code>docs/manual.json</code>): almacén de gas de la UE (la API de AGSI pide clave), el Bull &amp; Bear y la liquidez de la encuesta de gestores de BofA, las subidas de tipos de los bancos centrales, el fin del ciclo de subidas y el diferencial de los hiperescaladores.</li>
+          <li><b>Manual</b> (<code>docs/manual.json</code>): almacén de gas de la UE (la API de AGSI pide clave), el Bull &amp; Bear, los flujos semanales de los fondos del Flow Show y la liquidez de la encuesta de gestores de BofA, las subidas de tipos de los bancos centrales, el fin del ciclo de subidas y el diferencial de los hiperescaladores.</li>
         </ul>
       </div>
       <div class="card prose">
@@ -1343,6 +1357,17 @@ async function main() {
           $('#scAlarm').innerHTML = AL.items.map(sRow(true)).join('');
         }
       }
+      // Las 3 P de Hartnett (posicionamiento, beneficios y autoridades)
+      const P3 = HT.three_ps;
+      if (P3) {
+        const pRow = it => `<div class="row"><div class="check ${it.met ? 'on' : ''}">${it.met === true ? '✓' : it.met == null ? '?' : ''}</div><div class="name">${esc(it.label)}<small>${esc(it.note || '')}${it.as_of ? ' · ' + esDate(it.as_of) : ''}</small></div><div class="val">${esc(it.value ?? '–')}</div></div>`;
+        P3.groups.forEach((g, i) => {
+          $('#p3H' + i).innerHTML = `${esc(g.title)}<small>${esc(g.sub)} · se cumplen ${g.n} de ${g.items.length}</small>`;
+          $('#p3L' + i).innerHTML = g.items.map(pRow).join('');
+        });
+        $('#p3Hint').textContent = (P3.source_date ? `Flow Show del ${esDate(P3.source_date)} · ` : '') + 'no entra en el score · no es una recomendación';
+        $('#p3Then').textContent = P3.then || '';
+      }
       // Ideas de Hartnett: cesta larga frente a cesta corta
       const CL = HT.calls || [];
       const cc = x => `style="color:var(${x == null ? '--muted' : x < 0 ? '--critical' : x > 0 ? '--good' : '--ink'})"`;
@@ -1398,6 +1423,23 @@ async function main() {
     ].filter(([k]) => (PU.charts[k] || []).length > 1);
     $('#pulseCharts').innerHTML = PCH.map(([k, t]) => `<div class="card"><div class="small-title"><span>${esc(t)}</span><span class="now">${fmt((PU.charts[k].at(-1) || [])[1], PCH.find(x => x[0] === k)[3], PCH.find(x => x[0] === k)[2])}</span></div><div class="chart" id="pc-${k}"></div></div>`).join('');
     PCH.forEach(([k, t, u, d, refs, ex]) => lineChart($('#pc-' + k), PU.charts[k], { unit: u, dec: d, refs, h: 160, thin: true, label: t, ...(ex || {}) }));
+    // Flujos semanales de los fondos (EPFR, vía el Flow Show; manual.json → fund_flows)
+    const FFW = [...((M.fund_flows || {}).weeks || [])].sort((a, b) => b.week_end.localeCompare(a.week_end));
+    const FCOL = [['cash', 'Liquidez'], ['equity', 'Bolsa'], ['equity_etf', 'ETF'], ['equity_active', 'Gestión activa'], ['bonds', 'Bonos'], ['ig', 'Grado de inversión'], ['treasuries', 'Tesoro'], ['gold', 'Oro'], ['crypto', 'Cripto'], ['tech', 'Tecnología']];
+    const ffc = x => `style="color:var(${x == null ? '--muted' : x < 0 ? '--critical' : '--ink'})"`;
+    if (FFW.length) {
+      const last = new Date(FFW[0].week_end + 'T12:00:00Z');
+      const w4 = FFW.filter(w => (last - new Date(w.week_end + 'T12:00:00Z')) / 864e5 < 28);
+      const sum4 = k => { const xs = w4.map(w => w[k]).filter(x => x != null); return xs.length ? xs.reduce((a, b) => a + b, 0) : null; };
+      $('#ffHint').textContent = `miles de M$ por semana · última, hasta el ${esDate(FFW[0].week_end)}`;
+      $('#ffTable').innerHTML = '<thead><tr><th>Semana hasta</th>' + FCOL.map(([, t]) => `<th class="num">${esc(t)}</th>`).join('') + '</tr></thead><tbody>' +
+        FFW.map(w => `<tr><td>${esDate(w.week_end)}<span class="sub">${esc(w.report || '')}${w.note ? ' · ' + esc(w.note) : ''}</span></td>` + FCOL.map(([k]) => `<td class="num" ${ffc(w[k])}>${w[k] == null ? '–' : fmt(w[k], 1, '', true)}</td>`).join('') + '</tr>').join('') +
+        `<tr><td><b>Suma de 4 semanas</b><span class="sub">${w4.length} semana(s) en la ventana; solo las cifras publicadas</span></td>` + FCOL.map(([k]) => { const s = sum4(k); return `<td class="num" ${ffc(s)}><b>${s == null ? '–' : fmt(s, 1, '', true)}</b></td>`; }).join('') + '</tr></tbody>';
+      $('#ffNote').textContent = (M.fund_flows._nota || '');
+    } else {
+      $('#ffTable').innerHTML = '<tbody><tr><td>Sin flujos apuntados en manual.json → fund_flows.</td></tr></tbody>';
+    }
+
     const notes = M.market_notes || [];
     $('#notes').innerHTML = notes.length ? notes.map(n => `<div class="note"><h3>${esc(n.title)}</h3><div class="meta">${esDate(n.date)} · ${esc(n.source)}${n.checked ? ' · ' + esc(n.checked) : ''}</div><ul>${(n.items || []).map(it => `<li>${esc(it.t)}${it.v ? `<span class="chk ${it.warn ? 'warn' : ''}">${it.warn ? '⚠' : '✓'} Datos: ${esc(it.v)}</span>` : ''}</li>`).join('')}</ul></div>`).join('')
       : '<div class="small-sub">Sin notas.</div>';
