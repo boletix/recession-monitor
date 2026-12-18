@@ -214,6 +214,7 @@ td.pos { color: var(--ink); } td.neg { color: var(--neg); }
       <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
       <button role="tab" data-tab="eeuu" aria-selected="false">EE. UU.</button>
       <button role="tab" data-tab="europa" aria-selected="false">Europa y mundo</button>
+      <button role="tab" data-tab="plazos" aria-selected="false">Por plazos</button>
       <button role="tab" data-tab="historia" aria-selected="false">Historia</button>
       <button role="tab" data-tab="graficos" aria-selected="false">Gráficos</button>
       <button role="tab" data-tab="mercado" aria-selected="false">Mercado</button>
@@ -303,6 +304,39 @@ td.pos { color: var(--ink); } td.neg { color: var(--neg); }
         <h2>Global <span class="hint" id="glHint"></span></h2>
         <div class="tscroll"><table id="glTable"></table></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ═══ POR PLAZOS ═══ -->
+  <section id="tab-plazos" hidden>
+    <div class="banner info"><span>ℹ</span><div><b>Probabilidad de que empiece una recesión en EE. UU.</b> dentro de cada plazo, según un modelo propio estimado con las recesiones desde 1960. <b>No es el score ni entra en él:</b> el score va de 0 a 100 y no es una probabilidad. No compares las dos cifras.</div></div>
+    <div id="hzWarn"></div>
+    <div class="card">
+      <h2>Lectura de hoy <span class="hint" id="hzHint"></span></h2>
+      <div class="chips" id="hzChips"></div>
+      <p class="small-sub mt" style="margin-bottom:0" id="hzRef"></p>
+    </div>
+    <div class="card mt">
+      <h2>Historia <span class="seg" id="hzSeg"><button data-h="12" aria-pressed="true">12 meses</button><button data-h="24" aria-pressed="false">24 meses</button><button data-h="36" aria-pressed="false">36 meses</button><button data-h="60" aria-pressed="false">5 años</button></span></h2>
+      <div class="chart" id="hzChart"></div>
+      <div class="lg" id="hzLg"></div>
+      <p class="small-sub mt" style="margin-bottom:0" id="hzNote"></p>
+    </div>
+    <div class="grid g-2 mt">
+      <div class="card">
+        <h2>Qué empuja y qué frena <span class="hint" id="hzDrvHint"></span></h2>
+        <div class="tscroll"><table class="tech-t" id="hzDrv"></table></div>
+        <p class="small-sub mt" style="margin-bottom:0">Cada dato se compara con su media histórica: empuja si hoy apunta a más riesgo que un mes cualquiera desde 1960, y frena si apunta a menos.</p>
+      </div>
+      <div class="card">
+        <h2>Día a día <span class="hint">desde que el modelo está en el monitor</span></h2>
+        <div class="chart" id="hzDaily"></div>
+        <div class="lg" id="hzDailyLg"></div>
+      </div>
+    </div>
+    <div class="card prose mt">
+      <h2>Cómo leerlo</h2>
+      <div id="hzHow"></div>
     </div>
   </section>
 
@@ -556,7 +590,7 @@ td.pos { color: var(--ink); } td.neg { color: var(--neg); }
     <div class="grid g-2">
       <div class="card prose">
         <h2>Cómo se calcula</h2>
-        <p>Cada indicador se traduce a una puntuación de 0 a 100 por tramos; la tabla de cada zona muestra el umbral de alerta. El score es la <b>media ponderada</b> de esas puntuaciones. No es una probabilidad: los modelos con probabilidad están aparte, en el resumen.</p>
+        <p>Cada indicador se traduce a una puntuación de 0 a 100 por tramos; la tabla de cada zona muestra el umbral de alerta. El score es la <b>media ponderada</b> de esas puntuaciones. No es una probabilidad: los modelos con probabilidad están aparte, en el resumen y en «Por plazos».</p>
         <p><b>EE. UU.</b> (22 indicadores):</p>
         <ul>
           <li>crédito y tipos, 30%;</li>
@@ -853,7 +887,8 @@ function multiChart(el, series, o = {}) {
   });
   s += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="${css('--axis')}"/>`;
   series.forEach(se => {
-    const d = se.pts.map((p, i) => (i ? 'L' : 'M') + X(se.xs[i]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('');
+    // o.gap (días): si faltan datos durante más tiempo, la línea se corta en vez de unir los extremos
+    const d = se.pts.map((p, i) => (i && !(o.gap && se.xs[i] - se.xs[i - 1] > o.gap * 864e5) ? 'L' : 'M') + X(se.xs[i]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('');
     s += `<path d="${d}" fill="none" stroke="${css(se.color)}" stroke-width="${se.w || 2}" ${se.dash ? 'stroke-dasharray="5 4"' : ''} stroke-linejoin="round" stroke-linecap="round"/>`;
   });
   // etiquetas al final, separadas para que no se pisen
@@ -1163,6 +1198,58 @@ function renderTech(TK, ctx) {
 }
 const HYPER_T = ['MSFT', 'GOOGL', 'AMZN', 'META'];
 
+// ── pestaña Por plazos ─────────────────────────────────────────────────────
+function renderHorizons(HZ, ctx) {
+  const HS = ['12', '24', '36', '60'], NAME = { 12: '12 meses', 24: '24 meses', 36: '36 meses', 60: '5 años' };
+  const Z = HZ.horizons, p1 = v => fmt(v, 0, '%');
+  const sel = $('#hzSeg button[aria-pressed="true"]')?.dataset.h || '12', S = Z[sel];
+  const base = h => (1 - Math.pow(1 - HZ.base.annual / 100, h / 12)) * 100;
+  $('#hzHint').textContent = `datos al ${esDate(HZ.as_of)}`;
+  const age = (new Date(ctx.mkt || HZ.as_of) - new Date(HZ.as_of)) / 864e5;
+  $('#hzWarn').innerHTML = age > 4 ? `<div class="banner warn"><span>⚠</span><div><b>Este modelo no se actualiza desde el ${esDate(HZ.as_of)}.</b> El resto del monitor sí; revisa el paso «Modelo por plazos» en GitHub Actions.</div></div>` : '';
+
+  $('#hzChips').innerHTML = HS.map(h => {
+    const o = Z[h], b = base(+h), c = o.prob >= 2.5 * b ? '--serious' : o.prob >= 1.5 * b ? '--warning' : '--muted';
+    return `<div class="chip" style="border-left-color:var(${c})"><div class="k">En ${NAME[h]}</div><div class="v" style="font-size:26px">${p1(o.prob)}</div>
+      <div class="s">${o.low != null ? `entre ${p1(o.low)} y ${p1(o.high)} según la versión` : 'sin rango: años 4 y 5 con la media histórica'}</div>
+      <div class="s">hace 3 meses ${p1(o.m3)} · hace 1 año ${p1(o.m12)}</div>
+      <div class="s">frecuencia histórica ${p1(b)}</div></div>`;
+  }).join('');
+  const ref = (ctx.models || []).filter(m => ['nyfed', 'ebp'].includes(m.key) && m.prob != null).map(m => `${esc(m.label)}: <b>${p1(m.prob)}</b>`);
+  $('#hzRef').innerHTML = (ref.length ? `Para comparar, a 12 meses: ${ref.join(' · ')}. ` : '') + 'Borde ámbar: la probabilidad es al menos 1,5 veces la frecuencia histórica; naranja, 2,5 veces.';
+
+  const L = [{ name: 'Lectura central, con lo que se sabe hoy', short: 'Central', color: '--c1', pts: S.history }];
+  if (S.oos) L.push({ name: 'Lo que el modelo original habría dicho en cada momento', short: 'Entonces', color: '--c2', pts: S.oos, w: 1.5 });
+  multiChart($('#hzChart'), L, { h: 260, unit: '%', yMin: 0, yMax: 100, dec: 0, monthly: true, gap: 45, shade: HZ.recessions, label: 'Probabilidad de recesión en ' + NAME[sel] });
+  legend($('#hzLg'), L);
+  const oos = (S.oos || []).filter(p => p[0] >= '2022' && p[0] < '2025'), pk = oos.reduce((a, b) => !a || b[1] > a[1] ? b : a, null);
+  $('#hzNote').innerHTML = 'Zonas grises: recesiones (NBER); dentro de ellas no hay lectura, porque la pregunta es si empieza otra. ' + (pk
+    ? `<b>${sel === '12' ? 'Falsas alarmas' : 'Falsa alarma'}:</b> en ${esMonth(pk[0])} la versión original marcaba un ${p1(pk[1])} y no hubo recesión${sel === '12' ? '; también se disparó justo después de la del covid' : ''}. Por eso la lectura central promedia esa versión con otra recalibrada a 1985 en adelante.`
+    : 'Los tres primeros años salen del modelo; los años 4 y 5, de la frecuencia histórica.');
+
+  const D3 = S.drivers || Z['36'].drivers, mx = Math.max(...D3.map(d => Math.abs(d.contrib)), .5);
+  $('#hzDrvHint').textContent = S.drivers ? `a ${NAME[sel]}` : 'a 36 meses (los 5 años parten de ahí)';
+  $('#hzDrv').innerHTML = '<thead><tr><th>Dato</th><th class="num">Hoy</th><th>Efecto</th></tr></thead><tbody>' + D3.map(d => {
+    const n = Math.abs(d.contrib) < .1, up = d.contrib > 0, col = n ? '--muted' : up ? '--serious' : '--good';
+    return `<tr><td>${esc(d.name)}</td><td class="num">${fmt(d.value, d.decimals, d.unit, true)}</td>
+      <td style="white-space:nowrap"><span class="sbar"><span style="width:${Math.abs(d.contrib) / mx * 100}%;background:var(${col})"></span></span>${n ? 'neutro' : up ? '▲ empuja' : '▼ frena'}</td></tr>`;
+  }).join('') + '</tbody>';
+
+  const DL = HS.map((h, i) => ({ name: NAME[h], color: '--c' + (i + 1), pts: (HZ.daily || []).map(r => [r[0], r[i + 1]]) }));
+  multiChart($('#hzDaily'), DL, { h: 220, unit: '%', yMin: 0, dec: 1, label: 'Probabilidad por plazos, día a día' });
+  legend($('#hzDailyLg'), DL);
+
+  const s12 = Z['12'].stats, s24 = Z['24'].stats, s36 = Z['36'].stats;
+  $('#hzHow').innerHTML = `<ul>
+    <li><b>Qué predice:</b> que empiece una recesión del NBER dentro del plazo. No dice cuándo ni lo profunda que será.</li>
+    <li><b>Cómo:</b> un modelo por plazo con 4-6 datos elegidos por teoría: curva de tipos, subidas de la Fed, tipo real, crédito, petróleo, paro, vivienda y bolsa. Los 5 años suman al modelo de 36 meses el riesgo histórico de otros dos años (${fmt(HZ.base.annual, 0, '%')} al año).</li>
+    <li><b>Lo que acierta:</b> desde 1985 ordena bien los meses de más y de menos riesgo (entre 0,5, el azar, y 1, perfecto: ${fmt(s12.auc, 2)} a 12 meses, ${fmt(s24.auc, 2)} a 24 y ${fmt(s36.auc, 2)} a 36).</li>
+    <li><b>Lo que falla:</b> a 12 meses, la versión original se equivocó más que usar siempre la frecuencia histórica (error ${fmt(s12.brier, 3)} frente a ${fmt(s12.brier_base, 3)}), porque dio alarmas muy fuertes tras el covid y en 2022-24. A 24 y 36 meses sí la mejora (${fmt(s24.brier, 3)} frente a ${fmt(s24.brier_base, 3)} y ${fmt(s36.brier, 3)} frente a ${fmt(s36.brier_base, 3)}).</li>
+    <li><b>Cautela:</b> solo hay 9 recesiones desde 1960 y 4 desde 1985. Mira la dirección y el orden de magnitud, no el decimal. Usa datos revisados, no los publicados en su día.</li>
+    <li><b>Se mueve cada día</b> porque el mes en curso se rellena con los tipos, el petróleo, el crédito y la bolsa hasta la fecha. El paro, la inflación y los permisos cambian una vez al mes.</li>
+  </ul>`;
+}
+
 // ── render principal ───────────────────────────────────────────────────────
 async function main() {
   let D, H = [], B = null, M = {};
@@ -1173,6 +1260,8 @@ async function main() {
   try { M = await getJSON('manual.json'); } catch (e) {}
   let TK = null;
   try { TK = await getJSON('tech.json'); } catch (e) {}
+  let HZ = null;
+  try { HZ = await getJSON('horizons.json'); } catch (e) {}
   $('#loading').remove();
   if (!D) {
     $('#banners').innerHTML = `<div class="banner bad"><span>✕</span><div><b>No se han podido cargar los datos.</b> ${esc(errs.join(' · '))}</div></div>`;
@@ -1472,9 +1561,13 @@ async function main() {
       if (TK) renderTech(TK, { C, REC });
       else $('#tkConcl').innerHTML = '<li>No se ha podido cargar <code>tech.json</code>.</li>';
     }
+    if (!$('#tab-plazos').hidden) {
+      if (HZ) renderHorizons(HZ, { mkt, models: D.models });
+      else $('#hzWarn').innerHTML = '<div class="banner bad"><span>✕</span><div>No se ha podido cargar <code>horizons.json</code>.</div></div>';
+    }
   };
   window.__render = () => { try { render(); } catch (e) { console.error(e); } };
-  ['#tkSeg', '#tkRelSeg'].forEach(id => document.querySelectorAll(id + ' button').forEach(b => b.onclick = () => {
+  ['#tkSeg', '#tkRelSeg', '#hzSeg'].forEach(id => document.querySelectorAll(id + ' button').forEach(b => b.onclick = () => {
     document.querySelectorAll(id + ' button').forEach(x => x.setAttribute('aria-pressed', x === b));
     window.__render();
   }));

@@ -9,6 +9,7 @@ v5 (oct-2026): tres scores de 0 a 100. EE. UU. tiene 22 indicadores en cuatro pi
 | Archivo | Qué es |
 |---|---|
 | `scripts/update_data.py` | Descarga los datos, puntúa y escribe `docs/dashboard.json` y `docs/history.json` |
+| `scripts/update_horizons.py` | Probabilidad de recesión en EE. UU. a 12, 24 y 36 meses y 5 años (pestaña «Por plazos»). Escribe `docs/horizons.json`. No entra en el score; si falla, la web conserva la última lectura |
 | `scripts/backfill_history.py` | Reconstruye el histórico desde el git de la v3 (se ejecutó una vez) |
 | `docs/index.html` | El panel. Solo lee JSON: no hay que tocarlo para actualizar datos |
 | `docs/backtest.json` | Score mensual de EE. UU. desde 1988, pilares, recesiones, avisos y falsas alarmas |
