@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-18T19:55:58Z",
+ "timestamp": "2026-12-19T00:27:53Z",
  "version": 5,
  "fred_enabled": true,
  "composite": {
@@ -102,9 +102,9 @@
   {
    "key": "nyfed",
    "label": "Curva de tipos (probit de la Fed de NY)",
-   "prob": 18.0,
+   "prob": 18.1,
    "horizon": "recesión en los próximos 12 meses",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "note": "Estrella y Mishkin; P = Φ(−0,5333 − 0,6330 × diferencial 10A−3M)."
   },
   {
@@ -139,7 +139,7 @@
    "group": "Crédito y tipos",
    "unit": "%",
    "decimals": 0,
-   "value": 18.0467,
+   "value": 18.0952,
    "score": 20,
    "status": "OK",
    "weight": 0.08,
@@ -147,7 +147,7 @@
    "note": ">30% = alerta",
    "why": "Probit de Estrella y Mishkin (Fed de NY): el mejor predictor a 4-6 trimestres. Falló en 2022-24.",
    "source": "FRED T10Y3M, media del mes",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "stale": false
   },
   {
@@ -156,7 +156,7 @@
    "group": "Crédito y tipos",
    "unit": " pp",
    "decimals": 2,
-   "value": 0.5059,
+   "value": 0.5047,
    "score": 5,
    "status": "OK",
    "weight": 0.06,
@@ -164,7 +164,7 @@
    "note": "<0 = el mercado espera recortes",
    "why": "Engstrom y Sharpe (Fed, 2019): el tipo a 3M esperado dentro de 1-2 años menos el actual. Domina a la curva 10A-2A.",
    "source": "FRED DGS1, DGS2, DGS3MO",
-   "as_of": "2026-12-16",
+   "as_of": "2026-12-17",
    "stale": false
   },
   {
@@ -326,7 +326,7 @@
    "group": "Economía adelantada",
    "unit": "%",
    "decimals": 0,
-   "value": 47.9318,
+   "value": 47.9672,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.06,
@@ -462,7 +462,7 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 1,
-   "value": -6.6214,
+   "value": -6.6198,
    "score": 20,
    "status": "OK",
    "weight": 0.04,
@@ -496,7 +496,7 @@
    "group": "Mercados",
    "unit": "",
    "decimals": 1,
-   "value": 21.7779,
+   "value": 21.7586,
    "score": 40,
    "status": "VIGILAR",
    "weight": 0.02,
@@ -649,7 +649,7 @@
    "group": "Global",
    "unit": "%",
    "decimals": 1,
-   "value": -13.8251,
+   "value": -13.8183,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.15,
@@ -666,7 +666,7 @@
    "group": "Global",
    "unit": "%",
    "decimals": 1,
-   "value": -1.652,
+   "value": -1.649,
    "score": 20,
    "status": "OK",
    "weight": 0.1,
@@ -683,7 +683,7 @@
    "group": "Global",
    "unit": "%",
    "decimals": 0,
-   "value": 47.9318,
+   "value": 47.9672,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.2,
@@ -700,7 +700,7 @@
    "group": "Global",
    "unit": "",
    "decimals": 1,
-   "value": 105.3799,
+   "value": 105.3901,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.1,
@@ -717,7 +717,7 @@
    "group": "Mercados",
    "unit": " pp",
    "decimals": 2,
-   "value": 0.59,
+   "value": 0.56,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -725,7 +725,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "stale": false,
    "info": true
   },
@@ -735,7 +735,7 @@
    "group": "Mercados",
    "unit": " pp",
    "decimals": 2,
-   "value": 0.18,
+   "value": 0.17,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -743,7 +743,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "stale": false,
    "info": true
   },
@@ -753,7 +753,7 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 2,
-   "value": 5.38,
+   "value": 5.37,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -761,7 +761,7 @@
    "note": "",
    "why": "",
    "source": "",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-18",
    "stale": false,
    "info": true
   },
@@ -771,7 +771,7 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 1,
-   "value": -8.7565,
+   "value": -8.4194,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -789,7 +789,7 @@
    "group": "Mercados",
    "unit": " $",
    "decimals": 1,
-   "value": 80.75,
+   "value": 81.05,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -807,7 +807,7 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 0,
-   "value": 44.2222,
+   "value": 44.758,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -825,7 +825,7 @@
    "group": "Mercados",
    "unit": " $",
    "decimals": 1,
-   "value": 87.92,
+   "value": 88.23,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -897,7 +897,7 @@
    {
     "key": "vix",
     "label": "VIX en pánico",
-    "value": 17.66,
+    "value": 17.39,
     "threshold": 35,
     "op": ">",
     "unit": "",
@@ -915,7 +915,7 @@
    {
     "key": "curve_10y3m",
     "label": "Curva 10A−3M invertida",
-    "value": 0.59,
+    "value": 0.56,
     "threshold": 0,
     "op": "<",
     "unit": " pp",
@@ -924,7 +924,7 @@
    {
     "key": "bond_30y",
     "label": "Bono 30A por encima del 5%",
-    "value": 5.38,
+    "value": 5.37,
     "threshold": 5.0,
     "op": ">=",
     "unit": "%",
@@ -951,7 +951,7 @@
    {
     "key": "oil_price",
     "label": "Petróleo por encima de 100 $",
-    "value": 80.75,
+    "value": 81.05,
     "threshold": 100,
     "op": ">=",
     "unit": " $",
@@ -960,7 +960,7 @@
    {
     "key": "oil_rise",
     "label": "Petróleo +90% desde mínimos",
-    "value": 44.22,
+    "value": 44.76,
     "threshold": 90,
     "op": ">=",
     "unit": "%",
@@ -972,98 +972,98 @@
   "action": "MANTENER liquidez — sin capitulación"
  },
  "curve": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "points": {
    "1M": 4.31,
-   "3M": 4.4,
-   "6M": 4.6,
-   "1Y": 4.73,
+   "3M": 4.42,
+   "6M": 4.61,
+   "1Y": 4.74,
    "2Y": 4.81,
-   "3Y": 4.81,
+   "3Y": 4.82,
    "5Y": 4.82,
-   "7Y": 4.89,
-   "10Y": 4.99,
+   "7Y": 4.88,
+   "10Y": 4.98,
    "20Y": 5.41,
-   "30Y": 5.38
+   "30Y": 5.37
   }
  },
  "sectors": [
   {
    "name": "Tecnología",
    "ticker": "XLK",
-   "1M": 2.5,
-   "3M": -13.9,
-   "12M": 19.2
+   "1M": 2.7,
+   "3M": -13.6,
+   "12M": 17.0
   },
   {
    "name": "Financieras",
    "ticker": "XLF",
-   "1M": -2.5,
-   "3M": -1.6,
-   "12M": 2.5
+   "1M": -2.7,
+   "3M": -1.8,
+   "12M": 1.7
   },
   {
    "name": "Energía",
    "ticker": "XLE",
-   "1M": -2.3,
-   "3M": -4.2,
-   "12M": 39.5
+   "1M": -2.0,
+   "3M": -3.9,
+   "12M": 40.0
   },
   {
    "name": "Materiales",
    "ticker": "XLB",
-   "1M": -2.7,
-   "3M": -1.2,
-   "12M": 10.7
+   "1M": -3.0,
+   "3M": -1.5,
+   "12M": 9.9
   },
   {
    "name": "Salud",
    "ticker": "XLV",
-   "1M": -1.6,
-   "3M": 5.5,
-   "12M": 17.8
+   "1M": -1.7,
+   "3M": 5.3,
+   "12M": 16.8
   },
   {
    "name": "Utilities",
    "ticker": "XLU",
-   "1M": -1.4,
-   "3M": 5.6,
-   "12M": 2.3
+   "1M": -1.3,
+   "3M": 5.7,
+   "12M": 3.7
   },
   {
    "name": "Industriales",
    "ticker": "XLI",
-   "1M": 1.0,
-   "3M": -2.2,
-   "12M": 8.8
+   "1M": 0.8,
+   "3M": -2.4,
+   "12M": 7.7
   },
   {
    "name": "Consumo disc.",
    "ticker": "XLY",
-   "1M": -1.1,
-   "3M": 5.0,
-   "12M": -2.9
+   "1M": -1.3,
+   "3M": 4.8,
+   "12M": -2.6
   },
   {
    "name": "Consumo básico",
    "ticker": "XLP",
    "1M": -2.2,
-   "3M": 8.9,
-   "12M": 15.7
+   "3M": 8.8,
+   "12M": 16.3
   },
   {
    "name": "Comunicación",
    "ticker": "XLC",
-   "1M": 7.9,
+   "1M": 8.0,
    "3M": -0.7,
    "12M": -1.0
   },
   {
    "name": "Inmobiliario",
    "ticker": "XLRE",
-   "1M": 2.1,
-   "3M": 4.6,
-   "12M": 14.0
+   "1M": 1.6,
+   "3M": 4.0,
+   "12M": 13.7
   }
  ],
  "charts": {
@@ -1786,7 +1786,7 @@
    ],
    [
     "2026-12-01",
-    18.05
+    18.1
    ]
   ],
   "ntfs": [
@@ -2508,7 +2508,7 @@
    ],
    [
     "2026-12-01",
-    0.51
+    0.5
    ]
   ],
   "ebp_prob": [
@@ -9728,7 +9728,7 @@
    ],
    [
     "2026-12-01",
-    47.93
+    47.97
    ]
   ],
   "profits": [
@@ -16376,7 +16376,7 @@
    ],
    [
     "2026-12-01",
-    21.78
+    21.76
    ]
   ],
   "esi": [
@@ -22598,7 +22598,7 @@
    ],
    [
     "2026-12-01",
-    -13.83
+    -13.82
    ]
   ],
   "cu_au6": [
@@ -24042,7 +24042,7 @@
    ],
    [
     "2026-12-01",
-    47.93
+    47.97
    ]
   ],
   "dxy": [
@@ -24764,7 +24764,7 @@
    ],
    [
     "2026-12-01",
-    105.38
+    105.39
    ]
   ],
   "sox_bubble": [
@@ -25806,7 +25806,7 @@
    ],
    [
     "2026-12-18",
-    -8.8
+    -8.4
    ]
   ]
  },
@@ -25817,7 +25817,7 @@
   ]
  ],
  "extra": {
-  "spy": 7301.21,
+  "spy": 7301.33,
   "oil_low52": 56.0,
   "hy_kind": "oas",
   "gas_storage": {
@@ -25832,7 +25832,7 @@
    {
     "key": "mags",
     "label": "Siete Magníficas (ETF MAGS)",
-    "value": 66.235,
+    "value": 66.39,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 2,
@@ -25843,12 +25843,12 @@
     "source": "Yahoo MAGS",
     "group": "tech",
     "ma200": 66.79,
-    "ma_gap": -0.8
+    "ma_gap": -0.6
    },
    {
     "key": "mags_ma200",
     "label": "MAGS sobre su media de 200 sesiones",
-    "value": -0.829,
+    "value": -0.598,
     "as_of": "2026-12-18",
     "unit": "%",
     "decimals": 1,
@@ -25864,7 +25864,7 @@
    {
     "key": "smh",
     "label": "Semiconductores (ETF SMH)",
-    "value": 468.63,
+    "value": 470.61,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 2,
@@ -25874,13 +25874,13 @@
     "note": "Nivel crítico de Hartnett",
     "source": "Yahoo SMH",
     "group": "tech",
-    "ma200": 528.13,
-    "ma_gap": -11.3
+    "ma200": 528.14,
+    "ma_gap": -10.9
    },
    {
     "key": "tsm",
     "label": "Taiwan Semiconductor (TSM)",
-    "value": 356.575,
+    "value": 355.06,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 2,
@@ -25890,13 +25890,13 @@
     "note": "Línea roja de Hartnett; perderla con la MM200 confirma el doble techo",
     "source": "Yahoo TSM",
     "group": "tech",
-    "ma200": 399.61,
-    "ma_gap": -10.8
+    "ma200": 399.6,
+    "ma_gap": -11.1
    },
    {
     "key": "nvda",
     "label": "Nvidia",
-    "value": 139.515,
+    "value": 141.22,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 2,
@@ -25906,13 +25906,13 @@
     "note": "Alarma de Hartnett por debajo de 200 $",
     "source": "Yahoo NVDA",
     "group": "tech",
-    "ma200": 198.4,
-    "ma_gap": -29.7
+    "ma200": 198.41,
+    "ma_gap": -28.8
    },
    {
     "key": "nvda_ma200w",
     "label": "Nvidia frente a su media de 200 semanas",
-    "value": 139.51,
+    "value": 141.22,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 2,
@@ -25928,7 +25928,7 @@
    {
     "key": "qqq_ma200",
     "label": "Nasdaq 100 (QQQ) sobre su media de 200 sesiones",
-    "value": -1.45,
+    "value": -1.231,
     "as_of": "2026-12-18",
     "unit": "%",
     "decimals": 1,
@@ -25944,7 +25944,7 @@
    {
     "key": "soxx_ma200",
     "label": "Semis (SOXX) sobre su media de 200 sesiones",
-    "value": -8.756,
+    "value": -8.419,
     "as_of": "2026-12-18",
     "unit": "%",
     "decimals": 1,
@@ -25960,7 +25960,7 @@
    {
     "key": "mag7_bear",
     "label": "Siete Magníficas en mercado bajista",
-    "value": 3.0,
+    "value": 2.0,
     "as_of": "2026-12-18",
     "unit": " de 7",
     "decimals": 0,
@@ -25976,14 +25976,14 @@
    {
     "key": "neocloud",
     "label": "Neoclouds (CoreWeave y Nebius), 1 mes",
-    "value": 5.936,
+    "value": 7.659,
     "as_of": "2026-12-18",
     "unit": "%",
     "decimals": 1,
     "threshold": null,
     "above": null,
     "ok": null,
-    "note": "McElligott y Cárpatos: el «banco de Nvidia» financiaba a estos clientes; caen primero si se corta. Desde su máximo de 52 semanas: CoreWeave −60%, Nebius −64%",
+    "note": "McElligott y Cárpatos: el «banco de Nvidia» financiaba a estos clientes; caen primero si se corta. Desde su máximo de 52 semanas: CoreWeave −60%, Nebius −63%",
     "source": "Yahoo CRWV y NBIS",
     "group": "tech",
     "ma200": null,
@@ -25992,7 +25992,7 @@
    {
     "key": "ixg",
     "label": "Bancos del mundo (ETF IXG)",
-    "value": 121.75,
+    "value": 121.62,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 2,
@@ -26003,12 +26003,12 @@
     "source": "Yahoo IXG",
     "group": "credit",
     "ma200": 124.15,
-    "ma_gap": -1.9
+    "ma_gap": -2.0
    },
    {
     "key": "mdy",
     "label": "Medianas de EE. UU. (ETF MDY)",
-    "value": 651.67,
+    "value": 650.35,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 2,
@@ -26019,12 +26019,12 @@
     "source": "Yahoo MDY",
     "group": "credit",
     "ma200": 666.87,
-    "ma_gap": -2.3
+    "ma_gap": -2.5
    },
    {
     "key": "jnk",
     "label": "Bonos basura (ETF JNK)",
-    "value": 91.555,
+    "value": 91.51,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 2,
@@ -26035,7 +26035,7 @@
     "source": "Yahoo JNK",
     "group": "credit",
     "ma200": 92.32,
-    "ma_gap": -0.8
+    "ma_gap": -0.9
    },
    {
     "key": "hyper_spread",
@@ -26072,7 +26072,7 @@
    {
     "key": "spx_ma200",
     "label": "S&P 500 sobre su media de 200 sesiones",
-    "value": -1.06,
+    "value": -1.058,
     "as_of": "2026-12-18",
     "unit": "%",
     "decimals": 1,
@@ -26088,7 +26088,7 @@
    {
     "key": "spx_breadth",
     "label": "S&P 500 frente a 7.323",
-    "value": 7301.21,
+    "value": 7301.33,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26104,7 +26104,7 @@
    {
     "key": "es_cta_mid",
     "label": "Futuro del S&P 500 frente a 7.606",
-    "value": 7367.25,
+    "value": 7373.0,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26114,13 +26114,13 @@
     "note": "Cárpatos: por debajo entran ventas medias de los CTA",
     "source": "Yahoo ES=F",
     "group": "flows",
-    "ma200": 7408.25,
-    "ma_gap": -0.6
+    "ma200": 7408.28,
+    "ma_gap": -0.5
    },
    {
     "key": "es_cta_long",
     "label": "Futuro del S&P 500 frente a 7.450",
-    "value": 7367.25,
+    "value": 7373.0,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26136,7 +26136,7 @@
    {
     "key": "nq_res",
     "label": "Futuro del Nasdaq 100 frente a 28.580",
-    "value": 28074.25,
+    "value": 28126.0,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26146,13 +26146,13 @@
     "note": "Cárpatos: resistencia infranqueable a corto plazo (la sitúa en la MM200)",
     "source": "Yahoo NQ=F",
     "group": "flows",
-    "ma200": 28366.02,
-    "ma_gap": -1.0
+    "ma200": 28366.27,
+    "ma_gap": -0.8
    },
    {
     "key": "nq_fibo",
     "label": "Futuro del Nasdaq 100 frente a 29.640",
-    "value": 28074.25,
+    "value": 28126.0,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26168,7 +26168,7 @@
    {
     "key": "spx_w100",
     "label": "S&P 500 frente a su media de 100 semanas",
-    "value": 7301.21,
+    "value": 7301.33,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26184,7 +26184,7 @@
    {
     "key": "ndx_w100",
     "label": "Nasdaq 100 frente a su media de 100 semanas",
-    "value": 27780.215,
+    "value": 27826.762,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26207,7 +26207,7 @@
     "threshold": null,
     "above": null,
     "ok": null,
-    "note": "Fondos de control de volatilidad: cada sesión de más de ±0,5% les obliga a vender al día siguiente; dentro del rango se quedan quietos. Última sesión +1,45%; volatilidad realizada a 21 sesiones, 30%",
+    "note": "Fondos de control de volatilidad: cada sesión de más de ±0,5% les obliga a vender al día siguiente; dentro del rango se quedan quietos. Última sesión +1,46%; volatilidad realizada a 21 sesiones, 30%",
     "source": "Yahoo ^GSPC",
     "group": "flows",
     "ma200": null,
@@ -26216,7 +26216,7 @@
    {
     "key": "rsp_spy_1m",
     "label": "Equiponderado (RSP) frente al S&P 500, 1 mes",
-    "value": 0.471,
+    "value": 0.204,
     "as_of": "2026-12-18",
     "unit": " pp",
     "decimals": 1,
@@ -26232,7 +26232,7 @@
    {
     "key": "vflo_spy_1m",
     "label": "Empresas con caja libre (VFLO) frente al S&P 500, 1 mes",
-    "value": -1.739,
+    "value": -1.777,
     "as_of": "2026-12-18",
     "unit": " pp",
     "decimals": 1,
@@ -26248,7 +26248,7 @@
    {
     "key": "def_tech_1m",
     "label": "Defensivos frente a tecnología, 1 mes",
-    "value": -4.467,
+    "value": -4.533,
     "as_of": "2026-12-18",
     "unit": " pp",
     "decimals": 1,
@@ -26264,7 +26264,7 @@
    {
     "key": "aapl_corr",
     "label": "Correlación Apple–Nasdaq 100 (21 sesiones)",
-    "value": 0.514,
+    "value": 0.522,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 2,
@@ -26280,14 +26280,14 @@
    {
     "key": "t10y",
     "label": "Bono del Tesoro a 10 años",
-    "value": 4.99,
-    "as_of": "2026-12-17",
+    "value": 4.98,
+    "as_of": "2026-12-18",
     "unit": "%",
     "decimals": 2,
     "threshold": 5.25,
     "above": false,
     "ok": true,
-    "note": "Goldman: subir rápido por encima del 5,25% desata correcciones por velocidad; Hartnett vuelve al riesgo por debajo del 4,5% · +6 pb en una semana",
+    "note": "Goldman: subir rápido por encima del 5,25% desata correcciones por velocidad; Hartnett vuelve al riesgo por debajo del 4,5% · +10 pb en una semana",
     "source": "Treasury.gov",
     "group": "macro",
     "ma200": null,
@@ -26296,23 +26296,23 @@
    {
     "key": "dxy",
     "label": "Dólar (DXY)",
-    "value": 106.299,
+    "value": 106.441,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 2,
     "threshold": 100.7,
     "above": true,
     "ok": false,
-    "note": "Hartnett: tan fuerte que es una «bola de demolición» para el riesgo; su tercera condición es que baje (umbral = su MM200) · +2,3% en un mes",
+    "note": "Hartnett: tan fuerte que es una «bola de demolición» para el riesgo; su tercera condición es que baje (umbral = su MM200) · +2,5% en un mes",
     "source": "Yahoo DX-Y.NYB",
     "group": "macro",
     "ma200": 100.7,
-    "ma_gap": 5.6
+    "ma_gap": 5.7
    },
    {
     "key": "gold",
     "label": "Oro: soporte",
-    "value": 3672.6,
+    "value": 3675.1,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 0,
@@ -26322,13 +26322,13 @@
     "note": "Cárpatos (13-dic): perdida la media de 100 semanas (3.965 $); soporte crítico en 3.435 $ (techo del rango de junio-julio de 2025). Hartnett: acumular oro antes del pulso por el techo de deuda",
     "source": "Yahoo GC=F",
     "group": "macro",
-    "ma200": 4311.51,
+    "ma200": 4311.53,
     "ma_gap": -14.8
    },
    {
     "key": "gold_res",
     "label": "Oro: cierre semanal frente a 4.000 $",
-    "value": 3672.6,
+    "value": 3675.1,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 0,
@@ -26344,7 +26344,7 @@
    {
     "key": "brent",
     "label": "Petróleo Brent",
-    "value": 87.92,
+    "value": 88.23,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 1,
@@ -26360,8 +26360,8 @@
    {
     "key": "bond_30y",
     "label": "Bono del Tesoro a 30 años",
-    "value": 5.38,
-    "as_of": "2026-12-17",
+    "value": 5.37,
+    "as_of": "2026-12-18",
     "unit": "%",
     "decimals": 2,
     "threshold": 5.0,
@@ -26433,54 +26433,54 @@
    {
     "ticker": "MSFT",
     "name": "Microsoft",
-    "dd52": -18.4,
-    "ma200": 1.1,
-    "m1": -10.8
+    "dd52": -18.5,
+    "ma200": 0.9,
+    "m1": -10.9
    },
    {
     "ticker": "GOOGL",
     "name": "Alphabet",
-    "dd52": -29.6,
-    "ma200": -15.2,
-    "m1": 0.2
+    "dd52": -29.7,
+    "ma200": -15.4,
+    "m1": 0.1
    },
    {
     "ticker": "AMZN",
     "name": "Amazon",
-    "dd52": -6.2,
-    "ma200": 6.7,
-    "m1": -0.5
+    "dd52": -6.9,
+    "ma200": 5.9,
+    "m1": -1.3
    },
    {
     "ticker": "META",
     "name": "Meta",
-    "dd52": -8.1,
-    "ma200": 13.8,
-    "m1": 15.9
+    "dd52": -8.3,
+    "ma200": 13.6,
+    "m1": 15.7
    },
    {
     "ticker": "NVDA",
     "name": "Nvidia",
-    "dd52": -41.6,
-    "ma200": -29.7,
-    "m1": -7.4
+    "dd52": -40.9,
+    "ma200": -28.8,
+    "m1": -6.3
    },
    {
     "ticker": "TSLA",
     "name": "Tesla",
-    "dd52": -20.4,
-    "ma200": 2.6,
-    "m1": 1.3
+    "dd52": -19.5,
+    "ma200": 3.8,
+    "m1": 2.5
    }
   ],
-  "mag7_bear": 3,
+  "mag7_bear": 2,
   "hartnett": {
    "macro": [
     {
      "key": "t10y",
      "label": "Bono del Tesoro a 10 años por debajo del 4,5%",
-     "value": 4.99,
-     "as_of": "2026-12-17",
+     "value": 4.98,
+     "as_of": "2026-12-18",
      "unit": "%",
      "decimals": 2,
      "threshold": 4.5,
@@ -26492,27 +26492,27 @@
     {
      "key": "oil",
      "label": "Petróleo por debajo de 70 $",
-     "value": 87.92,
+     "value": 88.23,
      "as_of": "2026-12-18",
      "unit": " $",
      "decimals": 1,
      "threshold": 70,
      "op": "<",
      "met": false,
-     "note": "Brent; el WTI está en 80,8 $. Con él da por superado el shock de inflación (13-nov: baja el listón de 80 a 70 $)",
+     "note": "Brent; el WTI está en 81,1 $. Con él da por superado el shock de inflación (13-nov: baja el listón de 80 a 70 $)",
      "source": "FRED + Yahoo BZ=F"
     },
     {
      "key": "dollar",
      "label": "Dólar a la baja (DXY bajo su MM200)",
-     "value": 5.557,
+     "value": 5.697,
      "as_of": "2026-12-18",
      "unit": "%",
      "decimals": 1,
      "threshold": 0,
      "op": "<",
      "met": false,
-     "note": "DXY 106,30, MM200 100,70; +2,3% en un mes. Hoy es una «bola de demolición» para el riesgo",
+     "note": "DXY 106,44, MM200 100,70; +2,5% en un mes. Hoy es una «bola de demolición» para el riesgo",
      "source": "Yahoo DX-Y.NYB"
     }
    ],
@@ -26533,7 +26533,7 @@
     {
      "key": "semis",
      "label": "Semiconductores un 20% o más bajo su MM200",
-     "value": -7.8,
+     "value": -7.6,
      "as_of": "2026-12-18",
      "unit": "%",
      "decimals": 1,
@@ -26573,27 +26573,27 @@
     "closest": [
      [
       "Nueva Zelanda",
-      -0.4
+      -0.1
      ],
      [
       "Israel",
       -0.5
      ],
      [
-      "Bélgica",
-      -1.2
+      "Dinamarca",
+      -0.6
      ],
      [
-      "Dinamarca",
-      -1.4
+      "Bélgica",
+      -1.0
      ],
      [
       "Kuwait",
-      -2.1
+      -1.9
      ],
      [
       "India",
-      -7.3
+      -7.2
      ],
      [
       "Catar",
@@ -26694,13 +26694,13 @@
     ]
    },
    "semis": {
-    "value": -7.8,
+    "value": -7.6,
     "date": "2026-12-18",
-    "price": 10172.0,
+    "price": 10194.0,
     "ma200": 11035.0,
     "min_1y": -23.0,
     "min_1y_date": "2026-11-20",
-    "need_pct": -13.2,
+    "need_pct": -13.4,
     "signals": [
      {
       "date": "1996-01-09",
@@ -26798,20 +26798,20 @@
     "as_of": "2026-12-18"
    },
    "debt": {
-    "date": "2026-12-16",
-    "subject_bn": 40662.0,
+    "date": "2026-12-17",
+    "subject_bn": 40655.0,
     "limit_bn": 41104.0,
-    "headroom_bn": 442.0,
-    "pace_bn_day": 8.43,
-    "projected": "2027-02-06",
+    "headroom_bn": 449.0,
+    "pace_bn_day": 8.26,
+    "projected": "2027-02-09",
     "deadline": "2027-02-01",
     "congress": "2027-01-03",
-    "gold": 3673.0,
+    "gold": 3675.0,
     "gold_3m": -16.2
    },
    "spx_to_7323": 0.3,
    "scenarios": {
-    "spx": 7301.21,
+    "spx": 7301.33,
     "date": "2026-12-18",
     "bull": {
      "target": 8000,
@@ -26820,22 +26820,22 @@
       {
        "label": "El S&P 500 equiponderado (RSP) vuelve a máximos",
        "met": false,
-       "value": "−3,5%",
-       "note": "RSP 215,47 $; máximo de 2 años 223,33 $ el 4 nov 2026",
+       "value": "−3,7%",
+       "note": "RSP 215,04 $; máximo de 2 años 223,33 $ el 4 nov 2026",
        "as_of": "2026-12-18"
       },
       {
        "label": "Las grandes tecnológicas aguantan su MM200 (MAGS)",
        "met": false,
-       "value": "−0,8%",
+       "value": "−0,6%",
        "note": "MAGS sobre su media de 200 sesiones",
        "as_of": "2026-12-18"
       },
       {
        "label": "La cumbre EE. UU.-China-Rusia confirma el pico del petróleo",
        "met": null,
-       "value": "−25,3%",
-       "note": "Pendiente: la cumbre EE. UU.-China-Rusia todavía no ha confirmado el pico del petróleo. Brent 87,9 $ frente a su máximo de 6 meses, 117,6 $ el 30 oct 2026",
+       "value": "−25,0%",
+       "note": "Pendiente: la cumbre EE. UU.-China-Rusia todavía no ha confirmado el pico del petróleo. Brent 88,2 $ frente a su máximo de 6 meses, 117,6 $ el 30 oct 2026",
        "as_of": "2026-11-13"
       }
      ],
@@ -26855,8 +26855,8 @@
       {
        "label": "El dólar sigue subiendo",
        "met": true,
-       "value": "+2,3%",
-       "note": "DXY en un mes; hoy 106,30, un +5,6% frente a su MM200",
+       "value": "+2,5%",
+       "note": "DXY en un mes; hoy 106,44, un +5,7% frente a su MM200",
        "as_of": "2026-12-18"
       },
       {
@@ -26929,7 +26929,7 @@
         "label": "Regla de amplitud global en el 88%",
         "met": false,
         "value": "81%",
-        "note": "Nuestra aproximación con ETF de países; BofA da un 64% neto (11 dic 2026). Para llegar al 88%: CAC 40 bajo 8.050 (hoy 8.154), FTSE 100 bajo 10.500 (hoy 10.685), Nifty 50 bajo 24.000 (hoy 25.660)",
+        "note": "Nuestra aproximación con ETF de países; BofA da un 64% neto (11 dic 2026). Para llegar al 88%: CAC 40 bajo 8.050 (hoy 8.074), FTSE 100 bajo 10.500 (hoy 10.596), Nifty 50 bajo 24.000 (hoy 25.660)",
         "as_of": "2026-12-18"
        },
        {
@@ -26979,9 +26979,9 @@
        {
         "label": "La curva 2-10 años se invierte",
         "met": false,
-        "value": "+18 pb",
+        "value": "+17 pb",
         "note": "10 años menos 2 años (Treasury.gov). Hartnett: a 16 pb de invertirse el 11-dic; Alemania a 14 y Australia a 17",
-        "as_of": "2026-12-17"
+        "as_of": "2026-12-18"
        },
        {
         "label": "El CDS del grado de inversión (CDX IG) pasa de 80 pb",
@@ -27032,9 +27032,9 @@
      "since": "2026-11-13",
      "note": "aproximación: LQD es todo el grado de inversión, no solo tecnológicas",
      "last": "2026-12-18",
-     "r_since": 2.3,
-     "r_1m": -2.0,
-     "r_3m": 13.3
+     "r_since": 2.0,
+     "r_1m": -2.2,
+     "r_3m": 13.1
     },
     {
      "label": "Bolsa europea",
@@ -27047,9 +27047,9 @@
      "since": "2026-11-13",
      "note": null,
      "last": "2026-12-18",
-     "r_since": -3.3,
-     "r_1m": -3.1,
-     "r_3m": -1.1
+     "r_since": -3.6,
+     "r_1m": -3.4,
+     "r_3m": -1.5
     },
     {
      "label": "Tecnología china",
@@ -27062,9 +27062,9 @@
      "since": "2026-11-13",
      "note": "sin los cuellos de botella eléctricos de EE. UU.",
      "last": "2026-12-18",
-     "r_since": -4.0,
-     "r_1m": -1.7,
-     "r_3m": -4.2
+     "r_since": -4.5,
+     "r_1m": -2.3,
+     "r_3m": -4.8
     },
     {
      "label": "Pequeñas compañías frente a los monopolios",
@@ -27077,9 +27077,9 @@
      "since": "2026-11-13",
      "note": null,
      "last": "2026-12-18",
-     "r_since": 0.1,
-     "r_1m": 0.2,
-     "r_3m": 3.1
+     "r_since": -0.2,
+     "r_1m": -0.2,
+     "r_3m": 2.8
     },
     {
      "label": "Constructoras de viviendas frente a los monopolios",
@@ -27092,9 +27092,9 @@
      "since": "2026-11-13",
      "note": null,
      "last": "2026-12-18",
-     "r_since": -6.0,
-     "r_1m": -7.4,
-     "r_3m": 5.6
+     "r_since": -6.8,
+     "r_1m": -8.1,
+     "r_3m": 4.9
     },
     {
      "label": "Consumo discrecional y salud frente a energía",
@@ -27108,9 +27108,9 @@
      "since": "2026-11-13",
      "note": null,
      "last": "2026-12-18",
-     "r_since": 4.2,
-     "r_1m": 1.0,
-     "r_3m": 9.4
+     "r_since": 3.7,
+     "r_1m": 0.5,
+     "r_3m": 9.0
     },
     {
      "label": "Oro frente a petróleo",
@@ -27123,9 +27123,9 @@
      "since": "2026-11-06",
      "note": "corto en crudo para el 1S desde el Flow Show del 6-nov; el 20-nov, oro frente a petróleo como cobertura del techo de deuda",
      "last": "2026-12-18",
-     "r_since": 0.7,
-     "r_1m": 2.5,
-     "r_3m": -3.8
+     "r_since": 0.5,
+     "r_1m": 2.3,
+     "r_3m": -4.1
     },
     {
      "label": "Bonos del Tesoro frente a las grandes tecnológicas",
@@ -27138,9 +27138,9 @@
      "since": "2026-11-20",
      "note": "aproximación: Tesoro a 7-10 años; los bonos van mejor con aterrizaje suave que con recesión",
      "last": "2026-12-18",
-     "r_since": -7.8,
-     "r_1m": 1.5,
-     "r_3m": 10.0
+     "r_since": -8.1,
+     "r_1m": 1.3,
+     "r_3m": 9.8
     },
     {
      "label": "Bonos del Tesoro a largo plazo frente a la bolsa",
@@ -27153,9 +27153,9 @@
      "since": "2026-11-27",
      "note": "perspectivas 2027: fin de «todo menos bonos»; Tesoro a más de 20 años",
      "last": "2026-12-18",
-     "r_since": -0.5,
-     "r_1m": 1.0,
-     "r_3m": 5.5
+     "r_since": -0.6,
+     "r_1m": 0.9,
+     "r_3m": 5.4
     },
     {
      "label": "China frente a la bolsa mundial",
@@ -27169,7 +27169,7 @@
      "note": "perspectivas 2027: fin de «todo menos China»",
      "last": "2026-12-18",
      "r_since": -1.6,
-     "r_1m": -1.1,
+     "r_1m": -1.2,
      "r_3m": -5.6
     },
     {
@@ -27181,9 +27181,9 @@
      "since": "2026-12-04",
      "note": "Flow Show del 4-dic: «risk-off», largo en dólar y aplanamientos de curva; rentabilidad absoluta del ETF del dólar",
      "last": "2026-12-18",
-     "r_since": 1.4,
-     "r_1m": 2.8,
-     "r_3m": 6.9
+     "r_since": 1.6,
+     "r_1m": 2.9,
+     "r_3m": 7.1
     },
     {
      "label": "Aligerar la «Cloud 9»: bonos del Tesoro frente a los nueve refugios",
@@ -27205,8 +27205,8 @@
      "note": "Flow Show del 11-dic: refugios saturados, expuestos a que los gestores vendan bolsa para comprar bonos; la cesta subía un 18% desde el 30-sep",
      "last": "2026-12-18",
      "r_since": -0.2,
-     "r_1m": -0.6,
-     "r_3m": -15.8
+     "r_1m": -0.5,
+     "r_3m": -15.7
     }
    ]
   },
@@ -28250,7 +28250,7 @@
     ],
     [
      "2026-12-18",
-     66.24
+     66.39
     ]
    ],
    "smh": [
@@ -29292,7 +29292,7 @@
     ],
     [
      "2026-12-18",
-     468.63
+     470.61
     ]
    ],
    "qqq_ma200": [
@@ -30334,7 +30334,7 @@
     ],
     [
      "2026-12-18",
-     -1.5
+     -1.2
     ]
    ],
    "gold": [
@@ -31376,7 +31376,7 @@
     ],
     [
      "2026-12-18",
-     3673.0
+     3675.0
     ]
    ],
    "rsp_spy": [
@@ -32418,7 +32418,7 @@
     ],
     [
      "2026-12-18",
-     106.7
+     106.4
     ]
    ],
    "aapl_corr": [
@@ -33460,7 +33460,7 @@
     ],
     [
      "2026-12-18",
-     0.51
+     0.52
     ]
    ],
    "es": [
@@ -34502,7 +34502,7 @@
     ],
     [
      "2026-12-18",
-     7367.0
+     7373.0
     ]
    ],
    "breadth": [
@@ -39882,7 +39882,7 @@
     ],
     [
      "2026-12-18",
-     -7.8
+     -7.6
     ]
    ]
   }
