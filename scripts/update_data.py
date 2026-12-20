@@ -1330,11 +1330,20 @@ def main():
              "Hoy es una «bola de demolición» para el riesgo"
              if dxy_ma is not None and dxy_1m is not None else 'Sin datos del DXY', 'Yahoo DX-Y.NYB'),
     ]
+    # La lectura oficial de BofA manda sobre nuestra aproximación con ETF: si su regla saltó hace 35 días o menos
+    # (la señal se mide a cuatro semanas), la condición se da por cumplida aunque los ETF no lleguen al umbral.
+    bofa_br = hk.get('breadth_bofa') or {}
+    bofa_hit = bool(bofa_br.get('date') and (bofa_br.get('value') or 0) >= lv['h_breadth']
+                    and (pd.Timestamp.now() - pd.Timestamp(bofa_br['date'])).days <= 35)
+    bofa_hit_txt = (f"Saltó en BofA el {fdt(bofa_br['date'])} ({fes(bofa_br['value'], 0, '%')}); "
+                    'el valor es nuestra aproximación: ' if bofa_hit else '')
     cap_t = [
         trig('breadth', 'Regla de amplitud global en el 88%', breadth['value'] if breadth else None,
              breadth['date'] if breadth else None, '%', 0, lv['h_breadth'], '>=',
-             (f"{breadth['below']} de {breadth['n']} bolsas por debajo de su MM50 y su MM200" if breadth else
-              'Sin datos de los ETF de países'), 'Yahoo, ETF de países MSCI'),
+             bofa_hit_txt + (f"{breadth['below']} de {breadth['n']} bolsas por debajo de su MM50 y su MM200"
+                             if breadth else 'Sin datos de los ETF de países'),
+             'Yahoo, ETF de países MSCI' + (' + BofA, manual.json' if bofa_hit else ''),
+             met=True if bofa_hit else None),
         trig('semis', 'Semiconductores un 20% o más bajo su MM200', semis['value'] if semis else None,
              semis['date'] if semis else None, '%', 1, lv['h_semis'], '<=',
              'Desde 1996 las grandes compras en chips llegaron entre −20% y −25%', 'Yahoo ^SOX'),
@@ -1343,7 +1352,11 @@ def main():
     ]
     n_macro = sum(1 for t in macro_t if t['met'])
     cap_on = [t['key'] for t in cap_t if t['met']]
-    if 'breadth' in cap_on or 'bb_buy' in cap_on:
+    if cap_on == ['breadth'] and n_macro < 2:
+        verdict = ['buy', 'COMPRA CONTRARIA TÁCTICA',
+                   'Ha saltado la regla de amplitud, que se mide a cuatro semanas. Para algo duradero faltan las '
+                   f'condiciones financieras ({n_macro} de 3), y Hartnett sigue defensivo.']
+    elif 'breadth' in cap_on or 'bb_buy' in cap_on:
         verdict = ['buy', 'COMPRA CONTRARIA ACTIVA', 'La regla de amplitud o el Bull & Bear marcan capitulación.']
     elif n_macro == 3:
         verdict = ['buy', 'CONDICIONES DESTENSADAS', 'Se cumplen las tres: Hartnett dejaría la postura defensiva.']
@@ -1502,8 +1515,8 @@ def main():
                  f"Salidas sumadas después de la semana del {fdt(ig_base)} ({n_ig_new} semana(s) con dato). "
                  f"En las 4 semanas hasta esa fecha: {ig4_txt}", ff_last),
             item(f"Regla de amplitud global en el {fes(lv['h_breadth'], 0, '%')}",
-                 None if br_val is None else br_val >= lv['h_breadth'], fes(br_val, 0, '%'),
-                 (f"Nuestra aproximación con ETF de países; BofA da un {fes(bofa_br.get('value'), 0, '%')} neto "
+                 True if bofa_hit else None if br_val is None else br_val >= lv['h_breadth'], fes(br_val, 0, '%'),
+                 (f"Nuestra aproximación con ETF de países; BofA da un {fes(bofa_br.get('value'), 0, '%')} "
                   f"({fdt(bofa_br['date'])}). " if bofa_br.get('date') else '')
                  + f"Para llegar al 88%: {idx_txt}", breadth['date'] if breadth else None),
             item(f"Liquidez de los gestores por encima del {fes(lv['h3p_fms'], 1, '%')}",
