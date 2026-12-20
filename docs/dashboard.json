@@ -1,5 +1,5 @@
 {
- "timestamp": "2026-12-19T00:27:53Z",
+ "timestamp": "2026-12-20T09:43:51Z",
  "version": 5,
  "fred_enabled": true,
  "composite": {
@@ -326,7 +326,7 @@
    "group": "Economía adelantada",
    "unit": "%",
    "decimals": 0,
-   "value": 47.9672,
+   "value": 47.918,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.06,
@@ -598,7 +598,7 @@
    "group": "Zona euro",
    "unit": " €",
    "decimals": 1,
-   "value": 76.0682,
+   "value": 76.1567,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.1,
@@ -649,7 +649,7 @@
    "group": "Global",
    "unit": "%",
    "decimals": 1,
-   "value": -13.8183,
+   "value": -13.837,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.15,
@@ -666,7 +666,7 @@
    "group": "Global",
    "unit": "%",
    "decimals": 1,
-   "value": -1.649,
+   "value": -1.676,
    "score": 20,
    "status": "OK",
    "weight": 0.1,
@@ -683,7 +683,7 @@
    "group": "Global",
    "unit": "%",
    "decimals": 0,
-   "value": 47.9672,
+   "value": 47.918,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.2,
@@ -700,7 +700,7 @@
    "group": "Global",
    "unit": "",
    "decimals": 1,
-   "value": 105.3901,
+   "value": 105.3793,
    "score": 60,
    "status": "ALERTA",
    "weight": 0.1,
@@ -789,7 +789,7 @@
    "group": "Mercados",
    "unit": " $",
    "decimals": 1,
-   "value": 81.05,
+   "value": 80.69,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -807,7 +807,7 @@
    "group": "Mercados",
    "unit": "%",
    "decimals": 0,
-   "value": 44.758,
+   "value": 44.115,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -825,7 +825,7 @@
    "group": "Mercados",
    "unit": " $",
    "decimals": 1,
-   "value": 88.23,
+   "value": 87.8,
    "score": null,
    "status": "SIN DATO",
    "weight": 0,
@@ -951,7 +951,7 @@
    {
     "key": "oil_price",
     "label": "Petróleo por encima de 100 $",
-    "value": 81.05,
+    "value": 80.69,
     "threshold": 100,
     "op": ">=",
     "unit": " $",
@@ -960,7 +960,7 @@
    {
     "key": "oil_rise",
     "label": "Petróleo +90% desde mínimos",
-    "value": 44.76,
+    "value": 44.12,
     "threshold": 90,
     "op": ">=",
     "unit": "%",
@@ -9728,7 +9728,7 @@
    ],
    [
     "2026-12-01",
-    47.97
+    47.92
    ]
   ],
   "profits": [
@@ -20432,7 +20432,7 @@
    ],
    [
     "2026-12-01",
-    76.07
+    76.16
    ]
   ],
   "cli_china": [
@@ -22598,7 +22598,7 @@
    ],
    [
     "2026-12-01",
-    -13.82
+    -13.84
    ]
   ],
   "cu_au6": [
@@ -23320,7 +23320,7 @@
    ],
    [
     "2026-12-01",
-    -1.65
+    -1.68
    ]
   ],
   "oil_yoy_g": [
@@ -24042,7 +24042,7 @@
    ],
    [
     "2026-12-01",
-    47.97
+    47.92
    ]
   ],
   "dxy": [
@@ -24764,7 +24764,7 @@
    ],
    [
     "2026-12-01",
-    105.39
+    105.38
    ]
   ],
   "sox_bubble": [
@@ -25821,9 +25821,9 @@
   "oil_low52": 56.0,
   "hy_kind": "oas",
   "gas_storage": {
-   "value": 68,
-   "date": "2026-10-23",
-   "source": "AGSI+ (GIE), % de capacidad de la UE. La API pide clave: dato copiado a mano del informe del 23-oct-2026",
+   "value": 56.2,
+   "date": "2026-12-17",
+   "source": "AGSI+ (GIE), % de capacidad de la UE, leído en gas-risiko.de el 19-dic (provisional; −2,3 puntos en una semana y 67,9% hace un año). La API pide clave: dato copiado a mano",
    "alarm": "<50% en enero"
   }
  },
@@ -26018,8 +26018,8 @@
     "note": "Termómetro de la economía doméstica de Hartnett",
     "source": "Yahoo MDY",
     "group": "credit",
-    "ma200": 666.87,
-    "ma_gap": -2.5
+    "ma200": 664.43,
+    "ma_gap": -2.1
    },
    {
     "key": "jnk",
@@ -26056,14 +26056,14 @@
    {
     "key": "crwv_cds",
     "label": "CDS de CoreWeave",
-    "value": 1314.0,
-    "as_of": "2026-11-25",
+    "value": 1180.0,
+    "as_of": "2026-12-17",
     "unit": " pb",
     "decimals": 0,
     "threshold": null,
     "above": null,
     "ok": null,
-    "note": "Seguro contra impago a 5 años del mayor de los neoclouds (dato manual de prensa): 1.314 pb el 25-nov, máximo intradía 1.534; implica cerca de un 68% de impago en cinco años. Cárpatos cita 1.411 el 28-nov, sin confirmar. Antes, 1.163 (13-nov)",
+    "note": "Seguro contra impago a 5 años del mayor de los neoclouds (dato manual): 1.180 pb el 17-dic, tras el rebote (Cárpatos, 19-dic), desde 1.294 el 15-dic (Kotak con datos de Bloomberg); Oracle, unos 360 desde 376. Máximo de noviembre, 1.314 al cierre del 25-nov y 1.534 intradía",
     "source": "manual.json",
     "group": "credit",
     "ma200": null,
@@ -26104,7 +26104,7 @@
    {
     "key": "es_cta_mid",
     "label": "Futuro del S&P 500 frente a 7.606",
-    "value": 7373.0,
+    "value": 7372.0,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26114,13 +26114,13 @@
     "note": "Cárpatos: por debajo entran ventas medias de los CTA",
     "source": "Yahoo ES=F",
     "group": "flows",
-    "ma200": 7408.28,
+    "ma200": 7408.27,
     "ma_gap": -0.5
    },
    {
     "key": "es_cta_long",
     "label": "Futuro del S&P 500 frente a 7.450",
-    "value": 7373.0,
+    "value": 7372.0,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26136,7 +26136,7 @@
    {
     "key": "nq_res",
     "label": "Futuro del Nasdaq 100 frente a 28.580",
-    "value": 28126.0,
+    "value": 28118.25,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26146,13 +26146,13 @@
     "note": "Cárpatos: resistencia infranqueable a corto plazo (la sitúa en la MM200)",
     "source": "Yahoo NQ=F",
     "group": "flows",
-    "ma200": 28366.27,
-    "ma_gap": -0.8
+    "ma200": 28366.24,
+    "ma_gap": -0.9
    },
    {
     "key": "nq_fibo",
     "label": "Futuro del Nasdaq 100 frente a 29.640",
-    "value": 28126.0,
+    "value": 28118.25,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26184,7 +26184,7 @@
    {
     "key": "ndx_w100",
     "label": "Nasdaq 100 frente a su media de 100 semanas",
-    "value": 27826.762,
+    "value": 27826.76,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 0,
@@ -26216,12 +26216,12 @@
    {
     "key": "rsp_spy_1m",
     "label": "Equiponderado (RSP) frente al S&P 500, 1 mes",
-    "value": 0.204,
+    "value": -0.121,
     "as_of": "2026-12-18",
     "unit": " pp",
     "decimals": 1,
     "threshold": 0,
-    "above": true,
+    "above": false,
     "ok": null,
     "note": "Positivo = rotación fuera de los gigantes. Cárpatos: el equiponderado solo ganó 10 de los últimos 22 años",
     "source": "Yahoo RSP y SPY",
@@ -26232,7 +26232,7 @@
    {
     "key": "vflo_spy_1m",
     "label": "Empresas con caja libre (VFLO) frente al S&P 500, 1 mes",
-    "value": -1.777,
+    "value": -2.102,
     "as_of": "2026-12-18",
     "unit": " pp",
     "decimals": 1,
@@ -26296,23 +26296,23 @@
    {
     "key": "dxy",
     "label": "Dólar (DXY)",
-    "value": 106.441,
+    "value": 106.29,
     "as_of": "2026-12-18",
     "unit": "",
     "decimals": 2,
     "threshold": 100.7,
     "above": true,
     "ok": false,
-    "note": "Hartnett: tan fuerte que es una «bola de demolición» para el riesgo; su tercera condición es que baje (umbral = su MM200) · +2,5% en un mes",
+    "note": "Hartnett: tan fuerte que es una «bola de demolición» para el riesgo; su tercera condición es que baje (umbral = su MM200) · +2,3% en un mes",
     "source": "Yahoo DX-Y.NYB",
     "group": "macro",
     "ma200": 100.7,
-    "ma_gap": 5.7
+    "ma_gap": 5.5
    },
    {
     "key": "gold",
     "label": "Oro: soporte",
-    "value": 3675.1,
+    "value": 3677.9,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 0,
@@ -26322,13 +26322,13 @@
     "note": "Cárpatos (13-dic): perdida la media de 100 semanas (3.965 $); soporte crítico en 3.435 $ (techo del rango de junio-julio de 2025). Hartnett: acumular oro antes del pulso por el techo de deuda",
     "source": "Yahoo GC=F",
     "group": "macro",
-    "ma200": 4311.53,
-    "ma_gap": -14.8
+    "ma200": 4311.54,
+    "ma_gap": -14.7
    },
    {
     "key": "gold_res",
     "label": "Oro: cierre semanal frente a 4.000 $",
-    "value": 3675.1,
+    "value": 3677.9,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 0,
@@ -26344,7 +26344,7 @@
    {
     "key": "brent",
     "label": "Petróleo Brent",
-    "value": 88.23,
+    "value": 87.8,
     "as_of": "2026-12-18",
     "unit": " $",
     "decimals": 1,
@@ -26376,8 +26376,8 @@
    {
     "key": "bull_bear",
     "label": "Bull & Bear de BofA",
-    "value": 6.1,
-    "as_of": "2026-12-11",
+    "value": 5.6,
+    "as_of": "2026-12-18",
     "unit": "",
     "decimals": 1,
     "threshold": 8,
@@ -26392,8 +26392,8 @@
    {
     "key": "fms_cash",
     "label": "Liquidez de los gestores (encuesta de BofA)",
-    "value": 3.6,
-    "as_of": "2026-11-17",
+    "value": 3.5,
+    "as_of": "2026-12-15",
     "unit": "%",
     "decimals": 1,
     "threshold": 4.0,
@@ -26492,27 +26492,27 @@
     {
      "key": "oil",
      "label": "Petróleo por debajo de 70 $",
-     "value": 88.23,
+     "value": 87.8,
      "as_of": "2026-12-18",
      "unit": " $",
      "decimals": 1,
      "threshold": 70,
      "op": "<",
      "met": false,
-     "note": "Brent; el WTI está en 81,1 $. Con él da por superado el shock de inflación (13-nov: baja el listón de 80 a 70 $)",
+     "note": "Brent; el WTI está en 80,7 $. Con él da por superado el shock de inflación (13-nov: baja el listón de 80 a 70 $)",
      "source": "FRED + Yahoo BZ=F"
     },
     {
      "key": "dollar",
      "label": "Dólar a la baja (DXY bajo su MM200)",
-     "value": 5.697,
+     "value": 5.548,
      "as_of": "2026-12-18",
      "unit": "%",
      "decimals": 1,
      "threshold": 0,
      "op": "<",
      "met": false,
-     "note": "DXY 106,44, MM200 100,70; +2,5% en un mes. Hoy es una «bola de demolición» para el riesgo",
+     "note": "DXY 106,29, MM200 100,70; +2,3% en un mes. Hoy es una «bola de demolición» para el riesgo",
      "source": "Yahoo DX-Y.NYB"
     }
    ],
@@ -26526,9 +26526,9 @@
      "decimals": 0,
      "threshold": 88,
      "op": ">=",
-     "met": false,
-     "note": "34 de 42 bolsas por debajo de su MM50 y su MM200",
-     "source": "Yahoo, ETF de países MSCI"
+     "met": true,
+     "note": "Saltó en BofA el 15 dic 2026 (91%); el valor es nuestra aproximación: 34 de 42 bolsas por debajo de su MM50 y su MM200",
+     "source": "Yahoo, ETF de países MSCI + BofA, manual.json"
     },
     {
      "key": "semis",
@@ -26546,8 +26546,8 @@
     {
      "key": "bb_buy",
      "label": "Bull & Bear de BofA en 2 o menos",
-     "value": 6.1,
-     "as_of": "2026-12-11",
+     "value": 5.6,
+     "as_of": "2026-12-18",
      "unit": "",
      "decimals": 1,
      "threshold": 2,
@@ -26558,11 +26558,13 @@
     }
    ],
    "n_macro": 0,
-   "cap_on": [],
+   "cap_on": [
+    "breadth"
+   ],
    "verdict": [
-    "wait",
-    "SIN SEÑAL DE COMPRA",
-    "Hartnett sigue defensivo: no se cumple ninguna de las seis señales."
+    "buy",
+    "COMPRA CONTRARIA TÁCTICA",
+    "Ha saltado la regla de amplitud, que se mide a cuatro semanas. Para algo duradero faltan las condiciones financieras (0 de 3), y Hartnett sigue defensivo."
    ],
    "breadth": {
     "value": 81.0,
@@ -26795,7 +26797,7 @@
     "from": 4.0,
     "to": 4.25,
     "level": 4.25,
-    "as_of": "2026-12-18"
+    "as_of": "2026-12-19"
    },
    "debt": {
     "date": "2026-12-17",
@@ -26806,8 +26808,8 @@
     "projected": "2027-02-09",
     "deadline": "2027-02-01",
     "congress": "2027-01-03",
-    "gold": 3675.0,
-    "gold_3m": -16.2
+    "gold": 3678.0,
+    "gold_3m": -16.1
    },
    "spx_to_7323": 0.3,
    "scenarios": {
@@ -26834,8 +26836,8 @@
       {
        "label": "La cumbre EE. UU.-China-Rusia confirma el pico del petróleo",
        "met": null,
-       "value": "−25,0%",
-       "note": "Pendiente: la cumbre EE. UU.-China-Rusia todavía no ha confirmado el pico del petróleo. Brent 88,2 $ frente a su máximo de 6 meses, 117,6 $ el 30 oct 2026",
+       "value": "−25,4%",
+       "note": "Pendiente: la cumbre EE. UU.-China-Rusia todavía no ha confirmado el pico del petróleo. Brent 87,8 $ frente a su máximo de 6 meses, 117,6 $ el 30 oct 2026",
        "as_of": "2026-11-13"
       }
      ],
@@ -26849,14 +26851,14 @@
        "label": "La liquidez global sigue retirándose",
        "met": true,
        "value": "sí",
-       "note": "Flow Show del 11-dic: Hartnett sigue en «risk-off» y largo en dólar, con 54 subidas de bancos centrales desde mayo y la Fed subiendo el 9-dic. Flujos: +96.300 M$ (semana al 2-dic) y +19.300 M$ (al 9-dic) a liquidez; la gestión activa de bolsa pierde 38.000 M$ en una semana y el grado de inversión 19.000 M$ en cuatro. Antes: escasea la liquidez excedente del G10 (13-nov) y la OPV de Anthropic absorbe hasta 119.500 M$ (20-nov)",
-       "as_of": "2026-12-11"
+       "note": "Semana al 16-dic: salen 97.400 M$ de los fondos monetarios y entran 72.500 M$ en bolsa, pero el grado de inversión pierde dinero por quinta semana (−22.800 M$). Flow Show del 11-dic: Hartnett sigue en «risk-off» y largo en dólar, con 54 subidas de bancos centrales desde mayo y la Fed subiendo el 9-dic. Flujos: +96.300 M$ (semana al 2-dic) y +19.300 M$ (al 9-dic) a liquidez; la gestión activa de bolsa pierde 38.000 M$ en una semana y el grado de inversión 19.000 M$ en cuatro. Antes: escasea la liquidez excedente del G10 (13-nov) y la OPV de Anthropic absorbe hasta 119.500 M$ (20-nov)",
+       "as_of": "2026-12-18"
       },
       {
        "label": "El dólar sigue subiendo",
        "met": true,
-       "value": "+2,5%",
-       "note": "DXY en un mes; hoy 106,44, un +5,7% frente a su MM200",
+       "value": "+2,3%",
+       "note": "DXY en un mes; hoy 106,29, un +5,5% frente a su MM200",
        "as_of": "2026-12-18"
       },
       {
@@ -26914,33 +26916,33 @@
        {
         "label": "Salen unos 100.000 M$ de los fondos de bolsa en 1-2 meses",
         "met": false,
-        "value": "+253.000 M$",
-        "note": "Suma de las 5 semanas con dato de las últimas 8 (EPFR, vía el Flow Show; positivo = siguen entrando)",
-        "as_of": "2026-12-09"
+        "value": "+325.500 M$",
+        "note": "Suma de las 6 semanas con dato de las últimas 8 (EPFR, vía el Flow Show; positivo = siguen entrando)",
+        "as_of": "2026-12-16"
        },
        {
         "label": "Otros 50.000 M$ de salidas de los fondos de grado de inversión",
         "met": false,
-        "value": "0 M$",
-        "note": "Salidas sumadas después de la semana del 9 dic 2026 (0 semana(s) con dato). En las 4 semanas hasta esa fecha: −19.000 M$ (cifra del Flow Show)",
-        "as_of": "2026-12-09"
+        "value": "−3.700 M$",
+        "note": "Salidas sumadas después de la semana del 9 dic 2026 (1 semana(s) con dato). En las 4 semanas hasta esa fecha: −13.200 M$ (3 semana(s) con dato)",
+        "as_of": "2026-12-16"
        },
        {
         "label": "Regla de amplitud global en el 88%",
-        "met": false,
+        "met": true,
         "value": "81%",
-        "note": "Nuestra aproximación con ETF de países; BofA da un 64% neto (11 dic 2026). Para llegar al 88%: CAC 40 bajo 8.050 (hoy 8.074), FTSE 100 bajo 10.500 (hoy 10.596), Nifty 50 bajo 24.000 (hoy 25.660)",
+        "note": "Nuestra aproximación con ETF de países; BofA da un 91% (15 dic 2026). Para llegar al 88%: CAC 40 bajo 8.050 (hoy 8.154), FTSE 100 bajo 10.500 (hoy 10.685), Nifty 50 bajo 24.000 (hoy 25.729)",
         "as_of": "2026-12-18"
        },
        {
         "label": "Liquidez de los gestores por encima del 4,0%",
         "met": false,
-        "value": "3,6%",
-        "note": "La encuesta de diciembre sale el 15-dic. Hartnett vigila que la liquidez pase del 3,6% a más del 4,0%, la sobreponderación en bolsa baje del 41% a menos del 25% y el aterrizaje duro esperado suba del 3% al 20%",
-        "as_of": "2026-11-17"
+        "value": "3,5%",
+        "note": "La encuesta de enero sale hacia el 19-ene (fecha aproximada). Las tres condiciones de Hartnett se alejan: quiere liquidez por encima del 4,0% (3,5%), sobreponderación en bolsa por debajo del 25% (51%) y aterrizaje duro esperado en el 20% (4%)",
+        "as_of": "2026-12-15"
        }
       ],
-      "n": 0
+      "n": 1
      },
      {
       "key": "p2",
@@ -26995,7 +26997,7 @@
         "met": false,
         "value": "54 subidas · quedan 24",
         "note": "Subidas de bancos centrales, desde mayo de 2026; BofA prevé 24 más hasta el pico de mayo de 2027. Fed 4,25%; último movimiento, subida el 10 dic 2026.",
-        "as_of": "2026-12-11"
+        "as_of": "2026-12-18"
        }
       ],
       "n": 0
@@ -27003,7 +27005,7 @@
     ],
     "source_date": "2026-12-11",
     "then": "Cuando se alineen (Hartnett lo espera para el 1T 2027): techo del dólar → emergentes (EEM); techo de las rentabilidades → constructoras de viviendas (XHB); techo del petróleo → consumo (XRT); y después cíclicas: chips analógicos (Texas Instruments, Analog Devices, NXP, Microchip, ON), cobre y Europa. Hasta entonces: «risk-off», largo en dólar, aplanamientos de curva, coberturas contra un aterrizaje duro hasta San Valentín (14-feb) y aligerar la «Cloud 9».",
-    "flows_last": "2026-12-09"
+    "flows_last": "2026-12-16"
    },
    "calls": [
     {
@@ -27017,9 +27019,9 @@
      "since": "2026-11-13",
      "note": "pulso por el techo de deuda del 1-feb",
      "last": "2026-12-18",
-     "r_since": -1.9,
-     "r_1m": -1.4,
-     "r_3m": -10.2
+     "r_since": -2.1,
+     "r_1m": -1.7,
+     "r_3m": -10.4
     },
     {
      "label": "Bonos de grado de inversión antes que acciones tecnológicas",
@@ -27032,9 +27034,9 @@
      "since": "2026-11-13",
      "note": "aproximación: LQD es todo el grado de inversión, no solo tecnológicas",
      "last": "2026-12-18",
-     "r_since": 2.0,
-     "r_1m": -2.2,
-     "r_3m": 13.1
+     "r_since": 2.4,
+     "r_1m": -1.8,
+     "r_3m": 13.5
     },
     {
      "label": "Bolsa europea",
@@ -27047,9 +27049,9 @@
      "since": "2026-11-13",
      "note": null,
      "last": "2026-12-18",
-     "r_since": -3.6,
-     "r_1m": -3.4,
-     "r_3m": -1.5
+     "r_since": -3.9,
+     "r_1m": -3.7,
+     "r_3m": -1.8
     },
     {
      "label": "Tecnología china",
@@ -27123,9 +27125,9 @@
      "since": "2026-11-06",
      "note": "corto en crudo para el 1S desde el Flow Show del 6-nov; el 20-nov, oro frente a petróleo como cobertura del techo de deuda",
      "last": "2026-12-18",
-     "r_since": 0.5,
-     "r_1m": 2.3,
-     "r_3m": -4.1
+     "r_since": 1.0,
+     "r_1m": 2.8,
+     "r_3m": -3.6
     },
     {
      "label": "Bonos del Tesoro frente a las grandes tecnológicas",
@@ -27138,9 +27140,9 @@
      "since": "2026-11-20",
      "note": "aproximación: Tesoro a 7-10 años; los bonos van mejor con aterrizaje suave que con recesión",
      "last": "2026-12-18",
-     "r_since": -8.1,
-     "r_1m": 1.3,
-     "r_3m": 9.8
+     "r_since": -7.7,
+     "r_1m": 1.7,
+     "r_3m": 10.2
     },
     {
      "label": "Bonos del Tesoro a largo plazo frente a la bolsa",
@@ -27153,9 +27155,9 @@
      "since": "2026-11-27",
      "note": "perspectivas 2027: fin de «todo menos bonos»; Tesoro a más de 20 años",
      "last": "2026-12-18",
-     "r_since": -0.6,
-     "r_1m": 0.9,
-     "r_3m": 5.4
+     "r_since": -0.5,
+     "r_1m": 1.0,
+     "r_3m": 5.5
     },
     {
      "label": "China frente a la bolsa mundial",
@@ -27204,9 +27206,9 @@
      "since": "2026-12-11",
      "note": "Flow Show del 11-dic: refugios saturados, expuestos a que los gestores vendan bolsa para comprar bonos; la cesta subía un 18% desde el 30-sep",
      "last": "2026-12-18",
-     "r_since": -0.2,
-     "r_1m": -0.5,
-     "r_3m": -15.7
+     "r_since": 0.2,
+     "r_1m": -0.2,
+     "r_3m": -15.3
     }
    ]
   },
@@ -31376,7 +31378,7 @@
     ],
     [
      "2026-12-18",
-     3675.0
+     3678.0
     ]
    ],
    "rsp_spy": [
@@ -32418,7 +32420,7 @@
     ],
     [
      "2026-12-18",
-     106.4
+     106.1
     ]
    ],
    "aapl_corr": [
@@ -34502,7 +34504,7 @@
     ],
     [
      "2026-12-18",
-     7373.0
+     7372.0
     ]
    ],
    "breadth": [
